@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="en" data-theme="red">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeru — Your car. Your city. Your drive. | Car launcher for Pakistan</title>
+<meta name="description" content="Meeru turns your Android head unit into a studio-lit home screen: 31-vehicle Studio Garage, welcome and goodbye rituals, honest live OBD-II, a 3D-wave music visualizer, Sport Mode timers and 7 themes. Offline-first, 14-day free trial, Android 6.0+.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#FF3B4E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meeru">
+<meta property="og:title" content="Meeru — Your car. Your city. Your drive.">
+<meta property="og:description" content="The offline-first car head-unit launcher built for Pakistan. Studio Garage, rituals, live OBD-II, visualizer, Sport Mode and 7 themes in one signed APK.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Meeru 1.0 — a red Honda Civic X in a dark studio beside the words Your car. Your city. Your drive.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meeru — Your car. Your city. Your drive.">
+<meta name="twitter:description" content="The offline-first car head-unit launcher built for Pakistan. 31 studio vehicles, rituals, live OBD-II, Sport Mode and 7 themes.">
+<meta name="twitter:image" content="assets/img/og-image.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script>/* Runs before first paint: flag JS support and restore the saved theme so there is no flash of red. */ (function(){var d=document.documentElement;try{var t=localStorage.getItem("meeru-theme");if(/^(red|blue|amber|violet|ember|green|classic)$/.test(t||""))d.setAttribute("data-theme",t);}catch(e){}d.classList.add("js");})();</script>
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Meeru",
+  "operatingSystem": "Android 6.0+",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareVersion": "1.0.0",
+  "fileSize": "821KB",
+  "description": "Offline-first car head-unit launcher for Pakistan with a 31-vehicle Studio Garage, welcome and goodbye rituals, live OBD-II diagnostics, a 3D-wave music visualizer, Sport Mode timers and 7 themes.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "14-day free trial, then activation with an offline code." }
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Inline icon sprite (no external icon font or network request) -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3.5 13.5l1.8-4.8A2.2 2.2 0 0 1 7.4 7.3h9.2a2.2 2.2 0 0 1 2.1 1.4l1.8 4.8v4.3h-2.8v-1.8H6.3v1.8H3.5z"/><path d="M6.8 15.2h.02M17.2 15.2h.02" stroke-width="2.6"/></symbol>
+  <symbol id="i-diag" viewBox="0 0 24 24"><path d="M3 12h4l2.2-7 4 14 2.2-7H21"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0h12l-2.4 4.2L17 12.5H5"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M4.4 4.4l2.1 2.1M17.5 17.5l2.1 2.1M2.5 12h3M18.5 12h3M4.4 19.6l2.1-2.1M17.5 6.5l2.1-2.1"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M6.4 6.4a8 8 0 1 0 11.2 0"/></symbol>
+  <symbol id="i-rpm" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 18l4.2-5.4"/><circle cx="12" cy="18" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-coolant" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="8" width="17" height="8" rx="1.6"/><path d="M22 11v2M6.5 10.5v3M10 10.5v3M13 11.5h2"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></symbol>
+  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 18l5-6"/><circle cx="12" cy="18" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.6 7-11.3a7 7 0 1 0-14 0c0 4.7 7 11.3 7 11.3z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.2 8.8a15 15 0 0 1 19.6 0M5.4 12.4a10 10 0 0 1 13.2 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bt" viewBox="0 0 24 24"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4M7 6.5v11M11 3v18M15 7v10M19 10v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5L20 3M16 7l3 3M13.5 9.5l2 2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.4"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 5 5"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4M17 20v.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2.2-.9 2.2-2 0-1-.6-1.6-.6-2.5 0-1.1.9-2 2-2H18a3 3 0 0 0 3-3c0-4.7-4-8.5-9-8.5z"/><circle cx="7.8" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.6" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-gauge2" viewBox="0 0 24 24"><path d="M4 17a8.5 8.5 0 1 1 16 0"/><path d="M12 17l3-4.5M7 17h.02M17 17h.02M6 10.5l.02.02M18 10.5l.02.02M12 6.5v.02" stroke-width="2.4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Meeru — back to top">
+      <span class="badge brand-badge" aria-hidden="true"><b>M</b></span>
+      <span class="brand-word">MEERU</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#rituals">Rituals</a>
+      <a href="#garage">Garage</a>
+      <a href="#diagnostics">Diagnostics</a>
+      <a href="#sport">Sport</a>
+      <a href="#themes">Themes</a>
+      <a href="#android-auto">Android Auto</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-tools">
+      <div class="swatches" role="group" aria-label="Accent theme (quick switch)">
+        <button type="button" class="swatch" data-set-theme="red" aria-pressed="true" aria-label="Racing Red theme" title="Racing Red" style="--sw:#FF3B4E"></button>
+        <button type="button" class="swatch" data-set-theme="blue" aria-pressed="false" aria-label="Ice Blue theme" title="Ice Blue" style="--sw:#39B8FF"></button>
+        <button type="button" class="swatch" data-set-theme="amber" aria-pressed="false" aria-label="Amber theme" title="Amber" style="--sw:#FFB020"></button>
+        <button type="button" class="swatch" data-set-theme="violet" aria-pressed="false" aria-label="Violet theme" title="Violet" style="--sw:#A56BFF"></button>
+        <button type="button" class="swatch" data-set-theme="ember" aria-pressed="false" aria-label="Ember theme" title="Ember" style="--sw:#FF6A2B"></button>
+        <button type="button" class="swatch" data-set-theme="green" aria-pressed="false" aria-label="Green theme" title="Green" style="--sw:#2EE68A"></button>
+        <button type="button" class="swatch" data-set-theme="classic" aria-pressed="false" aria-label="Classic theme" title="Classic" style="--sw:#C9CED6"></button>
+      </div>
+      <a class="btn btn-primary btn-sm header-cta" href="#download">Download</a>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Version 1.0 · Android 6.0+ · Built for Pakistan</p>
+      <h1 id="hero-title">Your car. Your city.<br><span class="grad">Your drive.</span></h1>
+      <p class="lead hero-lead">Meeru turns your Android head unit into a studio-lit home screen — a 31-car garage, welcome and goodbye rituals, honest live OBD-II, a wave visualizer and track-day timers. Offline-first, no account, no clutter.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="#download"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download Meeru 1.0</a>
+        <a class="btn btn-ghost btn-lg" href="#tour" data-watch-tour><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Watch the 20-second tour</a>
+      </div>
+      <ul class="hero-meta" role="list">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>14-day free trial</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Offline-first</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>No account needed</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>1280×720, ultrawide &amp; portrait</li>
+      </ul>
+    </div>
+
+    <div class="wrap hero-stage">
+      <div class="dash-controls">
+        <p class="dash-controls-label"><span class="pulse-dot" aria-hidden="true"></span>Live preview — try a theme</p>
+        <div class="theme-pills" role="group" aria-label="Preview theme">
+          <button type="button" class="theme-pill" data-set-theme="red" aria-pressed="true" style="--sw:#FF3B4E"><i aria-hidden="true"></i>Racing Red</button>
+          <button type="button" class="theme-pill" data-set-theme="blue" aria-pressed="false" style="--sw:#39B8FF"><i aria-hidden="true"></i>Ice Blue</button>
+          <button type="button" class="theme-pill" data-set-theme="amber" aria-pressed="false" style="--sw:#FFB020"><i aria-hidden="true"></i>Amber</button>
+          <button type="button" class="theme-pill" data-set-theme="violet" aria-pressed="false" style="--sw:#A56BFF"><i aria-hidden="true"></i>Violet</button>
+          <button type="button" class="theme-pill" data-set-theme="ember" aria-pressed="false" style="--sw:#FF6A2B"><i aria-hidden="true"></i>Ember</button>
+          <button type="button" class="theme-pill" data-set-theme="green" aria-pressed="false" style="--sw:#2EE68A"><i aria-hidden="true"></i>Green</button>
+          <button type="button" class="theme-pill" data-set-theme="classic" aria-pressed="false" style="--sw:#C9CED6"><i aria-hidden="true"></i>Classic</button>
+        </div>
+      </div>
+
+      <figure class="screen-figure">
+        <div class="screen-frame">
+          <div class="dash-viewport" data-dash-viewport>
+            <!-- Live HTML/CSS recreation of Meeru's 1280×720 home screen, scaled to fit this page -->
+            <div class="dash" data-dash aria-hidden="true">
+              <div class="dash-top">
+                <span class="badge dash-badge"><b>M</b></span>
+                <div class="dash-greet">
+                  <b data-dash-greeting>Good evening · Honda Civic X</b>
+                  <span data-dash-date>Tuesday, 29 December</span>
+                </div>
+                <div class="dash-spacer"></div>
+                <div class="dash-pill"><svg class="ic"><use href="#i-sun"/></svg>24° · Islamabad</div>
+                <div class="dash-clock" data-dash-clock>18:42</div>
+                <div class="dash-pill dash-pill-warn">TRIAL · 9d left</div>
+                <span class="dash-icbtn"><svg class="ic"><use href="#i-power"/></svg></span>
+                <span class="dash-icbtn"><svg class="ic"><use href="#i-settings"/></svg></span>
+              </div>
+
+              <div class="dash-main">
+                <div class="dash-stage">
+                  <div class="dash-stage-head"><span class="dash-live">● STUDIO GARAGE</span><span class="dash-yrs">10th Gen · 2016</span></div>
+                  <div class="dash-stage-car">
+                    <img data-hero-car src="assets/img/cars/civic-red.svg" alt="" width="900" height="520" decoding="async">
+                  </div>
+                  <div class="dash-stage-info">
+                    <div class="dash-grow">
+                      <b class="dash-stage-name">Honda Civic X</b>
+                      <span class="dash-stage-sub">Racing Red · Sport Alloy · LEB-1234</span>
+                    </div>
+                    <span class="dash-btn"><svg class="ic"><use href="#i-car"/></svg>Garage</span>
+                  </div>
+                </div>
+
+                <div class="dash-right">
+                  <div class="dash-tiles">
+                    <div class="dash-tile">
+                      <div class="dash-tile-top"><svg class="ic"><use href="#i-rpm"/></svg>RPM</div>
+                      <div class="dash-tile-val">2,450</div>
+                      <div class="dash-tile-sub">Engine speed</div>
+                    </div>
+                    <div class="dash-tile">
+                      <div class="dash-tile-top"><svg class="ic"><use href="#i-coolant"/></svg>COOLANT</div>
+                      <div class="dash-tile-val">86<small>°C</small></div>
+                      <div class="dash-tile-sub">Coolant temp</div>
+                    </div>
+                    <div class="dash-tile">
+                      <div class="dash-tile-top"><svg class="ic"><use href="#i-battery"/></svg>BATTERY</div>
+                      <div class="dash-tile-val">13.9<small>V</small></div>
+                      <div class="dash-tile-sub">Battery / charging</div>
+                    </div>
+                    <div class="dash-tile">
+                      <div class="dash-tile-top"><svg class="ic"><use href="#i-fuel"/></svg>FUEL</div>
+                      <div class="dash-tile-val">62<small>%</small></div>
+                      <div class="dash-tile-sub">Fuel level</div>
+                    </div>
+                    <div class="dash-tile">
+                      <div class="dash-tile-top"><svg class="ic"><use href="#i-speed"/></svg>SPEED</div>
+                      <div class="dash-tile-val">0<small>km/h</small></div>
+                      <div class="dash-tile-sub">OBD-II · parked</div>
+                    </div>
+                    <div class="dash-tile">
+                      <div class="dash-tile-top"><svg class="ic"><use href="#i-sun"/></svg>WEATHER</div>
+                      <div class="dash-tile-val">24<small>°C</small></div>
+                      <div class="dash-tile-sub">Clear · 24°/13°</div>
+                    </div>
+                  </div>
+
+                  <div class="dash-bottom">
+                    <div class="dash-map">
+                      <svg class="dash-map-svg" viewBox="0 0 280 245" preserveAspectRatio="xMidYMid slice">
+                        <defs>
+                          <filter id="dashMapGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter>
+                          <linearGradient id="dashMapFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060A10" stop-opacity="0"/><stop offset="1" stop-color="#060A10" stop-opacity=".72"/></linearGradient>
+                        </defs>
+                        <rect width="280" height="245" fill="#0B131C"/>
+                        <g fill="#111C29">
+                          <rect x="10" y="12" width="54" height="40" rx="6"/><rect x="74" y="12" width="42" height="26" rx="6"/><rect x="126" y="10" width="60" height="34" rx="6"/><rect x="196" y="14" width="72" height="44" rx="6"/>
+                          <rect x="16" y="66" width="38" height="46" rx="6"/><rect x="64" y="64" width="52" height="30" rx="6"/><rect x="126" y="58" width="44" height="40" rx="6"/><rect x="182" y="70" width="46" height="34" rx="6"/><rect x="238" y="70" width="42" height="46" rx="6"/>
+                          <rect x="10" y="126" width="40" height="34" rx="6"/><rect x="60" y="158" width="44" height="36" rx="6"/><rect x="190" y="122" width="36" height="30" rx="6"/><rect x="236" y="132" width="44" height="32" rx="6"/>
+                          <rect x="22" y="204" width="48" height="36" rx="6"/><rect x="82" y="208" width="38" height="32" rx="6"/><rect x="232" y="178" width="46" height="34" rx="6"/>
+                        </g>
+                        <g fill="#0E2620">
+                          <rect x="74" y="40" width="54" height="22" rx="6"/><rect x="170" y="46" width="34" height="22" rx="6"/><rect x="114" y="134" width="64" height="34" rx="8"/><rect x="206" y="210" width="60" height="30" rx="8"/>
+                        </g>
+                        <path d="M0 182 C 54 170, 96 196, 150 184 S 236 156, 280 168 L 280 190 C 236 178, 200 206, 150 204 S 54 192, 0 204 Z" fill="#0D283C"/>
+                        <g stroke="#1C2C3E" stroke-width="2.2" fill="none">
+                          <path d="M0 56 H280 M0 104 H280 M0 128 H280 M0 166 H280 M0 218 H280"/>
+                          <path d="M68 0 V245 M120 0 V245 M176 0 V245 M232 0 V245 M278 0 V245"/>
+                        </g>
+                        <g stroke="#2C4259" stroke-width="5.2" fill="none" stroke-linecap="round">
+                          <path d="M0 86 C 60 84, 96 122, 150 122 S 232 92, 280 96"/>
+                          <path d="M40 0 C 52 64, 100 118, 118 168 S 142 214, 152 245"/>
+                          <path d="M204 0 C 196 60, 208 118, 200 170 S 190 222, 204 245"/>
+                        </g>
+                        <g stroke="#3A5674" stroke-width="1.1" fill="none" stroke-dasharray="7 7"><path d="M0 86 C 60 84, 96 122, 150 122 S 232 92, 280 96"/></g>
+                        <path d="M 48 214 L 100 184 L 118 168 L 150 128 L 190 108 L 204 84 L 228 62" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".35" filter="url(#dashMapGlow)"/>
+                        <path d="M 48 214 L 100 184 L 118 168 L 150 128 L 190 108 L 204 84 L 228 62" fill="none" stroke="var(--glow)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="228" cy="62" r="13" fill="var(--accent-soft)"/><circle cx="228" cy="62" r="6.5" fill="var(--accent)" stroke="#fff" stroke-width="2.2"/>
+                        <circle cx="48" cy="214" r="10" fill="#0B131C" stroke="var(--accent)" stroke-width="2.4"/><circle cx="48" cy="214" r="3.4" fill="var(--glow)"/>
+                        <g font-family="Segoe UI, system-ui, sans-serif" font-size="8.6" font-weight="600" letter-spacing=".6">
+                          <text x="86" y="140" fill="#54708C">F-6/3</text>
+                          <text x="212" y="40" fill="#54708C">Blue Area</text>
+                          <text x="24" y="232" fill="#4D6884">Jinnah Ave</text>
+                          <text x="122" y="156" fill="#3E7A66">Fatima Jinnah Park</text>
+                        </g>
+                        <rect width="280" height="245" fill="url(#dashMapFade)"/>
+                      </svg>
+                      <span class="dash-map-chip"><svg class="ic"><use href="#i-pin"/></svg>Islamabad</span>
+                      <div class="dash-map-foot"><span>© OpenStreetMap</span><span>Blue Area · 6 km</span></div>
+                    </div>
+
+                    <div class="dash-aa">
+                      <div class="dash-aa-head"><svg class="ic"><use href="#i-phone"/></svg><b>Android Auto</b><span class="dash-pill dash-pill-accent">OpenHeadunit</span></div>
+                      <div class="dash-aa-title">Ready when you are</div>
+                      <div class="dash-aa-sub">Phone <b>meer's Alto</b> · BT <b>01:1D:B2:52:39:34</b><br>Native wireless bridge · one tap from the home card</div>
+                      <div class="dash-aa-actions">
+                        <span class="dash-btn dash-btn-accent"><svg class="ic"><use href="#i-play"/></svg>Connect AA</span>
+                        <span class="dash-btn"><svg class="ic"><use href="#i-wifi"/></svg>Query state</span>
+                      </div>
+                      <div class="dash-aa-foot">Third-party bridge · uncertified · outside warranty</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-dock">
+                <div class="dash-dock-item on"><svg class="ic"><use href="#i-home"/></svg>Home</div>
+                <div class="dash-dock-item"><svg class="ic"><use href="#i-car"/></svg>Garage</div>
+                <div class="dash-dock-item"><svg class="ic"><use href="#i-diag"/></svg>Diagnostics</div>
+                <div class="dash-dock-item"><svg class="ic"><use href="#i-music"/></svg>Visualizer</div>
+                <div class="dash-dock-item"><svg class="ic"><use href="#i-flag"/></svg>Sport</div>
+                <div class="dash-dock-end">MEERU 1.0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Meeru's 1280×720 home screen, recreated live for this page — the clock, date, greeting and theme are real. <span class="sr-only" data-theme-status role="status" aria-live="polite"></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================== STATS ============================== -->
+  <section class="stats" aria-label="Meeru in numbers">
+    <div class="wrap">
+      <ul class="stats-grid" role="list">
+        <li><b>31</b><span>studio vehicles Pakistan actually drives</span></li>
+        <li><b>7</b><span>accent themes, each with night and day surfaces</span></li>
+        <li><b>32</b><span>trouble codes explained in plain language</span></li>
+        <li><b>8</b><span>friendly onboarding steps from install to lit</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== FEATURES ============================== -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">One launcher, everything at a glance</p>
+        <h2 id="features-title">Built for the way Pakistan drives</h2>
+        <p class="lead">Nine essentials on a single dark, legible home screen — designed around 1280×720 head units and ready to reflow on ultrawide and portrait displays.</p>
+      </header>
+
+      <ul class="feature-grid" role="list">
+        <li class="feature-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-car"/></svg></span>
+          <h3>Studio Garage</h3>
+          <p>31 vehicles from the Suzuki Mehran to the Land Cruiser 300, rendered studio-lit with 12 paints, 3 rims, province plates and custom photos.</p>
+          <a class="card-link" href="#garage">Explore the garage <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="feature-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-sparkle"/></svg></span>
+          <h3>Welcome &amp; goodbye rituals</h3>
+          <p>An igniting badge, a line of light and your car rolling into the studio at start-up; drive stats, blinking headlights and a warm send-off at power-off.</p>
+          <a class="card-link" href="#rituals">See the rituals <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="feature-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-diag"/></svg></span>
+          <h3>Honest live OBD-II</h3>
+          <p>Pair an ELM327 adapter over Bluetooth or Wi-Fi for live RPM, coolant, voltage, fuel and more. Unsupported values show an honest “—” — never a guess.</p>
+          <a class="card-link" href="#diagnostics">Go to diagnostics <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="feature-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+          <h3>Diagnostics &amp; DTC</h3>
+          <p>Read and clear trouble codes with 32 plain-language explanations, severity hints and charging or overheating warnings. Read &amp; clear only — never ECU tuning.</p>
+          <a class="card-link" href="#diagnostics">How DTC works <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="feature-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-wave"/></svg></span>
+          <h3>3D-wave music visualizer</h3>
+          <p>Your music app's audio — or an optional microphone — drives a live FFT wave landscape in your theme's colours. Nothing is recorded. Nothing leaves the unit.</p>
+          <a class="card-link" href="#visualizer">See the visualizer <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="feature-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-flag"/></svg></span>
+          <h3>Sport Mode timers</h3>
+          <p>Time 0–60, 0–80 and 0–100 km/h runs, keep your best time on the head unit and share a 1080×1080 result card. Closed courses and track days only.</p>
+          <a class="card-link" href="#sport">About Sport Mode <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="feature-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-palette"/></svg></span>
+          <h3>Seven themes, day &amp; night</h3>
+          <p>Racing Red, Ice Blue, Amber, Violet, Ember, Green and Classic — every accent, glow and studio light shifts together, with light daytime surfaces for glare.</p>
+          <a class="card-link" href="#themes">Switch a theme <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="feature-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span>
+          <h3>Android Auto bridge card</h3>
+          <p>One tap on the home screen starts projection through OpenHeadunit Revived or DiAuto, with live state queries — through bridges you choose and configure.</p>
+          <a class="card-link" href="#android-auto">How the bridge works <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="feature-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-sun"/></svg></span>
+          <h3>Headlight sync &amp; sunset fallback</h3>
+          <p>Follow your head unit's illumination line for automatic night and day, or let Meeru flip at sunrise and sunset calculated for your city — even offline.</p>
+          <a class="card-link" href="#experience">See first-run setup <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== RITUALS ============================== -->
+  <section class="section section-alt" id="rituals" aria-labelledby="rituals-title">
+    <div class="wrap">
+      <header class="section-head center">
+        <p class="kicker">Welcome &amp; goodbye rituals</p>
+        <h2 id="rituals-title">Every ignition deserves a <span class="grad">moment</span></h2>
+        <p class="lead">Two short, skippable scenes that bookend every drive — a bright hello when the car wakes, and a warm send-off when you switch it off.</p>
+      </header>
+
+      <article class="ritual reveal">
+        <div class="ritual-media">
+          <picture>
+            <source type="image/webp" srcset="assets/img/welcome-640.webp 640w, assets/img/welcome-1280.webp 1280w" sizes="(min-width: 980px) 560px, 92vw">
+            <img src="assets/img/welcome-1280.jpg" srcset="assets/img/welcome-640.jpg 640w, assets/img/welcome-1280.jpg 1280w" sizes="(min-width: 980px) 560px, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Meeru welcome ritual: a glowing M badge and the words Good evening above a red Honda Civic X in a dark studio, with a glowing line of light and the caption Your studio is lit. Let's drive.">
+          </picture>
+        </div>
+        <div class="ritual-copy">
+          <p class="kicker">Welcome ritual</p>
+          <h3>Your studio is lit. <span class="grad">Let's drive.</span></h3>
+          <p>Turn the key and Meeru wakes up like a car commercial: the badge ignites, a line of light sweeps the screen and your studio car appears on the floor.</p>
+          <ol class="steps">
+            <li><b>Ignition badge</b><span>The Meeru ring flares to life in your theme's accent colour.</span></li>
+            <li><b>Line of light</b><span>A single sweep of light crosses the screen.</span></li>
+            <li><b>Car reveal</b><span>Your garage car appears in the studio with its headlights on.</span></li>
+            <li><b>Chime, voice or your own clip</b><span>A synth chime, a spoken greeting in your head unit's TTS voice, or a clip up to 20 seconds mixed over the music already playing.</span></li>
+            <li><b>Tap anywhere to continue</b><span>The greeting steps aside and your home screen takes over.</span></li>
+          </ol>
+          <p class="note"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Longer recordings are trimmed to their last 20 seconds and loudness-normalised so quiet clips stay audible over music. Prefer silence? Turn the ritual off in settings.</p>
+        </div>
+      </article>
+
+      <article class="ritual flip reveal">
+        <div class="ritual-media">
+          <picture>
+            <source type="image/webp" srcset="assets/img/goodbye-640.webp 640w, assets/img/goodbye-1280.webp 1280w" sizes="(min-width: 980px) 560px, 92vw">
+            <img src="assets/img/goodbye-1280.jpg" srcset="assets/img/goodbye-640.jpg 640w, assets/img/goodbye-1280.jpg 1280w" sizes="(min-width: 980px) 560px, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Meeru goodbye ritual: the message Drive safe. We'll keep the lights warm. above a red Honda Civic X, with cards showing this drive's time and distance and a countdown to powering down.">
+          </picture>
+        </div>
+        <div class="ritual-copy">
+          <p class="kicker">Goodbye ritual</p>
+          <h3>Drive safe. <span class="grad">We'll keep the lights warm.</span></h3>
+          <p>When the engine stops or your head unit sends a power-off event, Meeru lingers for a few seconds to close the drive properly before the screen goes dark.</p>
+          <ol class="steps">
+            <li><b>Drive summary</b><span>Engine running time and GPS trip distance for the drive that just ended.</span></li>
+            <li><b>Headlights blink</b><span>Your studio car blinks its lights as a friendly goodbye.</span></li>
+            <li><b>Configurable countdown</b><span>Powering down in 5 seconds by default — adjustable from 0 to 30 seconds, or preview it any time without switching off.</span></li>
+            <li><b>Goodnight</b><span>A soft goodbye tone or a spoken “Goodbye. Drive safely.” follows you out.</span></li>
+          </ol>
+          <p class="note"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>OEM illumination and power state always stay authoritative: Meeru adds the moment, it never fights your car's electrics.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== GARAGE ============================== -->
+  <section class="section" id="garage" aria-labelledby="garage-title">
+    <div class="wrap">
+      <header class="section-head split-head">
+        <div>
+          <p class="kicker">Studio Garage</p>
+          <h2 id="garage-title">31 vehicles Pakistan actually drives</h2>
+        </div>
+        <p class="lead">Not a generic sedan with a colour slider. Every vehicle is drawn from its own silhouette, stance and details — then lit in a studio with gloss highlights, floor reflections and headlight glow.</p>
+      </header>
+
+      <figure class="wide-figure reveal">
+        <picture>
+          <source type="image/webp" srcset="assets/img/lineup-640.webp 640w, assets/img/lineup-1280.webp 1280w" sizes="(min-width: 1220px) 1180px, 94vw">
+          <img src="assets/img/lineup-1280.jpg" srcset="assets/img/lineup-640.jpg 640w, assets/img/lineup-1280.jpg 1280w" sizes="(min-width: 1220px) 1180px, 94vw" width="1600" height="520" loading="lazy" decoding="async" alt="Four studio-lit cars from the Meeru garage: a solar-silver Suzuki Alto with a Punjab plate, a black Fortuner Legender with a KPK plate, an orange Kia Sportage with a Sindh plate and a pearl-white Honda Civic XI with an Islamabad plate.">
+        </picture>
+        <figcaption>Four of 31: Suzuki Alto, Fortuner Legender, Kia Sportage and Honda Civic XI — each with its own paint, rims and province plate.</figcaption>
+      </figure>
+
+      <div class="garage-grid">
+        <article class="mini-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-palette"/></svg></span>
+          <h3>12 studio paints</h3>
+          <p>Obsidian Black, Pearl White, Racing Red, Midnight Blue, Solar Silver, Gunmetal Grey, Emerald Green, Sunset Orange, Royal Purple, Desert Beige, Ice Cyan and Bronze — applied with reflection-preserving repaints so the studio highlights survive every colour change.</p>
+        </article>
+        <article class="mini-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-gauge2"/></svg></span>
+          <h3>3 rim styles</h3>
+          <p>Sport Alloy for a sharp factory look, Mesh Spoke for something showroom-premium, and Black Steel for the honest workhorse finish.</p>
+        </article>
+        <article class="mini-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-pin"/></svg></span>
+          <h3>Province plates</h3>
+          <p>Type your own registration and pick the plate colour: Punjab green, Islamabad blue, Sindh yellow or KPK slate — mounted right on the car and visible in every ritual.</p>
+        </article>
+        <article class="mini-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-sparkle"/></svg></span>
+          <h3>Custom car · photo → studio</h3>
+          <p>Not in the list? Bring a photo from the gallery or a USB drive and Meeru turns it into a studio shot on a dark floor. Optionally, add your own Google Gemini API key to restyle the photo before it becomes your car.</p>
+        </article>
+        <article class="mini-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-qr"/></svg></span>
+          <h3>Phone transfer in seconds</h3>
+          <p>Scan a QR code, enter the 6-digit pairing code and send photos straight from your phone over Wi-Fi — or skip the phone and import from a USB drive.</p>
+        </article>
+        <article class="mini-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-clock"/></svg></span>
+          <h3>Saved to your head unit</h3>
+          <p>Your chosen car, paint, rims, plate and custom photos are stored locally, so the garage looks the same offline, every time you start the car.</p>
+        </article>
+      </div>
+
+      <div class="vehicle-panel reveal">
+        <div class="vehicle-head">
+          <h3>The full showroom</h3>
+          <p>Every vehicle is listed with its generation or era — pick one, then make it yours.</p>
+        </div>
+        <div class="vehicle-groups">
+          <div class="vgroup">
+            <h4>Hatchbacks <span>7</span></h4>
+            <ul role="list">
+              <li><b>Suzuki Mehran</b><span>1989–2019 · The nation's first car</span></li>
+              <li><b>Suzuki Alto</b><span>8th Gen · 2019+ · City runabout</span></li>
+              <li><b>Suzuki Cultus</b><span>2021+ · Glide through traffic</span></li>
+              <li><b>Suzuki Swift</b><span>2022+ · Hot hatch spirit</span></li>
+              <li><b>Suzuki Wagon R</b><span>2014+ · Tall-boy practicality</span></li>
+              <li><b>Toyota Aqua</b><span>2012+ · Hybrid city glide</span></li>
+              <li><b>Toyota Vitz</b><span>2011+ · Urban compact icon</span></li>
+            </ul>
+          </div>
+          <div class="vgroup">
+            <h4>Sedans <span>11</span></h4>
+            <ul role="list">
+              <li><b>Toyota Corolla '92</b><span>8th Gen · 1992 · Timeless classic</span></li>
+              <li><b>Civic '92 EG</b><span>5th Gen · 1992 · Street-legal legend</span></li>
+              <li><b>Corolla '02</b><span>9th Gen · 2002 · The people's sedan</span></li>
+              <li><b>Civic Reborn</b><span>8th Gen · 2006 · Enthusiast's favourite</span></li>
+              <li><b>Corolla XLI / GLi</b><span>11th Gen · 2014 · Resale-king comfort</span></li>
+              <li><b>Corolla Altis Grande</b><span>12th Gen · 2017 · Executive presence</span></li>
+              <li><b>Honda City</b><span>5th Gen · 2021 · Refined city sedan</span></li>
+              <li><b>Honda Civic X</b><span>10th Gen · 2016 · Fastback future</span></li>
+              <li><b>Honda Civic XI</b><span>11th Gen · 2022 · Sharp modern tourer</span></li>
+              <li><b>Toyota Yaris</b><span>2020+ · Clean lines</span></li>
+              <li><b>Toyota Prius</b><span>4th Gen · 2016 · Hybrid wedge</span></li>
+            </ul>
+          </div>
+          <div class="vgroup">
+            <h4>SUVs &amp; crossovers <span>10</span></h4>
+            <ul role="list">
+              <li><b>Land Cruiser 300</b><span>2022+ · Desert royalty</span></li>
+              <li><b>Fortuner Legender</b><span>2021+ · Command every road</span></li>
+              <li><b>Prado TX</b><span>2010+ · Adventure staple</span></li>
+              <li><b>Honda BR-V</b><span>2017+ · Seven-seat family SUV</span></li>
+              <li><b>Honda HR-V</b><span>2016+ · Coupé crossover flair</span></li>
+              <li><b>Kia Sportage</b><span>2022+ · Bold tiger-nose SUV</span></li>
+              <li><b>Suzuki Jimny</b><span>2019+ · Pocket off-roader</span></li>
+              <li><b>Suzuki Vitara</b><span>2016+ · City-slick crossover</span></li>
+              <li><b>Hyundai Tucson</b><span>2021+ · Parametric jewel lines</span></li>
+              <li><b>MG HS</b><span>2021+ · Loaded modern SUV</span></li>
+            </ul>
+          </div>
+          <div class="vgroup">
+            <h4>Pickups &amp; vans <span>3</span></h4>
+            <ul role="list">
+              <li><b>Hilux Revo</b><span>2016+ · Unbreakable workhorse</span></li>
+              <li><b>Suzuki Ravi</b><span>1990+ · Mini pickup hero</span></li>
+              <li><b>Suzuki Bolan</b><span>1990+ · Family microvan icon</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== DIAGNOSTICS ============================== -->
+  <section class="section section-alt" id="diagnostics" aria-labelledby="diagnostics-title">
+    <div class="wrap split">
+      <div class="split-copy">
+        <p class="kicker">Live OBD-II &amp; diagnostics</p>
+        <h2 id="diagnostics-title">Real adapter data — or an honest dash</h2>
+        <p>Pair an ELM327-compatible adapter over Bluetooth or Wi-Fi and Meeru reads the standard PIDs your car actually exposes. No adapter, or a PID your ECU doesn't support? The tile shows “—” instead of inventing a number — and you can long-press any tile on the home screen to swap it for another.</p>
+        <ul class="ticks">
+          <li><b>Live telemetry:</b> RPM, coolant temperature, battery voltage, fuel level, vehicle speed, intake air temperature, throttle position and engine load.</li>
+          <li><b>Charging &amp; heat watch:</b> battery voltage and coolant temperature are watched continuously, so a tired battery, failing alternator or overheating engine gets your attention first.</li>
+          <li><b>Trouble codes in plain language:</b> read stored DTCs with 32 built-in explanations, severity hints and what-to-do guidance — not just a code number.</li>
+          <li><b>Clear codes while parked only:</b> Meeru unlocks clearing only at 0 km/h with the engine off and ignition on, so nobody clears a fault mid-drive.</li>
+          <li><b>Read &amp; clear only:</b> Meeru never writes calibrations, changes maps or tunes your ECU. It is a dashboard and a reader — not a remap tool.</li>
+        </ul>
+        <div class="callout warn">
+          <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+          <p><b>Your dashboard light still rules.</b> The check-engine light and every OEM warning remain authoritative. Clearing a code doesn't repair the fault — it will return if the problem persists. If a warning light is flashing or the car feels wrong, pull over safely and call a mechanic.</p>
+        </div>
+      </div>
+      <figure class="split-media reveal">
+        <picture>
+          <source type="image/webp" srcset="assets/img/diag-640.webp 640w, assets/img/diag-1280.webp 1280w" sizes="(min-width: 980px) 560px, 92vw">
+          <img src="assets/img/diag-1280.jpg" srcset="assets/img/diag-640.jpg 640w, assets/img/diag-1280.jpg 1280w" sizes="(min-width: 980px) 560px, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Meeru Diagnostics screen in the Ice Blue theme: RPM and coolant gauges, battery voltage 13.9 V, engine load, fuel level and three trouble codes — P0133, P0420 and P0171 — with plain-language explanations and a parked-only clearing note.">
+        </picture>
+        <figcaption>Diagnostics in Ice Blue: live telemetry, a coolant and charging status line, and trouble codes explained in plain words.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================== VISUALIZER ============================== -->
+  <section class="section" id="visualizer" aria-labelledby="visualizer-title">
+    <div class="wrap split flip">
+      <div class="split-copy">
+        <p class="kicker">Music visualizer</p>
+        <h2 id="visualizer-title">Your music, turned into <span class="grad">light</span></h2>
+        <p>The visualizer listens to the audio already playing on your head unit and renders it as a live 3D wave landscape: layered ridges roll out from a glowing horizon, reacting in real time to the actual frequency content of the track.</p>
+        <ul class="ticks">
+          <li><b>System audio by default:</b> react to whatever music app is playing — no cable, no extra permission for the microphone.</li>
+          <li><b>Optional mic mode:</b> prefer the cabin microphone? Switch to mic-reactive input in one tap.</li>
+          <li><b>Nothing is recorded:</b> audio is analysed live in memory and never saved, stored or uploaded.</li>
+          <li><b>In your colours:</b> the horizon, ridges and particles follow the accent of your current theme, with now-playing info and playback controls over the waves.</li>
+          <li><b>Easy on the eyes at night:</b> deep vignettes and dimmed edges keep the cabin dark while the middle of the screen dances.</li>
+        </ul>
+        <div class="callout info">
+          <svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg>
+          <p><b>Private by design.</b> Whether you choose system audio or the microphone, Meeru uses the signal only to draw the visualizer. There is no recording, no history and no upload — check the screen: it says “Nothing recorded · on-device only”.</p>
+        </div>
+      </div>
+      <figure class="split-media reveal">
+        <picture>
+          <source type="image/webp" srcset="assets/img/viz-640.webp 640w, assets/img/viz-1280.webp 1280w" sizes="(min-width: 980px) 560px, 92vw">
+          <img src="assets/img/viz-1280.jpg" srcset="assets/img/viz-640.jpg 640w, assets/img/viz-1280.jpg 1280w" sizes="(min-width: 980px) 560px, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Meeru Music Visualizer in the Violet theme: glowing purple and lavender 3D wave ridges stretching toward a horizon with a halo, now-playing title Night Drive and playback controls.">
+        </picture>
+        <figcaption>The visualizer in Violet: a live FFT drives 30 wave ridges between you and the horizon.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================== SPORT MODE ============================== -->
+  <section class="section section-alt" id="sport" aria-labelledby="sport-title">
+    <div class="wrap split">
+      <div class="split-copy">
+        <p class="kicker">Sport Mode</p>
+        <h2 id="sport-title">Track-day timing, <span class="grad">zero cloud</span></h2>
+        <p>Pick 0–60, 0–80 or 0–100 km/h, wait for the GPS and OBD-II signals to settle, then launch. Meeru times the run, keeps your best result on the head unit and turns the run into a result card you can share as a PNG.</p>
+        <ul class="ticks">
+          <li><b>Three targets:</b> 0–60, 0–80 and 0–100 km/h with a dedicated best time remembered for each.</li>
+          <li><b>Speed from GPS and OBD-II:</b> the dial and timer follow vehicle speed, with last run and top speed recorded alongside your best.</li>
+          <li><b>Shareable result card:</b> rendered on-device at 1080×1080 with your car, paint, city, time, a “NEW BEST” badge when you earn it and a clear CLOSED COURSE label.</li>
+          <li><b>Nothing leaves the car:</b> best times live in local storage — no leaderboard account, no cloud sync, no audience.</li>
+        </ul>
+        <div class="callout danger">
+          <svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg>
+          <p><b>Closed courses and track days only.</b> Timing acceleration runs on public roads is dangerous and illegal. Meeru shows “Closed course only” on the screen and on every result card for a reason — keep it on the track, and never race on the street.</p>
+        </div>
+      </div>
+      <figure class="split-media reveal">
+        <picture>
+          <source type="image/webp" srcset="assets/img/sport-640.webp 640w, assets/img/sport-1280.webp 1280w" sizes="(min-width: 980px) 560px, 92vw">
+          <img src="assets/img/sport-1280.jpg" srcset="assets/img/sport-640.jpg 640w, assets/img/sport-1280.jpg 1280w" sizes="(min-width: 980px) 560px, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Meeru Sport Mode screen: a speedometer dial at 112 km/h, target chips for 0–60, 0–80 and 0–100 km/h, a best time of 8.21 seconds and a square result card marked Closed course.">
+        </picture>
+        <figcaption>Sport Mode: the live dial, best/last/top-speed stats and the shareable 1080×1080 result card.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================== THEMES ============================== -->
+  <section class="section" id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <header class="section-head center">
+        <p class="kicker">Seven themes · night &amp; day</p>
+        <h2 id="themes-title">Pick a mood. <span class="grad">The whole screen follows.</span></h2>
+        <p class="lead">Each theme recolours the accents, glows, buttons, map route and studio car lighting together — with a dark palette for night and a light palette for daytime glare. Tap a card to switch this page's theme too.</p>
+      </header>
+
+      <ul class="theme-grid" role="list">
+        <li>
+          <button type="button" class="theme-card" data-set-theme="red" aria-pressed="true" style="--sw:#FF3B4E;--swglow:#FF7A88">
+            <picture>
+              <source type="image/webp" srcset="assets/img/home-red-640.webp 640w, assets/img/home-red-1280.webp 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw">
+              <img src="assets/img/home-red-640.jpg" srcset="assets/img/home-red-640.jpg 640w, assets/img/home-red-1280.jpg 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Meeru home dashboard in the Racing Red theme.">
+            </picture>
+            <span class="theme-card-body"><b>Racing Red</b><span>Track-bred crimson glow</span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="theme-card" data-set-theme="blue" aria-pressed="false" style="--sw:#39B8FF;--swglow:#7DD8FF">
+            <picture>
+              <source type="image/webp" srcset="assets/img/home-blue-640.webp 640w, assets/img/home-blue-1280.webp 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw">
+              <img src="assets/img/home-blue-640.jpg" srcset="assets/img/home-blue-640.jpg 640w, assets/img/home-blue-1280.jpg 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Meeru home dashboard in the Ice Blue theme.">
+            </picture>
+            <span class="theme-card-body"><b>Ice Blue</b><span>Glacier cyan clarity</span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="theme-card" data-set-theme="amber" aria-pressed="false" style="--sw:#FFB020;--swglow:#FFD166">
+            <picture>
+              <source type="image/webp" srcset="assets/img/home-amber-640.webp 640w, assets/img/home-amber-1280.webp 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw">
+              <img src="assets/img/home-amber-640.jpg" srcset="assets/img/home-amber-640.jpg 640w, assets/img/home-amber-1280.jpg 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Meeru home dashboard in the Amber theme.">
+            </picture>
+            <span class="theme-card-body"><b>Amber</b><span>Warm golden instrument light</span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="theme-card" data-set-theme="violet" aria-pressed="false" style="--sw:#A56BFF;--swglow:#C9A2FF">
+            <picture>
+              <source type="image/webp" srcset="assets/img/home-violet-640.webp 640w, assets/img/home-violet-1280.webp 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw">
+              <img src="assets/img/home-violet-640.jpg" srcset="assets/img/home-violet-640.jpg 640w, assets/img/home-violet-1280.jpg 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Meeru home dashboard in the Violet theme.">
+            </picture>
+            <span class="theme-card-body"><b>Violet</b><span>Royal midnight amethyst</span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="theme-card" data-set-theme="ember" aria-pressed="false" style="--sw:#FF6A2B;--swglow:#FF9B5C">
+            <picture>
+              <source type="image/webp" srcset="assets/img/home-ember-640.webp 640w, assets/img/home-ember-1280.webp 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw">
+              <img src="assets/img/home-ember-640.jpg" srcset="assets/img/home-ember-640.jpg 640w, assets/img/home-ember-1280.jpg 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Meeru home dashboard in the Ember theme.">
+            </picture>
+            <span class="theme-card-body"><b>Ember</b><span>Sunset copper fire</span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="theme-card" data-set-theme="green" aria-pressed="false" style="--sw:#2EE68A;--swglow:#72F5B4">
+            <picture>
+              <source type="image/webp" srcset="assets/img/home-green-640.webp 640w, assets/img/home-green-1280.webp 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw">
+              <img src="assets/img/home-green-640.jpg" srcset="assets/img/home-green-640.jpg 640w, assets/img/home-green-1280.jpg 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Meeru home dashboard in the Green theme.">
+            </picture>
+            <span class="theme-card-body"><b>Green</b><span>Emerald electric calm</span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="theme-card" data-set-theme="classic" aria-pressed="false" style="--sw:#C9CED6;--swglow:#F2F5FA">
+            <picture>
+              <source type="image/webp" srcset="assets/img/home-classic-640.webp 640w, assets/img/home-classic-1280.webp 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw">
+              <img src="assets/img/home-classic-640.jpg" srcset="assets/img/home-classic-640.jpg 640w, assets/img/home-classic-1280.jpg 1280w" sizes="(min-width: 1100px) 270px, (min-width: 640px) 44vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Meeru home dashboard in the Classic theme.">
+            </picture>
+            <span class="theme-card-body"><b>Classic</b><span>Monochrome OEM silver</span></span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== EXPERIENCE ============================== -->
+  <section class="section section-alt" id="experience" aria-labelledby="experience-title">
+    <div class="wrap split">
+      <div class="split-copy">
+        <p class="kicker">First run &amp; daily life</p>
+        <h2 id="experience-title">Set up in eight friendly steps</h2>
+        <p>The first time Meeru opens it walks you through everything in one pass — no account, no sign-in, no endless permissions wall. You can replay onboarding or change any choice later in settings.</p>
+        <ol class="onboard">
+          <li><b>Welcome to Meeru</b><span>What the launcher does, and how to leave it any time.</span></li>
+          <li><b>Pick your theme</b><span>Seven accents, each with night and day surfaces.</span></li>
+          <li><b>Choose your car</b><span>Pick from the 31-vehicle studio garage.</span></li>
+          <li><b>Paint, rims &amp; plate</b><span>Make it yours before you even drive off.</span></li>
+          <li><b>Welcome &amp; goodbye</b><span>Turn the rituals on or off and set the goodbye delay.</span></li>
+          <li><b>Live OBD-II (optional)</b><span>Pair an ELM327 adapter now, or skip and add it later.</span></li>
+          <li><b>Android Auto</b><span>Choose the OpenHeadunit or DiAuto bridge, or switch it off.</span></li>
+          <li><b>Permissions &amp; finish</b><span>Grant only what you're comfortable with, then press HOME.</span></li>
+        </ol>
+      </div>
+      <div class="experience-cards">
+        <article class="info-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-sun"/></svg></span>
+          <h3>Headlight sync, with a sunset fallback</h3>
+          <p>Follow your head unit's illumination line to switch between dark night and light day surfaces automatically. If your car doesn't report one, Meeru calculates sunrise and sunset for your city locally and flips at those times — no connection needed.</p>
+        </article>
+        <article class="info-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-wifi"/></svg></span>
+          <h3>Offline-first, and it stays that way</h3>
+          <p>Your car, paints, plates, best times, themes and settings live on the head unit. Weather refreshes from Open-Meteo when there is a connection and map tiles are cached from OpenStreetMap for offline use. Nothing is uploaded to a Meeru account — because there isn't one.</p>
+        </article>
+        <article class="info-card reveal">
+          <span class="f-icon" aria-hidden="true"><svg class="ic"><use href="#i-gauge2"/></svg></span>
+          <h3>Fits the screen you already own</h3>
+          <p>Designed around 1280×720 head units, Meeru reflows to a two-column landscape, a three-column ultrawide layout (1024×600, 1920×720) and a portrait stack for tall displays — with touch targets sized for a moving car, not a desktop mouse.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== ANDROID AUTO ============================== -->
+  <section class="section" id="android-auto" aria-labelledby="aa-title">
+    <div class="wrap split">
+      <div class="split-copy">
+        <p class="kicker">Android Auto · optional bridge</p>
+        <h2 id="aa-title">One tap to Android Auto — <span class="grad">through the bridge you choose</span></h2>
+        <p>Meeru keeps a dedicated Android Auto card on the home screen. Tap <b>Connect AA</b> and it asks your chosen helper app to start projection, then queries its state so the card reports what is actually happening.</p>
+        <ul class="ticks">
+          <li><b>Two bridges, configurable:</b> OpenHeadunit Revived (<code>com.andrerinas.headunitrevived</code>) or DiAuto (<code>com.diuto.autobox</code>) — or turn the card off entirely.</li>
+          <li><b>Automation receiver:</b> <code>com.andrerinas.openheadunit.automation.AutomationReceiver</code>, using the intent action prefix <code>com.andrerinas.openheadunit.</code></li>
+          <li><b>Pre-filled head-unit identity:</b> Bluetooth name <code>meer's Alto</code> and MAC address <code>01:1D:B2:52:39:34</code> — both editable in Meeru's Android Auto settings to match your phone's paired device.</li>
+          <li><b>Honest about results:</b> whether wireless projection connects depends on your phone, the bridge version and your head unit's Bluetooth stack. If it doesn't, the card says so instead of pretending.</li>
+        </ul>
+        <div class="callout danger">
+          <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+          <p><b>Third-party bridge · uncertified · use at your own risk.</b> Android Auto is a trademark of Google LLC. Meeru is not affiliated with, endorsed by or certified by Google, and the bridge relies on independent open-source apps (OpenHeadunit by andrerinas, DiAuto / DiPlay) that are not Google-certified Android Auto receivers. Behaviour varies by phone and head unit, and installing third-party software is at your own discretion.</p>
+        </div>
+      </div>
+
+      <aside class="aa-panel reveal" aria-label="How the Android Auto home card works">
+        <div class="aa-card">
+          <div class="aa-card-head"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><b>Android Auto</b><span class="pill pill-accent">OpenHeadunit</span></div>
+          <div class="aa-card-title">Ready when you are</div>
+          <div class="aa-card-sub">Phone <b>meer's Alto</b> · BT <b>01:1D:B2:52:39:34</b><br>Native wireless bridge · one tap from the home card</div>
+          <div class="aa-card-actions">
+            <span class="btn btn-primary btn-sm"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Connect AA</span>
+            <span class="btn btn-ghost btn-sm"><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg>Query state</span>
+          </div>
+          <div class="aa-card-foot">Third-party bridge · uncertified · outside warranty</div>
+        </div>
+        <ol class="aa-flow" role="list">
+          <li><b>You tap “Connect AA”</b><span>Meeru fires <code>ACTION_NATIVE_AA_POKE</code> with the device name and MAC, then <code>ACTION_CONNECT</code> (no UI) to the automation receiver.</span></li>
+          <li><b>The bridge takes over</b><span>OpenHeadunit Revived or DiAuto starts projection on the head unit — Meeru steps out of the way.</span></li>
+          <li><b>Meeru queries state</b><span>The card updates from the bridge's reply, so “Ready”, “Connecting” or “Not installed” is real information.</span></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================== TOUR (VIDEO) ============================== -->
+  <section class="section section-alt" id="tour" aria-labelledby="tour-title">
+    <div class="wrap">
+      <header class="section-head center">
+        <p class="kicker">Video showcase</p>
+        <h2 id="tour-title">Meeru in twenty seconds</h2>
+        <p class="lead">A silent, captioned fly-through of the dashboard, rituals, garage, diagnostics, visualizer and Sport Mode. No audio track — captions are included.</p>
+      </header>
+
+      <figure class="video-figure reveal">
+        <div class="video-frame">
+          <video controls preload="metadata" playsinline width="1280" height="720" poster="assets/video/showcase-poster.jpg" data-showcase>
+            <source src="assets/video/showcase.webm" type="video/webm">
+            <source src="assets/video/showcase.mp4" type="video/mp4">
+            <track kind="captions" src="assets/video/showcase.en.vtt" srclang="en" label="English captions" default>
+            Your browser cannot play embedded video. <a href="assets/video/showcase.mp4">Download the 20-second MP4</a> instead.
+          </video>
+        </div>
+        <figcaption>20 seconds · 1280×720 · H.264 MP4 (1.9 MB) and VP9 WebM (2.0 MB) · captions in English</figcaption>
+      </figure>
+
+      <details class="transcript reveal">
+        <summary><span>Read the tour transcript</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+        <ol>
+          <li>Meeru — the offline-first head-unit launcher built for Pakistan. Version 1.0.</li>
+          <li>Home dashboard: your studio car, live OBD-II tiles, weather, map and Android Auto at a glance.</li>
+          <li>The welcome ritual greets you with a line of light, your car reveal, a chime or spoken hello.</li>
+          <li>Studio Garage: 31 Pakistani vehicles, 12 studio paints, 3 rim styles and province plates.</li>
+          <li>From the Suzuki Alto to the Fortuner Legender — pick yours, or bring a photo.</li>
+          <li>Diagnostics: live telemetry, charging and heat warnings, trouble codes explained in plain language.</li>
+          <li>The music visualizer turns system audio into a 3D wave landscape — nothing is recorded.</li>
+          <li>Sport Mode times 0–60, 0–80 and 0–100 km/h runs on closed courses and makes a shareable card.</li>
+          <li>Switch off and the goodbye ritual shows your drive stats and blinks the headlights.</li>
+          <li>Meeru 1.0 — 14-day free trial, Android 6.0 and up. Your car. Your city. Your drive.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============================== GALLERY ============================== -->
+  <section class="section" id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <header class="section-head center">
+        <p class="kicker">A closer look</p>
+        <h2 id="gallery-title">Real screens, real type sizes</h2>
+        <p class="lead">Illustrative recreations of Meeru's 1280×720 screens, built from the same layouts, colours and copy as the app. Every image below is served as WebP with a JPEG fallback.</p>
+      </header>
+
+      <ul class="gallery" role="list">
+        <li class="reveal">
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="assets/img/garage-640.webp 640w, assets/img/garage-1280.webp 1280w" sizes="(min-width: 980px) 380px, (min-width: 640px) 46vw, 92vw">
+              <img src="assets/img/garage-640.jpg" srcset="assets/img/garage-640.jpg 640w, assets/img/garage-1280.jpg 1280w" sizes="(min-width: 980px) 380px, (min-width: 640px) 46vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Studio Garage screen: Honda Civic X on a studio stage beside the vehicle list, 12 paint swatches, rim options, plate editor and custom-photo buttons.">
+            </picture>
+            <figcaption><b>Studio Garage</b><span>Vehicle list, paints, rims, plate editor and photo-to-studio tools on one screen.</span></figcaption>
+          </figure>
+        </li>
+        <li class="reveal">
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="assets/img/diag-640.webp 640w, assets/img/diag-1280.webp 1280w" sizes="(min-width: 980px) 380px, (min-width: 640px) 46vw, 92vw">
+              <img src="assets/img/diag-640.jpg" srcset="assets/img/diag-640.jpg 640w, assets/img/diag-1280.jpg 1280w" sizes="(min-width: 980px) 380px, (min-width: 640px) 46vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Diagnostics screen in Ice Blue: gauges for RPM and coolant, live telemetry rows, and three DTC cards with severity labels and explanations.">
+            </picture>
+            <figcaption><b>Diagnostics</b><span>Live gauges, telemetry bars and trouble codes with severity labels.</span></figcaption>
+          </figure>
+        </li>
+        <li class="reveal">
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="assets/img/viz-640.webp 640w, assets/img/viz-1280.webp 1280w" sizes="(min-width: 980px) 380px, (min-width: 640px) 46vw, 92vw">
+              <img src="assets/img/viz-640.jpg" srcset="assets/img/viz-640.jpg 640w, assets/img/viz-1280.jpg 1280w" sizes="(min-width: 980px) 380px, (min-width: 640px) 46vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Music Visualizer screen in Violet: purple wave ridges on a dark landscape with a now-playing panel and playback controls.">
+            </picture>
+            <figcaption><b>Music Visualizer</b><span>Layered 3D waves driven by system audio or an optional mic.</span></figcaption>
+          </figure>
+        </li>
+        <li class="reveal">
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="assets/img/sport-640.webp 640w, assets/img/sport-1280.webp 1280w" sizes="(min-width: 980px) 380px, (min-width: 640px) 46vw, 92vw">
+              <img src="assets/img/sport-640.jpg" srcset="assets/img/sport-640.jpg 640w, assets/img/sport-1280.jpg 1280w" sizes="(min-width: 980px) 380px, (min-width: 640px) 46vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Sport Mode screen: a circular speedometer dial, target chips, best and last run times, and a shareable result card reading 8.21 seconds.">
+            </picture>
+            <figcaption><b>Sport Mode</b><span>Timed runs with best-time memory and a ready-to-share result card.</span></figcaption>
+          </figure>
+        </li>
+        <li class="reveal">
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="assets/img/welcome-640.webp 640w, assets/img/welcome-1280.webp 1280w" sizes="(min-width: 980px) 380px, (min-width: 640px) 46vw, 92vw">
+              <img src="assets/img/welcome-640.jpg" srcset="assets/img/welcome-640.jpg 640w, assets/img/welcome-1280.jpg 1280w" sizes="(min-width: 980px) 380px, (min-width: 640px) 46vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Welcome ritual screen: glowing M badge, Good evening heading, the Honda Civic X in the studio and a tap-anywhere prompt.">
+            </picture>
+            <figcaption><b>Welcome ritual</b><span>Ignition badge, line of light, car reveal and your greeting of choice.</span></figcaption>
+          </figure>
+        </li>
+        <li class="reveal">
+          <figure>
+            <picture>
+              <source type="image/webp" srcset="assets/img/goodbye-640.webp 640w, assets/img/goodbye-1280.webp 1280w" sizes="(min-width: 980px) 380px, (min-width: 640px) 46vw, 92vw">
+              <img src="assets/img/goodbye-640.jpg" srcset="assets/img/goodbye-640.jpg 640w, assets/img/goodbye-1280.jpg 1280w" sizes="(min-width: 980px) 380px, (min-width: 640px) 46vw, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Goodbye ritual screen: Drive safe. We'll keep the lights warm. above the Civic X, with drive time, distance, headlight blink card and powering-down countdown.">
+            </picture>
+            <figcaption><b>Goodbye ritual</b><span>Drive time, trip distance, blinking headlights and a warm send-off.</span></figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== DOWNLOAD ============================== -->
+  <section class="section section-alt" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <header class="section-head center">
+        <p class="kicker">Download</p>
+        <h2 id="download-title">Put Meeru on your dashboard</h2>
+        <p class="lead">One signed release APK · Android 6.0 and newer · 14-day free trial, then activate with a code. Sideload it yourself in a couple of minutes — no PC tools required.</p>
+      </header>
+
+      <div class="download-grid">
+        <article class="dl-card reveal">
+          <div class="dl-head">
+            <span class="badge dl-badge" aria-hidden="true"><b>M</b></span>
+            <div>
+              <h3>Meeru 1.0.0</h3>
+              <p>Signed release APK · package <code>com.carlauncher.home</code></p>
+            </div>
+          </div>
+          <a class="btn btn-primary btn-lg btn-block" href="downloads/Meeru-v1.0.apk" download="Meeru-v1.0.apk">
+            <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>Download Meeru-v1.0.apk</span>
+            <span class="btn-sub">802 KB</span>
+          </a>
+          <dl class="dl-facts">
+            <div><dt>Version</dt><dd>1.0.0 · versionCode 2</dd></div>
+            <div><dt>Size</dt><dd>820,970 bytes (802 KB)</dd></div>
+            <div><dt>Requires</dt><dd>Android 6.0+ (API 23) · target API 28</dd></div>
+            <div><dt>Designed for</dt><dd>1280×720 head units · reflows on ultrawide and portrait</dd></div>
+            <div><dt>Signing</dt><dd>v1 + v2 signature schemes · verified</dd></div>
+            <div class="hash-row">
+              <dt>SHA-256</dt>
+              <dd><code class="hash" data-hash>C82222E4B628356CA3D5C90C6F2F9D8EA340913533C4A837AA76A3B42EAFF77D</code> <button type="button" class="copy-btn" data-copy-hash>Copy</button></dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="dl-card reveal">
+          <h3>Install &amp; go</h3>
+          <ol class="install-steps">
+            <li><b>Allow the install.</b><span>Move the APK to your head unit — download it directly, use a USB drive or send it from your phone. Open it and allow “install unknown apps” for your file manager when Android asks.</span></li>
+            <li><b>Open Meeru and finish onboarding.</b><span>Eight quick steps: theme, car, paint, rims, plate, rituals, optional OBD-II and Android Auto.</span></li>
+            <li><b>Make Meeru your home.</b><span>Press HOME, choose Meeru, then pick <strong>Always</strong> — Android keeps your stock launcher installed — switch back any time in Settings → Home app.</span></li>
+            <li><b>Optional extras.</b><span>Pair an ELM327 adapter from Diagnostics, and pick your Android Auto bridge in settings.</span></li>
+          </ol>
+        </article>
+      </div>
+
+      <article class="trial-card reveal" id="activation">
+        <div class="trial-copy">
+          <p class="kicker">Trial &amp; activation</p>
+          <h3>Try everything for 14 days. Then switch it on for good.</h3>
+          <p>The trial starts the first time you open Meeru and unlocks every feature. When it ends, enter your activation code once — it is checked entirely offline on the head unit, so no connection is needed.</p>
+          <ul class="ticks">
+            <li>Codes have the form <span class="code-pill">MEERU-XXXX-YYYY</span> and are verified on-device with an offline checksum.</li>
+            <li>No account, no login and no subscription that phones home.</li>
+            <li>Remaining trial days are shown discreetly in the top bar until you activate.</li>
+          </ul>
+        </div>
+        <div class="trial-visual" aria-hidden="true">
+          <div class="trial-timeline">
+            <div class="tt-head"><span>DAY 1</span><span>14-DAY FREE TRIAL</span><span>DAY 14</span></div>
+            <div class="tt-bar"><i></i></div>
+            <div class="tt-marks"><span>Every feature unlocked</span><span>Activate once · offline forever</span></div>
+          </div>
+          <div class="code-demo">
+            <span>Activation code</span>
+            <b>MEERU-<i>XXXX</i>-<i>YYYY</i></b>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== FAQ ============================== -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-wrap">
+      <header class="section-head center">
+        <p class="kicker">Questions, answered</p>
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <p class="lead">The honest answers about trials, adapters, Android Auto and what Meeru will — and won't — do with your car.</p>
+      </header>
+
+      <div class="faq-list" data-faq>
+        <details class="faq-item">
+          <summary><span>Is Meeru really offline?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Yes. Your garage, paints, plates, themes, best times, drive stats, codes and activation all live on the head unit and work with no connection at all. Three optional features use the internet when it is available: weather from Open-Meteo, map tiles from OpenStreetMap (cached for offline use) and the optional Gemini photo restyle, which uses your own API key. Nothing else phones home — there is no Meeru account.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Which head units does it support?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Any Android 6.0 (API 23) or newer device. Meeru is designed around 1280×720 car head units and reflows to two-column landscape, three-column ultrawide (such as 1024×600 and 1920×720) and a portrait stack for tall screens. It is a HOME launcher, so it works best when set as your default home app.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Do I need an OBD-II adapter?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Only for live telemetry and trouble codes. Meeru works with ELM327-compatible adapters over Bluetooth or Wi-Fi. Without one — or when your car doesn't expose a particular PID — the affected tiles show an honest “—” instead of a made-up value. Everything else (garage, rituals, themes, visualizer, Sport Mode, Android Auto card) works without an adapter.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Can Meeru clear my check-engine light or tune my car?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Meeru can read stored trouble codes and clear them — but only while parked, at 0 km/h with the engine off and ignition on. It never tunes your ECU, writes maps or changes calibration. Clearing a code does not fix the underlying fault: if the problem is still there, the code and the dashboard light will come back. The check-engine light and all OEM warnings remain authoritative, so treat Meeru as a helpful reader, not a replacement for a mechanic.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Does the music visualizer record my microphone?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq-body">
+            <p>No. The visualizer analyses audio live in memory and never records, stores or uploads it. By default it reacts to the audio your head unit is already playing (system audio); microphone-reactive input is optional and off unless you choose it. If you never enable mic mode, Meeru doesn't need the microphone at all.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Is Android Auto official in Meeru?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq-body">
+            <p>No — and Meeru is upfront about it. The home-screen card is a remote control for third-party, uncertified open-source bridges: OpenHeadunit Revived (com.andrerinas.headunitrevived) or DiAuto (com.diuto.autobox), which you install separately on the head unit. Meeru just sends the start and state-query intents. Android Auto is a trademark of Google LLC; Meeru is not affiliated with, endorsed by or certified by Google, and wireless projection only works when your phone, the bridge version and the head unit's Bluetooth stack cooperate.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Is Sport Mode legal on public roads?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq-body">
+            <p>No. Timing 0–60, 0–80 or 0–100 km/h runs belongs on closed courses and track days only. Street racing and timed acceleration runs on public roads are dangerous and illegal. Meeru labels the mode and every result card “Closed course only” for that reason — please keep it on the track.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>How do the 14-day trial and activation work?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq-body">
+            <p>The trial begins the first time you open Meeru and runs for 14 days with every feature available; the top bar shows the days remaining. After that, enter your activation code in the format <code>MEERU-XXXX-YYYY</code>. The code is checked offline on the head unit against a built-in checksum, so it works with no connection and no account, and it stays activated on that device.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Will it replace my stock launcher? How do I go back?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Installing Meeru doesn't remove anything. When you press HOME, Android asks which launcher to use; choose Meeru and “Always” to make it the default. To go back, open Android Settings → Apps → Default apps → Home app and pick your stock launcher — or simply uninstall Meeru. Nothing on the head unit is modified outside Meeru's own storage.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Where does the data and artwork come from?</span><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="faq-body">
+            <p>Map data © OpenStreetMap contributors (openstreetmap.org); weather by Open-Meteo (open-meteo.com); Android Auto bridging built around OpenHeadunit by andrerinas and DiAuto / DiPlay, independent open-source projects; optional photo restyling by Google Gemini with a key you supply. The vehicle artwork, icons and interface are drawn in-app, and the screens shown on this page are recreations of Meeru's layouts rather than photographs of a physical head unit.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="Meeru — back to top">
+        <span class="badge brand-badge" aria-hidden="true"><b>M</b></span>
+        <span class="brand-word">MEERU</span>
+      </a>
+      <p>The offline-first car head-unit launcher built for Pakistan. Your car. Your city. Your drive.</p>
+      <p class="footer-version">Version 1.0.0 · Android 6.0+ · 1280×720 and beyond</p>
+    </div>
+
+    <nav class="footer-col" aria-label="Explore">
+      <h2>Explore</h2>
+      <ul role="list">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#rituals">Welcome &amp; goodbye</a></li>
+        <li><a href="#garage">Studio Garage</a></li>
+        <li><a href="#diagnostics">Diagnostics</a></li>
+        <li><a href="#visualizer">Visualizer</a></li>
+        <li><a href="#sport">Sport Mode</a></li>
+        <li><a href="#themes">Themes</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Get Meeru">
+      <h2>Get Meeru</h2>
+      <ul role="list">
+        <li><a href="#download">Download APK</a></li>
+        <li><a href="#download">Install guide</a></li>
+        <li><a href="#activation">Trial &amp; activation</a></li>
+        <li><a href="#tour">Video tour</a></li>
+        <li><a href="#gallery">Screens</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Data &amp; credits</h2>
+      <ul class="credits" role="list">
+        <li><b>Maps:</b> © OpenStreetMap contributors</li>
+        <li><b>Weather:</b> Open-Meteo</li>
+        <li><b>Android Auto bridges:</b> OpenHeadunit by andrerinas · DiAuto / DiPlay</li>
+        <li><b>Optional photo restyling:</b> Google Gemini (your own key)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer-legal">
+    <p>Meeru is an independent project and is not affiliated with, endorsed by or certified by Google, OpenHeadunit, DiPlay or any vehicle manufacturer. Android Auto is a trademark of Google LLC. The Android Auto card relies on third-party, uncertified bridge apps; behaviour varies by phone and head unit, and you install them at your own discretion. OBD-II features are read-only plus parked code clearing — Meeru never tunes your engine or ECU. Sport Mode timing is for closed courses and track days only. Obey traffic laws, keep your eyes on the road and set up Meeru while parked.</p>
+    <p class="copyright">© <span data-year>2026</span> Meeru · Version 1.0.0 · Built offline-first for Pakistani roads.</p>
+  </div>
+</footer>
+
+</body>
+</html>

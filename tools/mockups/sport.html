@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" class="theme-red">
+<head>
+<meta charset="utf-8">
+<title>Meeru Sport Mode mockup</title>
+<link rel="stylesheet" href="mock.css">
+<script src="car.js"></script>
+<script src="mock.js"></script>
+<style>
+  .sport-main { flex: 1; min-height: 0; display: flex; gap: 14px; margin-top: 10px; }
+  .gpanel { padding: 16px 18px 16px; border-radius: 24px; background: var(--card); border: 1.25px solid var(--stroke); display: flex; flex-direction: column; min-height: 0; }
+  .gpanel h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; font: 700 20px var(--font-cond); letter-spacing: .02em; }
+  .gpanel h3 small { font: 600 12.5px var(--font); color: var(--dim); letter-spacing: .02em; }
+  .sleft { flex: 0 0 430px; align-items: stretch; justify-content: space-between; }
+  .dialwrap { position: relative; height: 280px; display: flex; align-items: center; justify-content: center; }
+  .dialwrap svg { width: 280px; height: 280px; }
+  .chips { display: flex; gap: 8px; margin-top: 2px; }
+  .chips span { flex: 1; text-align: center; padding: 10px 0; border-radius: 13px; font: 600 14.5px var(--font); color: var(--dim); background: var(--card2); border: 1.25px solid transparent; white-space: nowrap; }
+  .chips span.on { color: var(--glow); background: var(--accent-soft); border-color: var(--accent-line); box-shadow: 0 0 22px var(--accent-soft); }
+  .sstats { display: flex; gap: 10px; margin-top: 12px; }
+  .sstat { flex: 1; padding: 11px 14px 12px; border-radius: 17px; background: var(--card2); border: 1.25px solid var(--stroke); }
+  .sstat .k { font: 600 11px var(--font); letter-spacing: .15em; color: var(--dim); }
+  .sstat .v { margin-top: 4px; font: 700 32px/1 var(--font-cond); letter-spacing: .01em; display: flex; align-items: baseline; gap: 5px; }
+  .sstat .v small { font: 600 14px var(--font-cond); color: var(--dim); }
+  .sstat.best { border-color: var(--accent-line); background: linear-gradient(180deg, var(--accent-soft), rgba(255, 255, 255, .01)); }
+  .sstat.best .v { color: var(--glow); text-shadow: 0 0 22px var(--accent-soft); }
+  .sbtns { display: flex; gap: 9px; margin-top: 12px; }
+  .sbtns .btn { flex: 1; height: 48px; border-radius: 15px; font-size: 15.5px; letter-spacing: .04em; }
+  .sbtns .btn .ic { font-size: 18px; }
+  .sright { flex: 1; min-width: 0; align-items: center; }
+  .cardwrap { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; width: 100%; }
+  .rcard { width: 392px; height: 392px; border-radius: 30px; padding: 24px 26px 20px; position: relative; overflow: hidden; display: flex; flex-direction: column;
+    background: radial-gradient(120% 90% at 12% 0%, var(--deep), transparent 62%), radial-gradient(120% 110% at 100% 100%, var(--accent-soft), transparent 60%), linear-gradient(160deg, #121B29 0%, #0A0F18 60%, #070A10 100%);
+    border: 1.5px solid var(--accent-line); box-shadow: 0 26px 60px rgba(0, 0, 0, .55), 0 0 60px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, .08); }
+  .rcard::before { content: ""; position: absolute; right: -70px; top: -70px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, var(--accent-soft), transparent 68%); }
+  .rc-top { display: flex; align-items: center; justify-content: space-between; }
+  .rc-brand { display: flex; align-items: center; gap: 9px; font: 600 12px var(--font); letter-spacing: .32em; color: var(--glow); }
+  .rc-brand .badge { width: 32px; height: 32px; font-size: 32px; }
+  .rc-brand .badge b { font-size: 16px; }
+  .rc-top .pill { font-size: 11.5px; padding: 5px 11px; letter-spacing: .1em; }
+  .rc-label { margin-top: 26px; font: 600 13px var(--font); letter-spacing: .24em; color: var(--dim); }
+  .rc-time { margin-top: 4px; font: 700 96px/0.95 var(--font-cond); letter-spacing: -.01em; display: flex; align-items: baseline; gap: 8px; text-shadow: 0 0 44px var(--accent-soft); }
+  .rc-time small { font: 600 30px var(--font-cond); color: var(--dim); letter-spacing: .02em; }
+  .rc-best { display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; margin-top: 10px; padding: 7px 13px; border-radius: 99px; font: 700 12px var(--font); letter-spacing: .12em; color: #fff; background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #000)); box-shadow: 0 6px 22px var(--accent-soft); }
+  .theme-classic .rc-best, .theme-amber .rc-best { color: #0B0F15; }
+  .rc-divider { height: 1px; margin: 18px 0 13px; background: linear-gradient(90deg, var(--accent-line), transparent); }
+  .rc-car { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .rc-car b { font: 700 24px var(--font-cond); letter-spacing: .015em; }
+  .rc-car span { font-size: 13px; color: var(--dim); white-space: nowrap; }
+  .rc-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; font-size: 12.5px; color: var(--dim); letter-spacing: .02em; }
+  .rc-meta .ic { font-size: 15px; color: var(--accent); vertical-align: -2px; margin-right: 5px; }
+  .rc-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--faint); letter-spacing: .06em; }
+  .snote { margin-top: 10px; font-size: 12.5px; color: var(--faint); text-align: center; letter-spacing: .01em; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <header class="pagehead">
+    <div class="badge"><b>M</b></div>
+    <div>
+      <h1>Sport Mode</h1>
+      <p>Timed 0–60, 0–80 &amp; 0–100 km/h runs · best times remembered · shareable result cards</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill pill-ok" style="padding:8px 14px;font-size:13.5px">● GPS + OBD-II</div>
+    <div class="pill pill-warn" style="padding:8px 14px;font-size:13.5px">CLOSED COURSE ONLY</div>
+  </header>
+
+  <main class="sport-main">
+    <section class="gpanel sleft">
+      <div class="dialwrap">
+        <svg id="dial" viewBox="0 0 286 286" aria-hidden="true"></svg>
+      </div>
+      <div class="chips"><span class="on">0–60 km/h</span><span>0–80 km/h</span><span>0–100 km/h</span></div>
+      <div class="sstats">
+        <div class="sstat best">
+          <div class="k">BEST · 0–60</div>
+          <div class="v">8.21<small>s</small></div>
+        </div>
+        <div class="sstat">
+          <div class="k">LAST RUN</div>
+          <div class="v">8.64<small>s</small></div>
+        </div>
+        <div class="sstat">
+          <div class="k">TOP SPEED</div>
+          <div class="v">118<small>km/h</small></div>
+        </div>
+      </div>
+      <div class="sbtns">
+        <button class="btn btn-accent"><span data-ic="play"></span>START RUN</button>
+        <button class="btn"><span data-ic="image"></span>SHARE CARD</button>
+      </div>
+    </section>
+
+    <section class="gpanel sright">
+      <h3 style="align-self:flex-start">Result card <small>rendered on-device at 1080 × 1080 · shared as PNG</small></h3>
+      <div class="cardwrap">
+        <div class="rcard">
+          <div class="rc-top">
+            <div class="rc-brand"><div class="badge"><b>M</b></div>SPORT MODE</div>
+            <div class="pill pill-accent">CLOSED COURSE</div>
+          </div>
+          <div class="rc-label">0–60 KM/H · TIMED RUN</div>
+          <div class="rc-time">8.21<small>s</small></div>
+          <div class="rc-best"><span data-ic="sparkle"></span>NEW BEST</div>
+          <div class="rc-divider"></div>
+          <div class="rc-car"><b>Honda Civic X</b><span>Racing Red</span></div>
+          <div class="rc-meta">
+            <span><span data-ic="pin"></span>Islamabad · 18:41</span>
+            <span><span data-ic="speed"></span>GPS + OBD-II</span>
+          </div>
+          <div class="rc-foot"><span>MEERU · SPORT MODE</span><span>KEEP IT ON THE TRACK</span></div>
+        </div>
+      </div>
+      <p class="snote">Best time stays on this head unit · no account, no cloud. Timed runs are for closed courses and track days only.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('dial');
+  const cs = getComputedStyle(document.documentElement);
+  const accent = cs.getPropertyValue('--accent').trim() || '#FF3B4E';
+  const glow = cs.getPropertyValue('--glow').trim() || '#FF7A88';
+  const dim = '#9BA8BA', danger = '#FF4658';
+  const cx = 143, cy = 150, r = 108, max = 220, value = 112;
+  const A0 = 140, A1 = 400; // degrees, clockwise from +x
+  const ang = (v) => (A0 + (A1 - A0) * (v / max)) * Math.PI / 180;
+  const pt = (a, rad) => [cx + Math.cos(a) * rad, cy + Math.sin(a) * rad];
+  function el(name, attrs, text) { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+  function arc(v0, v1, rad) {
+    const a = pt(ang(v0), rad), b = pt(ang(v1), rad);
+    const large = (ang(v1) - ang(v0)) > Math.PI ? 1 : 0;
+    return `M ${a[0].toFixed(2)} ${a[1].toFixed(2)} A ${rad} ${rad} 0 ${large} 1 ${b[0].toFixed(2)} ${b[1].toFixed(2)}`;
+  }
+  svg.innerHTML = `
+    <defs>
+      <filter id="dglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+      <radialGradient id="dglowbg" cx="0.5" cy="0.56" r="0.5"><stop offset="0" stop-color="${accent}" stop-opacity="0.22"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient>
+      <linearGradient id="darc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${accent}"/><stop offset="1" stop-color="${glow}"/></linearGradient>
+    </defs>
+    <circle cx="${cx}" cy="${cy}" r="136" fill="url(#dglowbg)"/>
+    <circle cx="${cx}" cy="${cy}" r="128" fill="none" stroke="#1B2636" stroke-width="1.5"/>
+    <circle cx="${cx}" cy="${cy}" r="124" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>`;
+
+  // ticks & labels
+  for (let v = 0; v <= max; v += 5) {
+    const a = ang(v), major = v % 20 === 0, mid = v % 10 === 0;
+    const p1 = pt(a, r - (major ? 17 : mid ? 12 : 8)), p2 = pt(a, r - 2);
+    svg.appendChild(el('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: v >= 180 ? 'rgba(255,70,88,.75)' : major ? '#C7D3E3' : '#4C5C72', 'stroke-width': major ? 2.4 : 1.3, 'stroke-linecap': 'round' }));
+    if (major) {
+      const lp = pt(a, r - 31);
+      svg.appendChild(el('text', { x: lp[0], y: lp[1] + 4, 'text-anchor': 'middle', 'font-family': 'Bahnschrift, Segoe UI, sans-serif', 'font-size': 12, 'font-weight': 600, fill: '#8DA0B8' }, String(v)));
+    }
+  }
+  // tracks
+  svg.appendChild(el('path', { d: arc(0, max, r), fill: 'none', stroke: '#1A2534', 'stroke-width': 9, 'stroke-linecap': 'round' }));
+  svg.appendChild(el('path', { d: arc(180, 220, r), fill: 'none', stroke: danger, 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.55 }));
+  svg.appendChild(el('path', { d: arc(0, value, r), fill: 'none', stroke: 'url(#darc)', 'stroke-width': 12, 'stroke-linecap': 'round', filter: 'url(#dglow)', opacity: 0.8 }));
+  svg.appendChild(el('path', { d: arc(0, value, r), fill: 'none', stroke: 'url(#darc)', 'stroke-width': 9, 'stroke-linecap': 'round' }));
+  // needle
+  const na = ang(value), tip = pt(na, r - 30), tail = pt(na + Math.PI, 16);
+  svg.appendChild(el('line', { x1: tail[0], y1: tail[1], x2: tip[0], y2: tip[1], stroke: glow, 'stroke-width': 3.2, 'stroke-linecap': 'round', filter: 'url(#dglow)' }));
+  svg.appendChild(el('line', { x1: tail[0], y1: tail[1], x2: tip[0], y2: tip[1], stroke: '#FFFFFF', 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
+  svg.appendChild(el('circle', { cx, cy, r: 13, fill: '#0C121C', stroke: '#33445A', 'stroke-width': 2 }));
+  svg.appendChild(el('circle', { cx, cy, r: 7, fill: accent }));
+  svg.appendChild(el('circle', { cx, cy, r: 7, fill: 'none', stroke: glow, 'stroke-width': 1.5 }));
+  // centre readout: big speed sits below the hub inside the open bottom wedge
+  svg.appendChild(el('text', { x: cx, y: cy + 70, 'text-anchor': 'middle', 'font-family': 'Bahnschrift, Segoe UI, sans-serif', 'font-size': 54, 'font-weight': 700, fill: '#F2F5FA' }, String(value)));
+  svg.appendChild(el('text', { x: cx, y: cy + 92, 'text-anchor': 'middle', 'font-family': 'Bahnschrift, Segoe UI, sans-serif', 'font-size': 15, 'font-weight': 600, 'letter-spacing': 3, fill: '#8DA0B8' }, 'KM/H · GPS + OBD'));
+})();
+</script>
+</body>
+</html>

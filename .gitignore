@@ -1,0 +1,14 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+
+# Signing secrets — keep local, never publish
+keystore/
+keystore.properties
+
+# Local tooling dependencies and generated test artefacts
+tools/node_modules/
+tools/qr_out/

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Car art contact sheet</title>
+<script src="car.js"></script>
+<style>
+  body { margin: 0; background: #070A0F; color: #F2F5FA; font-family: "Segoe UI", sans-serif; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 12px; }
+  .cell { background: radial-gradient(ellipse at 50% 78%, #1a2434, #0c121b 60%, #070a0f); border: 1px solid #1F2B3C; border-radius: 20px; padding: 8px 10px 4px; }
+  .cell h3 { margin: 4px 6px 0; font-size: 15px; font-weight: 600; letter-spacing: .04em; }
+  .cell svg { width: 100%; height: auto; display: block; }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<script>
+  const items = [
+    { title: 'Hatchback · Suzuki Alto · Solar Silver · Sport Alloy', kind: 'hatch', paint: '#B8C0CA', rim: 'sport', province: 'punjab', plate: 'LEB-1234', accent: '#FF3B4E' },
+    { title: 'Sedan · Honda Civic XI · Pearl White · Mesh Spoke', kind: 'sedan', paint: '#EDEFF2', rim: 'mesh', province: 'islamabad', plate: 'ICT-902', accent: '#39B8FF', accentGlow: '#7DD8FF' },
+    { title: 'Liftback · Honda Civic X · Racing Red · Sport Alloy', kind: 'liftback', paint: '#D61F2C', rim: 'sport', province: 'punjab', plate: 'LEB-1234', accent: '#FF3B4E' },
+    { title: 'SUV · Land Cruiser 300 · Pearl White · Mesh Spoke', kind: 'suv', paint: '#EDEFF2', rim: 'mesh', province: 'kpk', plate: 'KPK-771', accent: '#2EE68A', accentGlow: '#72F5B4' },
+    { title: 'Crossover · Kia Sportage · Gunmetal Grey · Black Steel', kind: 'crossover', paint: '#4A5058', rim: 'steel', province: 'sindh', plate: 'AKD-455', accent: '#FFB020', accentGlow: '#FFD166' },
+    { title: 'Pickup · Hilux Revo · Midnight Blue · Mesh Spoke', kind: 'pickup', paint: '#122B5C', rim: 'mesh', province: 'punjab', plate: 'LEB-808', accent: '#A56BFF', accentGlow: '#C9A2FF' },
+    { title: 'Van · Suzuki Bolan · Desert Beige · Black Steel', kind: 'van', paint: '#C9B28B', rim: 'steel', province: 'kpk', plate: 'KPK-120', accent: '#FF6A2B', accentGlow: '#FF9B5C' },
+    { title: 'Sedan · Corolla ’92 · Emerald Green · Sport Alloy', kind: 'sedan', paint: '#0F5C3A', rim: 'sport', province: 'punjab', plate: 'LEA-1992', accent: '#2EE68A', accentGlow: '#72F5B4' },
+    { title: 'Hatchback · Swift · Sunset Orange · Sport Alloy', kind: 'hatch', paint: '#E0621A', rim: 'sport', province: 'islamabad', plate: 'ICT-321', accent: '#FF6A2B', accentGlow: '#FF9B5C' }
+  ];
+  const grid = document.getElementById('grid');
+  for (const it of items) {
+    const d = document.createElement('div');
+    d.className = 'cell';
+    d.innerHTML = '<h3>' + it.title + '</h3>' + MeeruCars.svg(it);
+    grid.appendChild(d);
+  }
+</script>
+</body>
+</html>

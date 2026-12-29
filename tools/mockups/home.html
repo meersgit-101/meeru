@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" class="theme-red">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>Meeru home dashboard mockup</title>
+<link rel="stylesheet" href="mock.css">
+<script src="car.js"></script>
+<script src="mock.js"></script>
+</head>
+<body>
+<div class="screen">
+  <header class="topbar">
+    <div class="badge"><b>M</b></div>
+    <div class="greet">
+      <h1>Good evening · Honda Civic X</h1>
+      <p>Tuesday, 29 December</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill pill-outline wpill"><span data-ic="sun"></span>24° · Islamabad</div>
+    <div class="clock">18:42</div>
+    <div class="pill pill-warn trial">TRIAL · 9d left</div>
+    <button class="btn btn-ic" aria-label="Power"><span data-ic="power"></span></button>
+    <button class="btn btn-ic" aria-label="Settings"><span data-ic="settings"></span></button>
+  </header>
+
+  <main class="home-main">
+    <section class="stage">
+      <div class="stage-head"><span class="live">● STUDIO GARAGE</span><span class="yrs">10th Gen · 2016</span></div>
+      <div class="stage-car" data-car data-kind="liftback" data-paint="#D61F2C" data-rim="sport" data-plate="LEB-1234" data-province="punjab"></div>
+      <div class="stage-info">
+        <div class="grow">
+          <h2>Honda Civic X</h2>
+          <p>Racing Red · Sport Alloy · LEB-1234</p>
+        </div>
+        <button class="btn"><span data-ic="car"></span>Garage</button>
+      </div>
+    </section>
+
+    <div class="home-right">
+      <div class="tiles">
+        <div class="tile">
+          <div class="tile-top"><span data-ic="rpm"></span>RPM</div>
+          <div class="tile-val">2,450</div>
+          <div class="tile-sub">Engine speed</div>
+        </div>
+        <div class="tile">
+          <div class="tile-top"><span data-ic="coolant"></span>COOLANT</div>
+          <div class="tile-val">86<small>°C</small></div>
+          <div class="tile-sub">Coolant temp</div>
+        </div>
+        <div class="tile">
+          <div class="tile-top"><span data-ic="battery"></span>BATTERY</div>
+          <div class="tile-val">13.9<small>V</small></div>
+          <div class="tile-sub">Battery / charging</div>
+        </div>
+        <div class="tile">
+          <div class="tile-top"><span data-ic="fuel"></span>FUEL</div>
+          <div class="tile-val">62<small>%</small></div>
+          <div class="tile-sub">Fuel level</div>
+        </div>
+        <div class="tile">
+          <div class="tile-top"><span data-ic="speed"></span>SPEED</div>
+          <div class="tile-val">0<small>km/h</small></div>
+          <div class="tile-sub">OBD-II · parked</div>
+        </div>
+        <div class="tile">
+          <div class="tile-top"><span data-ic="sun"></span>WEATHER</div>
+          <div class="tile-val">24<small>°C</small></div>
+          <div class="tile-sub">Clear · 24°/13°</div>
+        </div>
+      </div>
+
+      <div class="home-bottom">
+        <div class="mapcard">
+          <svg class="map" viewBox="0 0 280 245" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <filter id="mapGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.2"/></filter>
+              <linearGradient id="mapFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060A10" stop-opacity="0"/><stop offset="1" stop-color="#060A10" stop-opacity=".72"/></linearGradient>
+            </defs>
+            <rect width="280" height="245" fill="#0B131C"/>
+            <!-- city blocks -->
+            <g fill="#111C29">
+              <rect x="10" y="12" width="54" height="40" rx="6"/><rect x="74" y="12" width="42" height="26" rx="6"/><rect x="126" y="10" width="60" height="34" rx="6"/><rect x="196" y="14" width="72" height="44" rx="6"/>
+              <rect x="16" y="66" width="38" height="46" rx="6"/><rect x="64" y="64" width="52" height="30" rx="6"/><rect x="126" y="58" width="44" height="40" rx="6"/><rect x="182" y="70" width="46" height="34" rx="6"/><rect x="238" y="70" width="42" height="46" rx="6"/>
+              <rect x="10" y="126" width="40" height="34" rx="6"/><rect x="60" y="158" width="44" height="36" rx="6"/><rect x="190" y="122" width="36" height="30" rx="6"/><rect x="236" y="132" width="44" height="32" rx="6"/>
+              <rect x="22" y="204" width="48" height="36" rx="6"/><rect x="82" y="208" width="38" height="32" rx="6"/><rect x="232" y="178" width="46" height="34" rx="6"/>
+            </g>
+            <!-- parks -->
+            <g fill="#0E2620">
+              <rect x="74" y="40" width="54" height="22" rx="6"/><rect x="170" y="46" width="34" height="22" rx="6"/><rect x="114" y="134" width="64" height="34" rx="8"/><rect x="206" y="210" width="60" height="30" rx="8"/>
+            </g>
+            <!-- lake / river -->
+            <path d="M0 182 C 54 170, 96 196, 150 184 S 236 156, 280 168 L 280 190 C 236 178, 200 206, 150 204 S 54 192, 0 204 Z" fill="#0D283C"/>
+            <!-- minor roads -->
+            <g stroke="#1C2C3E" stroke-width="2.2" fill="none">
+              <path d="M0 56 H280 M0 104 H280 M0 128 H280 M0 166 H280 M0 218 H280"/>
+              <path d="M68 0 V245 M120 0 V245 M176 0 V245 M232 0 V245 M278 0 V245"/>
+            </g>
+            <!-- major roads -->
+            <g stroke="#2C4259" stroke-width="5.2" fill="none" stroke-linecap="round">
+              <path d="M0 86 C 60 84, 96 122, 150 122 S 232 92, 280 96"/>
+              <path d="M40 0 C 52 64, 100 118, 118 168 S 142 214, 152 245"/>
+              <path d="M204 0 C 196 60, 208 118, 200 170 S 190 222, 204 245"/>
+            </g>
+            <g stroke="#3A5674" stroke-width="1.1" fill="none" stroke-dasharray="7 7"><path d="M0 86 C 60 84, 96 122, 150 122 S 232 92, 280 96"/></g>
+            <!-- route -->
+            <path d="M 48 214 L 100 184 L 118 168 L 150 128 L 190 108 L 204 84 L 228 62" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".35" filter="url(#mapGlow)"/>
+            <path d="M 48 214 L 100 184 L 118 168 L 150 128 L 190 108 L 204 84 L 228 62" fill="none" stroke="var(--glow)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="228" cy="62" r="13" fill="var(--accent-soft)"/><circle cx="228" cy="62" r="6.5" fill="var(--accent)" stroke="#fff" stroke-width="2.2"/>
+            <circle cx="48" cy="214" r="10" fill="#0B131C" stroke="var(--accent)" stroke-width="2.4"/><circle cx="48" cy="214" r="3.4" fill="var(--glow)"/>
+            <!-- labels -->
+            <g font-family="Segoe UI, sans-serif" font-size="8.6" font-weight="600">
+              <text x="86" y="140" fill="#54708C" letter-spacing=".6">F-6/3</text>
+              <text x="212" y="40" fill="#54708C" letter-spacing=".6">Blue Area</text>
+              <text x="24" y="232" fill="#4D6884" letter-spacing=".5">Jinnah Ave</text>
+              <text x="122" y="156" fill="#3E7A66" letter-spacing=".5">Fatima Jinnah Park</text>
+            </g>
+            <rect width="280" height="245" fill="url(#mapFade)"/>
+          </svg>
+          <div class="pill map-chip"><span data-ic="pin"></span>Islamabad</div>
+          <div class="map-foot"><span>© OpenStreetMap</span><span>Blue Area · 6 km</span></div>
+        </div>
+
+        <div class="aacard">
+          <div class="aa-head"><span data-ic="phone"></span><b>Android Auto</b><span class="pill pill-accent">OpenHeadunit</span></div>
+          <div class="aa-title">Ready when you are</div>
+          <div class="aa-sub">Phone <b>meer's Alto</b> · BT <b>01:1D:B2:52:39:34</b><br>Native wireless bridge · one tap from the home card</div>
+          <div class="aa-actions">
+            <button class="btn btn-accent"><span data-ic="play"></span>Connect AA</button>
+            <button class="btn"><span data-ic="wifi"></span>Query state</button>
+          </div>
+          <div class="aa-foot">Third-party bridge · uncertified · outside warranty</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="dock" aria-label="Dock">
+    <div class="dock-item on"><span data-ic="home"></span>Home</div>
+    <div class="dock-item"><span data-ic="car"></span>Garage</div>
+    <div class="dock-item"><span data-ic="diag"></span>Diagnostics</div>
+    <div class="dock-item"><span data-ic="music"></span>Visualizer</div>
+    <div class="dock-item"><span data-ic="flag"></span>Sport</div>
+    <div class="dock-end">MEERU 1.0</div>
+  </nav>
+</div>
+</body>
+</html>

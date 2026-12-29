@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" class="theme-red">
+<head>
+<meta charset="utf-8">
+<title>Meeru goodbye ritual mockup</title>
+<link rel="stylesheet" href="mock.css">
+<script src="car.js"></script>
+<script src="mock.js"></script>
+<style>
+  .goodbye { align-items: center; text-align: center; padding-top: 30px; }
+  .goodbye::before {
+    background:
+      radial-gradient(620px 320px at 50% 14%, var(--accent-soft), transparent 70%),
+      radial-gradient(820px 380px at 50% 78%, var(--accent-soft), transparent 72%),
+      radial-gradient(1200px 320px at 50% 116%, rgba(0, 0, 0, .62), transparent 70%);
+  }
+  .g-mark { display: flex; align-items: center; gap: 12px; font: 600 15px var(--font); letter-spacing: .58em; color: var(--glow); padding-left: .58em; }
+  .g-mark .badge { width: 34px; height: 34px; font-size: 34px; }
+  .g-mark .badge b { font-size: 17px; }
+  .g-title { margin-top: 16px; font: 700 52px/1.05 var(--font-cond); letter-spacing: .005em; text-shadow: 0 0 44px var(--accent-soft), 0 6px 28px rgba(0, 0, 0, .6); }
+  .g-title span { color: var(--glow); }
+  .g-sub { margin-top: 10px; font-size: 16.5px; color: var(--dim); letter-spacing: .02em; }
+  .g-car { width: 700px; height: 252px; margin-top: 8px; display: flex; align-items: center; justify-content: center; }
+  .g-car svg { width: 100%; height: auto; filter: drop-shadow(0 22px 32px rgba(0, 0, 0, .62)); }
+  .g-stats { display: flex; gap: 14px; margin-top: 16px; align-items: stretch; }
+  .g-stat { min-width: 218px; padding: 13px 22px 14px; border-radius: 22px; background: var(--card); border: 1.25px solid var(--stroke); text-align: left; position: relative; overflow: hidden; }
+  .g-stat::after { content: ""; position: absolute; right: -34px; top: -40px; width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle, var(--accent-soft), transparent 68%); }
+  .g-stat .k { font: 600 11.5px var(--font); letter-spacing: .16em; color: var(--dim); }
+  .g-stat .v { margin-top: 5px; font: 700 36px/1 var(--font-cond); letter-spacing: .01em; display: flex; align-items: baseline; gap: 7px; }
+  .g-stat .v small { font: 600 15px var(--font-cond); color: var(--dim); letter-spacing: .04em; }
+  .g-stat.wide { min-width: 250px; }
+  .g-stat.wide .v { color: var(--glow); }
+  .g-stat .ctx { margin-top: 5px; font-size: 12.5px; color: var(--faint); letter-spacing: .03em; }
+  .g-foot { position: absolute; left: 28px; right: 28px; bottom: 22px; display: flex; align-items: center; justify-content: space-between; }
+  .g-foot .pill { font-size: 13.5px; padding: 8px 15px; gap: 8px; }
+  .g-foot .pill .ic { font-size: 17px; color: var(--accent); }
+  .g-bar { display: flex; align-items: center; gap: 12px; font: 600 15px var(--font); color: var(--dim); letter-spacing: .03em; }
+  .g-bar .track { width: 170px; height: 6px; border-radius: 99px; background: var(--card2); overflow: hidden; border: 1px solid var(--stroke); }
+  .g-bar .track i { display: block; height: 100%; width: 62%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--glow)); box-shadow: 0 0 12px var(--accent); }
+  .g-bar b { color: var(--text); font-weight: 700; font-family: var(--font-cond); font-size: 19px; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<div class="screen goodbye">
+  <div class="g-mark"><div class="badge"><b>M</b></div>MEERU</div>
+  <div class="g-title">Drive safe. <span>We'll keep the lights warm.</span></div>
+  <div class="g-sub">Goodbye · Honda Civic X · Tuesday, 29 December</div>
+  <div class="g-car" data-car data-kind="liftback" data-paint="#D61F2C" data-rim="sport" data-plate="LEB-1234" data-province="punjab" data-uid="gc"></div>
+  <div class="g-stats">
+    <div class="g-stat">
+      <div class="k">THIS DRIVE · TIME</div>
+      <div class="v">0h 42m</div>
+      <div class="ctx">Engine running time</div>
+    </div>
+    <div class="g-stat">
+      <div class="k">THIS DRIVE · DISTANCE</div>
+      <div class="v">18.6<small>km</small></div>
+      <div class="ctx">GPS trip distance</div>
+    </div>
+    <div class="g-stat wide">
+      <div class="k">GOODBYE RITUAL</div>
+      <div class="v">Headlights<span>blink</span></div>
+      <div class="ctx">Delay, sound & screen configurable</div>
+    </div>
+  </div>
+  <div class="g-foot">
+    <div class="g-bar"><span>Powering down in</span><span class="track"><i></i></span><b>3</b></div>
+    <div class="pill pill-outline"><span data-ic="shield"></span>OEM lights & power state stay authoritative</div>
+  </div>
+</div>
+</body>
+</html>

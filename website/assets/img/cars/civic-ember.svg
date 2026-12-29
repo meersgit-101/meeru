@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="Studio-lit car illustration">
+  <defs><linearGradient id="hero-ember-paint" x1="0" y1="120" x2="0" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e77d85"/>
+      <stop offset="0.32" stop-color="#ed9aa0"/>
+      <stop offset="0.52" stop-color="#D61F2C"/>
+      <stop offset="0.82" stop-color="#96161f"/>
+      <stop offset="1" stop-color="#600e14"/>
+    </linearGradient><linearGradient id="hero-ember-sheen" x1="0" y1="120" x2="0" y2="252" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient><linearGradient id="hero-ember-glass" x1="0" y1="126" x2="0" y2="212" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2A3D57"/>
+      <stop offset="0.45" stop-color="#121D2E"/>
+      <stop offset="1" stop-color="#070C14"/>
+    </linearGradient><linearGradient id="hero-ember-streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient><linearGradient id="hero-ember-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8EDF3"/>
+      <stop offset="0.5" stop-color="#9AA6B5"/>
+      <stop offset="1" stop-color="#5C6877"/>
+    </linearGradient><radialGradient id="hero-ember-tyre" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#1B2028"/>
+      <stop offset="0.72" stop-color="#0C0F14"/>
+      <stop offset="1" stop-color="#05070A"/>
+    </radialGradient><linearGradient id="hero-ember-hl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF6DD"/>
+      <stop offset="0.6" stop-color="#EAF6FF"/>
+      <stop offset="1" stop-color="#8FD8FF"/>
+    </linearGradient><linearGradient id="hero-ember-tl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5A66"/>
+      <stop offset="1" stop-color="#8E0A16"/>
+    </linearGradient><radialGradient id="hero-ember-shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.72"/>
+      <stop offset="0.6" stop-color="#000000" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient><radialGradient id="hero-ember-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FF9B5C" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#FF6A2B" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FF6A2B" stop-opacity="0"/>
+    </radialGradient><radialGradient id="hero-ember-lamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#BFE8FF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#BFE8FF" stop-opacity="0"/>
+    </radialGradient><linearGradient id="hero-ember-reflFade" x1="0" y1="392" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient><mask id="hero-ember-reflMask" maskUnits="userSpaceOnUse" x="0" y="392" width="900" height="128">
+      <rect x="0" y="392" width="900" height="128" fill="url(#hero-ember-reflFade)"/>
+    </mask><clipPath id="hero-ember-bodyClip"><path d="M 790 320 C 812 318 824 304 824 284 C 824 250 808 228 774 220 C 716 208 642 202 606 186 C 566 150 520 124 462 120 C 410 118 360 122 322 138 C 268 170 220 214 138 236 C 104 244 78 252 70 270 C 62 292 70 314 86 320 Z"/></clipPath><clipPath id="hero-ember-glassClip"><path d="M 212 212 C 262 180 312 152 372 138 L 458 130 C 500 134 536 154 570 186 L 584 212 Z"/></clipPath></defs>
+  <ellipse cx="452" cy="398" rx="360" ry="24" fill="url(#hero-ember-shadow)"/>
+  <ellipse cx="452" cy="394" rx="300" ry="20" fill="url(#hero-ember-glow)"/>
+  <g transform="translate(0, 784) scale(1, -1)" mask="url(#hero-ember-reflMask)">
+        <path d="M 790 320 C 812 318 824 304 824 284 C 824 250 808 228 774 220 C 716 208 642 202 606 186 C 566 150 520 124 462 120 C 410 118 360 122 322 138 C 268 170 220 214 138 236 C 104 244 78 252 70 270 C 62 292 70 314 86 320 Z" fill="#D61F2C" opacity="0.75"/>
+        <circle cx="236" cy="330" r="62" fill="#0A0C10"/>
+        <circle cx="664" cy="330" r="62" fill="#0A0C10"/>
+        <circle cx="236" cy="330" r="38.44" fill="#9AA6B5" opacity="0.6"/>
+        <circle cx="664" cy="330" r="38.44" fill="#9AA6B5" opacity="0.6"/>
+      </g>
+  <g>
+    
+      <path d="M 790 320 C 812 318 824 304 824 284 C 824 250 808 228 774 220 C 716 208 642 202 606 186 C 566 150 520 124 462 120 C 410 118 360 122 322 138 C 268 170 220 214 138 236 C 104 244 78 252 70 270 C 62 292 70 314 86 320 Z" fill="url(#hero-ember-paint)"/>
+      <g clip-path="url(#hero-ember-bodyClip)">
+        <rect x="0" y="120" width="900" height="138" fill="url(#hero-ember-sheen)"/>
+        <polygon points="300,120 420,120 280,320 160,320" fill="url(#hero-ember-streak)" opacity="0.16"/>
+        <polygon points="470,120 520,120 380,320 330,320" fill="url(#hero-ember-streak)" opacity="0.1"/>
+        <rect x="0" y="294" width="900" height="30" fill="#000000" opacity="0.28"/>
+        <path d="M 90 310 L 810 310" stroke="#FF9B5C" stroke-opacity="0.55" stroke-width="3"/>
+      </g>
+      
+      <path d="M 212 212 C 262 180 312 152 372 138 L 458 130 C 500 134 536 154 570 186 L 584 212 Z" fill="url(#hero-ember-glass)" stroke="#05080D" stroke-opacity="0.8" stroke-width="3"/>
+      <g clip-path="url(#hero-ember-glassClip)">
+        <polygon points="330,120 372,120 300,218 262,218" fill="url(#hero-ember-streak)" opacity="0.34"/>
+        <polygon points="402,120 420,120 356,218 338,218" fill="url(#hero-ember-streak)" opacity="0.2"/>
+        <path d="M 120 198 L 640 186" stroke="#9FD4FF" stroke-opacity="0.16" stroke-width="5"/>
+      </g>
+      <path d="M 414 131 L 432 131 L 438 212 L 416 212 Z" fill="#bc1b27"/>
+      <path d="M 446 214 L 606 208" stroke="#ed9aa0" stroke-opacity="0.5" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <path d="M 428 214 L 428 318" fill="none" stroke="#000000" stroke-opacity="0.38" stroke-width="2.2" stroke-linecap="round"/><path d="M 566 212 C 574 242 574 282 568 318" fill="none" stroke="#000000" stroke-opacity="0.38" stroke-width="2.2" stroke-linecap="round"/><path d="M 214 216 C 218 250 224 288 232 318" fill="none" stroke="#000000" stroke-opacity="0.38" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="350" y="240" width="36" height="8" rx="4" fill="#6f1017" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/><rect x="496" y="242" width="36" height="8" rx="4" fill="#6f1017" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+      <g transform="translate(596, 192) rotate(-12)">
+        <rect x="-4" y="-9" width="34" height="17" rx="7" fill="#bc1b27" stroke="#000000" stroke-opacity="0.4" stroke-width="1.5"/>
+        <rect x="1" y="-5" width="22" height="5" rx="2.5" fill="#ffffff" opacity="0.22"/>
+      </g>
+      <path d="M 64 274 L 120 258 L 124 274 L 70 290 Z" fill="url(#hero-ember-tl)" stroke="#3A060B" stroke-width="1.5"/>
+      <path d="M 744 224 L 802 230 L 814 246 L 772 244 Z" fill="url(#hero-ember-hl)" stroke="#9AB7CC" stroke-width="1.5"/>
+      <ellipse cx="106" cy="260" rx="52" ry="28" fill="#FF3344" opacity="0.28"/>
+      <ellipse cx="778" cy="236" rx="86" ry="42" fill="url(#hero-ember-lamp)"/>
+         <rect x="796" y="238" width="150" height="46" rx="23" fill="#CFEBFF" opacity="0.16">
+           <animate attributeName="opacity" values="0.16;0.08;0.16" dur="3.6s" repeatCount="indefinite"/>
+         </rect>
+      <g>
+        <rect x="140" y="222" width="108" height="28" rx="5" fill="#0B6B3A" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+        <rect x="140" y="222" width="108" height="7.28" rx="5" fill="#0A5C32"/>
+        <text x="194" y="227.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="4.8" letter-spacing="1.6" fill="#FFFFFF" opacity="0.85">PUNJAB</text>
+        <text x="194" y="244.96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="16.8" letter-spacing="0.6" fill="#FFFFFF">LEB-1234</text>
+      </g>
+    
+    <path d="M 790 320 C 812 318 824 304 824 284 C 824 250 808 228 774 220 C 716 208 642 202 606 186 C 566 150 520 124 462 120 C 410 118 360 122 322 138 C 268 170 220 214 138 236 C 104 244 78 252 70 270 C 62 292 70 314 86 320 Z" fill="none" stroke="#f5c7ca" stroke-opacity="0.5" stroke-width="2.2"/>
+  </g>
+  <g transform="translate(236, 330)">
+        <circle r="74" fill="#04060A"/>
+        <circle r="74" fill="none" stroke="#560c12" stroke-width="3" stroke-opacity="0.7"/>
+        <circle r="62" fill="url(#hero-ember-tyre)" stroke="#252B34" stroke-width="2"/>
+        <circle r="57" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="3"/>
+        <circle r="50.839999999999996" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="5"/>
+        <circle r="42.44" fill="#0B0E13" stroke="#2A313B" stroke-width="2"/>
+        <circle r="38.44" fill="url(#hero-ember-rim)"/>
+        <g transform="rotate(0)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(72)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(144)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(216)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(288)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g>
+        <circle r="14.879999999999999" fill="#2A323D" stroke="#0A0D12" stroke-width="2"/>
+        <circle r="7.7376" fill="#FF6A2B"/><circle r="7.7376" fill="none" stroke="#FF9B5C" stroke-width="1.5"/>
+        <circle r="37.44" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+      </g>
+  <g transform="translate(664, 330)">
+        <circle r="74" fill="#04060A"/>
+        <circle r="74" fill="none" stroke="#560c12" stroke-width="3" stroke-opacity="0.7"/>
+        <circle r="62" fill="url(#hero-ember-tyre)" stroke="#252B34" stroke-width="2"/>
+        <circle r="57" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="3"/>
+        <circle r="50.839999999999996" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="5"/>
+        <circle r="42.44" fill="#0B0E13" stroke="#2A313B" stroke-width="2"/>
+        <circle r="38.44" fill="url(#hero-ember-rim)"/>
+        <g transform="rotate(0)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(72)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(144)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(216)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(288)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g>
+        <circle r="14.879999999999999" fill="#2A323D" stroke="#0A0D12" stroke-width="2"/>
+        <circle r="7.7376" fill="#FF6A2B"/><circle r="7.7376" fill="none" stroke="#FF9B5C" stroke-width="1.5"/>
+        <circle r="37.44" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+      </g>
+</svg>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" class="theme-blue">
+<head>
+<meta charset="utf-8">
+<title>Meeru Diagnostics mockup</title>
+<link rel="stylesheet" href="mock.css">
+<script src="car.js"></script>
+<script src="mock.js"></script>
+<style>
+  .dmain { flex: 1; min-height: 0; display: flex; gap: 14px; margin-top: 10px; }
+  .gpanel { padding: 16px 17px 15px; border-radius: 24px; background: var(--card); border: 1.25px solid var(--stroke); display: flex; flex-direction: column; min-height: 0; }
+  .gpanel h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 11px; font: 700 20px var(--font-cond); letter-spacing: .02em; }
+  .gpanel h3 small { font: 600 12px var(--font); color: var(--dim); letter-spacing: .04em; }
+  .dleft { flex: 0 0 386px; }
+  .gauges { display: flex; gap: 12px; }
+  .gauge { flex: 1; position: relative; height: 170px; border-radius: 20px; background: var(--card2); border: 1.25px solid var(--stroke); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .gauge svg { width: 150px; height: 150px; }
+  .gauge .track { fill: none; stroke: #1C2838; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 216.8 289.03; transform: rotate(135deg); transform-origin: 60px 64px; }
+  .gauge .val { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; transform: rotate(135deg); transform-origin: 60px 64px; filter: drop-shadow(0 0 6px var(--accent)); }
+  .gauge .hub { fill: none; stroke: rgba(255, 255, 255, .06); stroke-width: 1.5; }
+  .gauge .txt { position: absolute; left: 0; right: 0; top: 62px; text-align: center; }
+  .gauge .txt b { display: block; font: 700 34px/1 var(--font-cond); letter-spacing: .01em; }
+  .gauge .txt span { display: block; margin-top: 5px; font: 600 11.5px var(--font); letter-spacing: .14em; color: var(--dim); }
+  .gauge .cap { position: absolute; left: 0; right: 0; bottom: 9px; text-align: center; font-size: 12px; color: var(--faint); letter-spacing: .05em; }
+  .dlist { flex: 1; display: flex; flex-direction: column; justify-content: space-between; margin-top: 12px; padding: 4px 2px 0; }
+  .drow { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--divider); }
+  .drow:last-child { border-bottom: 0; }
+  .drow .ic { font-size: 19px; color: var(--accent); }
+  .drow .nm { width: 132px; font-size: 14.5px; color: var(--dim); white-space: nowrap; }
+  .drow .bar { flex: 1; height: 6px; border-radius: 99px; background: #1A2534; overflow: hidden; }
+  .drow .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--glow)); box-shadow: 0 0 10px var(--accent); }
+  .drow .vv { width: 88px; text-align: right; font: 700 19px var(--font-cond); letter-spacing: .02em; white-space: nowrap; }
+  .drow .vv small { font: 600 12px var(--font); color: var(--dim); margin-left: 3px; }
+  .drow .vv.ok { color: var(--ok); }
+  .dright { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .dstatus { display: flex; align-items: center; gap: 13px; padding: 13px 16px; border-radius: 24px; background: linear-gradient(90deg, rgba(46, 230, 138, .1), rgba(46, 230, 138, .02)); border: 1.25px solid rgba(46, 230, 138, .3); }
+  .dstatus .okic { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: rgba(46, 230, 138, .14); color: var(--ok); font-size: 23px; flex: none; }
+  .dstatus b { display: block; font: 600 16.5px var(--font); letter-spacing: .01em; }
+  .dstatus p { margin: 3px 0 0; font-size: 13px; color: var(--dim); }
+  .dstatus .pill { margin-left: auto; font-size: 12px; padding: 6px 11px; color: var(--dim); }
+  .dtc { flex: 1; }
+  .dtc-head { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
+  .dtc-head h3 { margin: 0; }
+  .dtc-head .sp { flex: 1; }
+  .dtc-head .btn { height: 40px; padding: 0 16px; font-size: 14px; border-radius: 13px; }
+  .dtc-head .btn .ic { font-size: 17px; }
+  .dtclist { display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .dtc-row { display: flex; gap: 13px; align-items: flex-start; padding: 12px 14px; border-radius: 17px; background: var(--card2); border: 1.25px solid var(--stroke); }
+  .dtc-row .code { flex: none; padding: 7px 11px; border-radius: 11px; background: var(--accent-soft); border: 1.25px solid var(--accent-line); color: var(--glow); font: 700 18px var(--font-cond); letter-spacing: .06em; }
+  .dtc-row .tx { flex: 1; min-width: 0; }
+  .dtc-row .tx b { display: block; font: 600 16px var(--font); letter-spacing: .005em; }
+  .dtc-row .tx p { margin: 4px 0 0; font-size: 13px; color: var(--dim); line-height: 1.4; }
+  .dtc-row .sev { flex: none; align-self: center; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 99px; background: rgba(255, 176, 32, .1); border: 1px solid rgba(255, 176, 32, .38); color: var(--warn); white-space: nowrap; }
+  .dtc-row .sev.low { background: rgba(57, 184, 255, .1); border-color: rgba(57, 184, 255, .38); color: var(--info); }
+  .dnote { margin-top: 11px; padding: 11px 14px; border-radius: 15px; background: rgba(255, 255, 255, .025); border: 1px dashed var(--stroke); font-size: 12.5px; color: var(--dim); line-height: 1.5; display: flex; gap: 10px; align-items: flex-start; }
+  .dnote .ic { font-size: 18px; color: var(--warn); margin-top: 1px; }
+  .dnote b { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <header class="pagehead">
+    <div class="badge"><b>M</b></div>
+    <div>
+      <h1>Diagnostics</h1>
+      <p>Live OBD-II telemetry, charging &amp; heat warnings, trouble codes in plain language</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill pill-ok" style="padding:8px 14px;font-size:13.5px">● ELM327 · Bluetooth</div>
+    <div class="pill pill-outline" style="padding:8px 14px;font-size:13.5px;color:var(--dim)">ISO 15765-4 CAN · 11-bit 500 kbps</div>
+  </header>
+
+  <main class="dmain">
+    <section class="gpanel dleft">
+      <h3>Live telemetry <small>real adapter data only</small></h3>
+      <div class="gauges">
+        <div class="gauge">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="hub" cx="60" cy="64" r="34"/>
+            <circle class="track" cx="60" cy="64" r="46"/>
+            <circle class="val" cx="60" cy="64" r="46" stroke-dasharray="66 289.03"/>
+          </svg>
+          <div class="txt"><b>2,450</b><span>RPM</span></div>
+          <div class="cap">Engine speed</div>
+        </div>
+        <div class="gauge">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="hub" cx="60" cy="64" r="34"/>
+            <circle class="track" cx="60" cy="64" r="46"/>
+            <circle class="val" cx="60" cy="64" r="46" stroke-dasharray="143 289.03"/>
+          </svg>
+          <div class="txt"><b>86°C</b><span>COOLANT</span></div>
+          <div class="cap">Normal operating range</div>
+        </div>
+      </div>
+
+      <div class="dlist">
+        <div class="drow"><span data-ic="battery"></span><span class="nm">Battery voltage</span><span class="bar"><i style="width:74%"></i></span><span class="vv ok">13.9<small>V</small></span></div>
+        <div class="drow"><span data-ic="rpm"></span><span class="nm">Engine load</span><span class="bar"><i style="width:34%"></i></span><span class="vv">34<small>%</small></span></div>
+        <div class="drow"><span data-ic="fuel"></span><span class="nm">Fuel level</span><span class="bar"><i style="width:62%"></i></span><span class="vv">62<small>%</small></span></div>
+        <div class="drow"><span data-ic="coolant"></span><span class="nm">Intake air temp</span><span class="bar"><i style="width:28%"></i></span><span class="vv">31<small>°C</small></span></div>
+        <div class="drow"><span data-ic="diag"></span><span class="nm">Throttle position</span><span class="bar"><i style="width:14%"></i></span><span class="vv">14<small>%</small></span></div>
+        <div class="drow"><span data-ic="speed"></span><span class="nm">Vehicle speed</span><span class="bar"><i style="width:0%"></i></span><span class="vv">0<small>km/h</small></span></div>
+      </div>
+    </section>
+
+    <div class="dright">
+      <div class="dstatus">
+        <div class="okic"><span data-ic="shield"></span></div>
+        <div>
+          <b>Coolant and charging look healthy</b>
+          <p>Coolant 86 °C · Battery 13.9 V · no overheating or charging warnings right now</p>
+        </div>
+        <div class="pill pill-outline">Updated 18:42:07</div>
+      </div>
+
+      <section class="gpanel dtc">
+        <div class="dtc-head">
+          <h3>Trouble codes · DTC <small>3 stored</small></h3>
+          <div class="sp"></div>
+          <button class="btn btn-accent"><span data-ic="diag"></span>Read codes</button>
+          <button class="btn"><span data-ic="shield"></span>Clear codes</button>
+        </div>
+        <div class="dtclist">
+          <article class="dtc-row">
+            <span class="code">P0133</span>
+            <div class="tx">
+              <b>O2 Sensor Slow Response</b>
+              <p>The oxygen sensor is responding too slowly. May be aged or contaminated.</p>
+            </div>
+            <span class="sev">Moderate</span>
+          </article>
+          <article class="dtc-row">
+            <span class="code">P0420</span>
+            <div class="tx">
+              <b>Catalyst Efficiency Below Threshold (Bank 1)</b>
+              <p>The catalytic converter is not cleaning exhaust as expected. Often a rear O2 sensor or aging cat; usually not urgent if car runs fine.</p>
+            </div>
+            <span class="sev low">Low</span>
+          </article>
+          <article class="dtc-row">
+            <span class="code">P0171</span>
+            <div class="tx">
+              <b>System Too Lean (Bank 1)</b>
+              <p>Too much air / not enough fuel. Common causes: vacuum leak, dirty MAF sensor, weak fuel pump or clogged filter.</p>
+            </div>
+            <span class="sev">Moderate</span>
+          </article>
+        </div>
+        <div class="dnote">
+          <span data-ic="shield"></span>
+          <div><b>Read &amp; clear only — Meeru never tunes your ECU.</b> Clearing codes requires the vehicle to be parked (0 km/h) with the engine off and ignition on. The check-engine light and other OEM warnings remain authoritative — if a light is flashing, stop safely.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

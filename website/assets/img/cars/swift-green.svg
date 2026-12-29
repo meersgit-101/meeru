@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="Studio-lit car illustration">
+  <defs><linearGradient id="car-swift-green-paint" x1="0" y1="110" x2="0" y2="332" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#74a08d"/>
+      <stop offset="0.32" stop-color="#93b6a6"/>
+      <stop offset="0.52" stop-color="#0F5C3A"/>
+      <stop offset="0.82" stop-color="#0b4029"/>
+      <stop offset="1" stop-color="#07291a"/>
+    </linearGradient><linearGradient id="car-swift-green-sheen" x1="0" y1="110" x2="0" y2="242" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient><linearGradient id="car-swift-green-glass" x1="0" y1="116" x2="0" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2A3D57"/>
+      <stop offset="0.45" stop-color="#121D2E"/>
+      <stop offset="1" stop-color="#070C14"/>
+    </linearGradient><linearGradient id="car-swift-green-streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient><linearGradient id="car-swift-green-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8EDF3"/>
+      <stop offset="0.5" stop-color="#9AA6B5"/>
+      <stop offset="1" stop-color="#5C6877"/>
+    </linearGradient><radialGradient id="car-swift-green-tyre" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#1B2028"/>
+      <stop offset="0.72" stop-color="#0C0F14"/>
+      <stop offset="1" stop-color="#05070A"/>
+    </radialGradient><linearGradient id="car-swift-green-hl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF6DD"/>
+      <stop offset="0.6" stop-color="#EAF6FF"/>
+      <stop offset="1" stop-color="#8FD8FF"/>
+    </linearGradient><linearGradient id="car-swift-green-tl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5A66"/>
+      <stop offset="1" stop-color="#8E0A16"/>
+    </linearGradient><radialGradient id="car-swift-green-shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.72"/>
+      <stop offset="0.6" stop-color="#000000" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient><radialGradient id="car-swift-green-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FF7A88" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#FF3B4E" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FF3B4E" stop-opacity="0"/>
+    </radialGradient><radialGradient id="car-swift-green-lamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#BFE8FF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#BFE8FF" stop-opacity="0"/>
+    </radialGradient><linearGradient id="car-swift-green-reflFade" x1="0" y1="392" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient><mask id="car-swift-green-reflMask" maskUnits="userSpaceOnUse" x="0" y="392" width="900" height="128">
+      <rect x="0" y="392" width="900" height="128" fill="url(#car-swift-green-reflFade)"/>
+    </mask><clipPath id="car-swift-green-bodyClip"><path d="M 792 322 C 814 320 824 306 822 284 C 818 248 798 226 760 216 C 702 204 652 196 628 176 C 598 130 566 112 512 110 L 300 112 C 236 118 196 150 166 204 C 126 208 96 226 90 256 C 84 288 96 316 118 322 Z"/></clipPath><clipPath id="car-swift-green-glassClip"><path d="M 222 202 C 246 160 276 134 312 128 L 462 126 C 500 128 530 142 558 172 L 576 200 Z"/></clipPath></defs>
+  <ellipse cx="452" cy="398" rx="360" ry="24" fill="url(#car-swift-green-shadow)"/>
+  <ellipse cx="452" cy="394" rx="300" ry="20" fill="url(#car-swift-green-glow)"/>
+  <g transform="translate(0, 784) scale(1, -1)" mask="url(#car-swift-green-reflMask)">
+        <path d="M 792 322 C 814 320 824 306 822 284 C 818 248 798 226 760 216 C 702 204 652 196 628 176 C 598 130 566 112 512 110 L 300 112 C 236 118 196 150 166 204 C 126 208 96 226 90 256 C 84 288 96 316 118 322 Z" fill="#0F5C3A" opacity="0.75"/>
+        <circle cx="236" cy="330" r="62" fill="#0A0C10"/>
+        <circle cx="664" cy="330" r="62" fill="#0A0C10"/>
+        <circle cx="236" cy="330" r="38.44" fill="#9AA6B5" opacity="0.6"/>
+        <circle cx="664" cy="330" r="38.44" fill="#9AA6B5" opacity="0.6"/>
+      </g>
+  <g>
+    
+      <path d="M 792 322 C 814 320 824 306 822 284 C 818 248 798 226 760 216 C 702 204 652 196 628 176 C 598 130 566 112 512 110 L 300 112 C 236 118 196 150 166 204 C 126 208 96 226 90 256 C 84 288 96 316 118 322 Z" fill="url(#car-swift-green-paint)"/>
+      <g clip-path="url(#car-swift-green-bodyClip)">
+        <rect x="0" y="110" width="900" height="138" fill="url(#car-swift-green-sheen)"/>
+        <polygon points="300,110 420,110 280,322 160,322" fill="url(#car-swift-green-streak)" opacity="0.16"/>
+        <polygon points="470,110 520,110 380,322 330,322" fill="url(#car-swift-green-streak)" opacity="0.1"/>
+        <rect x="0" y="296" width="900" height="30" fill="#000000" opacity="0.28"/>
+        <path d="M 90 312 L 810 312" stroke="#FF7A88" stroke-opacity="0.55" stroke-width="3"/>
+      </g>
+      
+      <path d="M 222 202 C 246 160 276 134 312 128 L 462 126 C 500 128 530 142 558 172 L 576 200 Z" fill="url(#car-swift-green-glass)" stroke="#05080D" stroke-opacity="0.8" stroke-width="3"/>
+      <g clip-path="url(#car-swift-green-glassClip)">
+        <polygon points="330,110 372,110 300,208 262,208" fill="url(#car-swift-green-streak)" opacity="0.34"/>
+        <polygon points="402,110 420,110 356,208 338,208" fill="url(#car-swift-green-streak)" opacity="0.2"/>
+        <path d="M 120 188 L 640 176" stroke="#9FD4FF" stroke-opacity="0.16" stroke-width="5"/>
+      </g>
+      <path d="M 388 127 L 406 127 L 410 201 L 390 202 Z" fill="#0d5133"/>
+      <path d="M 436 204 L 596 198" stroke="#93b6a6" stroke-opacity="0.5" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <path d="M 398 204 L 398 320" fill="none" stroke="#000000" stroke-opacity="0.38" stroke-width="2.2" stroke-linecap="round"/><path d="M 566 205 C 574 240 574 286 568 320" fill="none" stroke="#000000" stroke-opacity="0.38" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="326" y="232" width="36" height="8" rx="4" fill="#08301e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/><rect x="486" y="234" width="36" height="8" rx="4" fill="#08301e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+      <g transform="translate(586, 186) rotate(-12)">
+        <rect x="-4" y="-9" width="34" height="17" rx="7" fill="#0d5133" stroke="#000000" stroke-opacity="0.4" stroke-width="1.5"/>
+        <rect x="1" y="-5" width="22" height="5" rx="2.5" fill="#ffffff" opacity="0.22"/>
+      </g>
+      <path d="M 88 252 L 140 240 L 142 258 L 92 270 Z" fill="url(#car-swift-green-tl)" stroke="#3A060B" stroke-width="1.5"/>
+      <path d="M 742 220 L 800 228 L 814 244 L 770 242 Z" fill="url(#car-swift-green-hl)" stroke="#9AB7CC" stroke-width="1.5"/>
+      <ellipse cx="106" cy="260" rx="52" ry="28" fill="#FF3344" opacity="0.28"/>
+      <ellipse cx="778" cy="236" rx="86" ry="42" fill="url(#car-swift-green-lamp)"/>
+         <rect x="796" y="238" width="150" height="46" rx="23" fill="#CFEBFF" opacity="0.16">
+           <animate attributeName="opacity" values="0.16;0.08;0.16" dur="3.6s" repeatCount="indefinite"/>
+         </rect>
+      <g>
+        <rect x="138" y="222" width="108" height="28" rx="5" fill="#F2C200" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+        <rect x="138" y="222" width="108" height="7.28" rx="5" fill="#DDB000"/>
+        <text x="192" y="227.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="4.8" letter-spacing="1.6" fill="#111111" opacity="0.85">SINDH</text>
+        <text x="192" y="244.96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="16.8" letter-spacing="0.6" fill="#111111">KHI-360</text>
+      </g>
+    
+    <path d="M 792 322 C 814 320 824 306 822 284 C 818 248 798 226 760 216 C 702 204 652 196 628 176 C 598 130 566 112 512 110 L 300 112 C 236 118 196 150 166 204 C 126 208 96 226 90 256 C 84 288 96 316 118 322 Z" fill="none" stroke="#c3d6ce" stroke-opacity="0.5" stroke-width="2.2"/>
+  </g>
+  <g transform="translate(236, 330)">
+        <circle r="74" fill="#04060A"/>
+        <circle r="74" fill="none" stroke="#062517" stroke-width="3" stroke-opacity="0.7"/>
+        <circle r="62" fill="url(#car-swift-green-tyre)" stroke="#252B34" stroke-width="2"/>
+        <circle r="57" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="3"/>
+        <circle r="50.839999999999996" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="5"/>
+        <circle r="42.44" fill="#0B0E13" stroke="#2A313B" stroke-width="2"/>
+        <circle r="38.44" fill="url(#car-swift-green-rim)"/>
+        <g transform="rotate(0)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(72)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(144)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(216)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(288)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g>
+        <circle r="14.879999999999999" fill="#2A323D" stroke="#0A0D12" stroke-width="2"/>
+        <circle r="7.7376" fill="#FF3B4E"/><circle r="7.7376" fill="none" stroke="#FF7A88" stroke-width="1.5"/>
+        <circle r="37.44" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+      </g>
+  <g transform="translate(664, 330)">
+        <circle r="74" fill="#04060A"/>
+        <circle r="74" fill="none" stroke="#062517" stroke-width="3" stroke-opacity="0.7"/>
+        <circle r="62" fill="url(#car-swift-green-tyre)" stroke="#252B34" stroke-width="2"/>
+        <circle r="57" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="3"/>
+        <circle r="50.839999999999996" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="5"/>
+        <circle r="42.44" fill="#0B0E13" stroke="#2A313B" stroke-width="2"/>
+        <circle r="38.44" fill="url(#car-swift-green-rim)"/>
+        <g transform="rotate(0)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(72)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(144)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(216)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g><g transform="rotate(288)">
+            <path d="M -8 -14.879999999999999 L -11 -32.44 L -3 -36.44 L -2 -14.879999999999999 Z" fill="#DDE4EC"/>
+            <path d="M 8 -14.879999999999999 L 11 -32.44 L 3 -36.44 L 2 -14.879999999999999 Z" fill="#AEB9C6"/>
+          </g>
+        <circle r="14.879999999999999" fill="#2A323D" stroke="#0A0D12" stroke-width="2"/>
+        <circle r="7.7376" fill="#FF3B4E"/><circle r="7.7376" fill="none" stroke="#FF7A88" stroke-width="1.5"/>
+        <circle r="37.44" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+      </g>
+</svg>

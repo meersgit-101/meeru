@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="Studio-lit car illustration">
+  <defs><linearGradient id="car-sportage-orange-paint" x1="0" y1="104" x2="0" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#eda47a"/>
+      <stop offset="0.32" stop-color="#f1b898"/>
+      <stop offset="0.52" stop-color="#E0621A"/>
+      <stop offset="0.82" stop-color="#9d4512"/>
+      <stop offset="1" stop-color="#652c0c"/>
+    </linearGradient><linearGradient id="car-sportage-orange-sheen" x1="0" y1="104" x2="0" y2="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient><linearGradient id="car-sportage-orange-glass" x1="0" y1="110" x2="0" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2A3D57"/>
+      <stop offset="0.45" stop-color="#121D2E"/>
+      <stop offset="1" stop-color="#070C14"/>
+    </linearGradient><linearGradient id="car-sportage-orange-streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient><linearGradient id="car-sportage-orange-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8EDF3"/>
+      <stop offset="0.5" stop-color="#9AA6B5"/>
+      <stop offset="1" stop-color="#5C6877"/>
+    </linearGradient><radialGradient id="car-sportage-orange-tyre" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#1B2028"/>
+      <stop offset="0.72" stop-color="#0C0F14"/>
+      <stop offset="1" stop-color="#05070A"/>
+    </radialGradient><linearGradient id="car-sportage-orange-hl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF6DD"/>
+      <stop offset="0.6" stop-color="#EAF6FF"/>
+      <stop offset="1" stop-color="#8FD8FF"/>
+    </linearGradient><linearGradient id="car-sportage-orange-tl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5A66"/>
+      <stop offset="1" stop-color="#8E0A16"/>
+    </linearGradient><radialGradient id="car-sportage-orange-shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.72"/>
+      <stop offset="0.6" stop-color="#000000" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient><radialGradient id="car-sportage-orange-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFD166" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#FFB020" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFB020" stop-opacity="0"/>
+    </radialGradient><radialGradient id="car-sportage-orange-lamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#BFE8FF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#BFE8FF" stop-opacity="0"/>
+    </radialGradient><linearGradient id="car-sportage-orange-reflFade" x1="0" y1="392" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient><mask id="car-sportage-orange-reflMask" maskUnits="userSpaceOnUse" x="0" y="392" width="900" height="128">
+      <rect x="0" y="392" width="900" height="128" fill="url(#car-sportage-orange-reflFade)"/>
+    </mask><clipPath id="car-sportage-orange-bodyClip"><path d="M 792 320 C 814 318 824 304 824 284 C 824 246 808 222 776 214 C 718 202 644 194 606 178 C 568 136 528 108 476 104 L 330 104 C 260 106 200 114 156 138 C 108 168 86 214 78 252 C 72 286 78 312 96 320 Z"/></clipPath><clipPath id="car-sportage-orange-glassClip"><path d="M 164 204 C 186 168 212 142 248 126 L 330 116 L 470 116 C 508 120 540 140 572 178 L 586 204 Z"/></clipPath></defs>
+  <ellipse cx="452" cy="398" rx="360" ry="24" fill="url(#car-sportage-orange-shadow)"/>
+  <ellipse cx="452" cy="394" rx="300" ry="20" fill="url(#car-sportage-orange-glow)"/>
+  <g transform="translate(0, 784) scale(1, -1)" mask="url(#car-sportage-orange-reflMask)">
+        <path d="M 792 320 C 814 318 824 304 824 284 C 824 246 808 222 776 214 C 718 202 644 194 606 178 C 568 136 528 108 476 104 L 330 104 C 260 106 200 114 156 138 C 108 168 86 214 78 252 C 72 286 78 312 96 320 Z" fill="#E0621A" opacity="0.75"/>
+        <circle cx="234" cy="327" r="65" fill="#0A0C10"/>
+        <circle cx="666" cy="327" r="65" fill="#0A0C10"/>
+        <circle cx="234" cy="327" r="40.3" fill="#9AA6B5" opacity="0.6"/>
+        <circle cx="666" cy="327" r="40.3" fill="#9AA6B5" opacity="0.6"/>
+      </g>
+  <g>
+    
+      <path d="M 792 320 C 814 318 824 304 824 284 C 824 246 808 222 776 214 C 718 202 644 194 606 178 C 568 136 528 108 476 104 L 330 104 C 260 106 200 114 156 138 C 108 168 86 214 78 252 C 72 286 78 312 96 320 Z" fill="url(#car-sportage-orange-paint)"/>
+      <g clip-path="url(#car-sportage-orange-bodyClip)">
+        <rect x="0" y="104" width="900" height="146" fill="url(#car-sportage-orange-sheen)"/>
+        <polygon points="300,104 420,104 280,320 160,320" fill="url(#car-sportage-orange-streak)" opacity="0.16"/>
+        <polygon points="470,104 520,104 380,320 330,320" fill="url(#car-sportage-orange-streak)" opacity="0.1"/>
+        <rect x="0" y="294" width="900" height="30" fill="#000000" opacity="0.28"/>
+        <path d="M 90 310 L 810 310" stroke="#FFD166" stroke-opacity="0.55" stroke-width="3"/>
+      </g>
+      
+      <path d="M 164 204 C 186 168 212 142 248 126 L 330 116 L 470 116 C 508 120 540 140 572 178 L 586 204 Z" fill="url(#car-sportage-orange-glass)" stroke="#05080D" stroke-opacity="0.8" stroke-width="3"/>
+      <g clip-path="url(#car-sportage-orange-glassClip)">
+        <polygon points="330,104 372,104 300,210 262,210" fill="url(#car-sportage-orange-streak)" opacity="0.34"/>
+        <polygon points="402,104 420,104 356,210 338,210" fill="url(#car-sportage-orange-streak)" opacity="0.2"/>
+        <path d="M 120 190 L 640 178" stroke="#9FD4FF" stroke-opacity="0.16" stroke-width="5"/>
+      </g>
+      <path d="M 384 115 L 402 115 L 408 204 L 386 204 Z" fill="#c55617"/><path d="M 268 117 L 286 117 L 290 203 L 270 203 Z" fill="#c55617"/>
+      <path d="M 448 206 L 608 200" stroke="#f1b898" stroke-opacity="0.5" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <path d="M 396 206 L 396 318" fill="none" stroke="#000000" stroke-opacity="0.38" stroke-width="2.2" stroke-linecap="round"/><path d="M 570 206 C 578 240 578 280 572 318" fill="none" stroke="#000000" stroke-opacity="0.38" stroke-width="2.2" stroke-linecap="round"/><path d="M 170 206 C 174 246 180 284 188 318" fill="none" stroke="#000000" stroke-opacity="0.38" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="326" y="234" width="36" height="8" rx="4" fill="#74330e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/><rect x="480" y="236" width="36" height="8" rx="4" fill="#74330e" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+      <g transform="translate(598, 188) rotate(-12)">
+        <rect x="-4" y="-9" width="34" height="17" rx="7" fill="#c55617" stroke="#000000" stroke-opacity="0.4" stroke-width="1.5"/>
+        <rect x="1" y="-5" width="22" height="5" rx="2.5" fill="#ffffff" opacity="0.22"/>
+      </g>
+      <path d="M 78 244 L 124 234 L 128 262 L 82 274 Z" fill="url(#car-sportage-orange-tl)" stroke="#3A060B" stroke-width="1.5"/>
+      <path d="M 744 218 L 802 226 L 816 243 L 772 241 Z" fill="url(#car-sportage-orange-hl)" stroke="#9AB7CC" stroke-width="1.5"/>
+      <ellipse cx="106" cy="260" rx="52" ry="28" fill="#FF3344" opacity="0.28"/>
+      <ellipse cx="778" cy="236" rx="86" ry="42" fill="url(#car-sportage-orange-lamp)"/>
+         <rect x="796" y="238" width="150" height="46" rx="23" fill="#CFEBFF" opacity="0.16">
+           <animate attributeName="opacity" values="0.16;0.08;0.16" dur="3.6s" repeatCount="indefinite"/>
+         </rect>
+      <g>
+        <rect x="140" y="214" width="106" height="28" rx="5" fill="#F2C200" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+        <rect x="140" y="214" width="106" height="7.28" rx="5" fill="#DDB000"/>
+        <text x="193" y="219.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="4.8" letter-spacing="1.6" fill="#111111" opacity="0.85">SINDH</text>
+        <text x="193" y="236.96" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="16.8" letter-spacing="0.6" fill="#111111">AKD-455</text>
+      </g>
+    
+    <path d="M 792 320 C 814 318 824 304 824 284 C 824 246 808 222 776 214 C 718 202 644 194 606 178 C 568 136 528 108 476 104 L 330 104 C 260 106 200 114 156 138 C 108 168 86 214 78 252 C 72 286 78 312 96 320 Z" fill="none" stroke="#f7d8c6" stroke-opacity="0.5" stroke-width="2.2"/>
+  </g>
+  <g transform="translate(234, 327)">
+        <circle r="77" fill="#04060A"/>
+        <circle r="77" fill="none" stroke="#5a270a" stroke-width="3" stroke-opacity="0.7"/>
+        <circle r="65" fill="url(#car-sportage-orange-tyre)" stroke="#252B34" stroke-width="2"/>
+        <circle r="60" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="3"/>
+        <circle r="53.3" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="5"/>
+        <circle r="44.3" fill="#0B0E13" stroke="#2A313B" stroke-width="2"/>
+        <circle r="40.3" fill="url(#car-sportage-orange-rim)"/>
+        <rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(0)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(36)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(72)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(108)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(144)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(180)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(216)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(252)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(288)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(324)"/>
+        <circle r="15.6" fill="#2A323D" stroke="#0A0D12" stroke-width="2"/>
+        <circle r="8.112" fill="#FFB020"/><circle r="8.112" fill="none" stroke="#FFD166" stroke-width="1.5"/>
+        <circle r="39.3" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+      </g>
+  <g transform="translate(666, 327)">
+        <circle r="77" fill="#04060A"/>
+        <circle r="77" fill="none" stroke="#5a270a" stroke-width="3" stroke-opacity="0.7"/>
+        <circle r="65" fill="url(#car-sportage-orange-tyre)" stroke="#252B34" stroke-width="2"/>
+        <circle r="60" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="3"/>
+        <circle r="53.3" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="5"/>
+        <circle r="44.3" fill="#0B0E13" stroke="#2A313B" stroke-width="2"/>
+        <circle r="40.3" fill="url(#car-sportage-orange-rim)"/>
+        <rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(0)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(36)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(72)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(108)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(144)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(180)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(216)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(252)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(288)"/><rect x="-2.1" y="-36.3" width="4.2" height="21.699999999999996" rx="2" fill="#D7DEE7" transform="rotate(324)"/>
+        <circle r="15.6" fill="#2A323D" stroke="#0A0D12" stroke-width="2"/>
+        <circle r="8.112" fill="#FFB020"/><circle r="8.112" fill="none" stroke="#FFD166" stroke-width="1.5"/>
+        <circle r="39.3" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+      </g>
+</svg>

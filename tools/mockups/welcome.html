@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="theme-red">
+<head>
+<meta charset="utf-8">
+<title>Meeru welcome ritual mockup</title>
+<link rel="stylesheet" href="mock.css">
+<script src="car.js"></script>
+<script src="mock.js"></script>
+<style>
+  .welcome { align-items: center; text-align: center; padding-top: 34px; }
+  .welcome::before {
+    background:
+      radial-gradient(560px 300px at 50% 8%, var(--accent-soft), transparent 70%),
+      radial-gradient(760px 360px at 50% 74%, var(--accent-soft), transparent 72%),
+      radial-gradient(1200px 300px at 50% 112%, rgba(0, 0, 0, .6), transparent 70%);
+  }
+  .w-badge { width: 104px; height: 104px; font-size: 104px; animation: none; }
+  .w-badge b { font-size: 52px; }
+  .w-badge::after { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1.5px solid var(--accent-line); opacity: .55; }
+  .w-ring { position: absolute; top: 18px; left: 50%; width: 168px; height: 168px; margin-left: -84px; border-radius: 50%; border: 1.5px solid var(--accent-line); opacity: .35; }
+  .w-ring.r2 { width: 224px; height: 224px; margin-left: -112px; top: -10px; opacity: .16; }
+  .w-mark { margin-top: 30px; font: 600 17px var(--font); letter-spacing: .62em; color: var(--glow); padding-left: .62em; }
+  .w-title { margin-top: 10px; font: 700 74px/1 var(--font-cond); letter-spacing: .005em; text-shadow: 0 0 46px var(--accent-soft), 0 6px 30px rgba(0, 0, 0, .6); }
+  .w-sweep { position: relative; height: 3px; width: 560px; margin: 14px auto 0; border-radius: 99px; background: linear-gradient(90deg, transparent, var(--accent) 18%, var(--glow) 50%, var(--accent) 82%, transparent); box-shadow: 0 0 22px var(--accent), 0 0 46px var(--accent-soft); }
+  .w-sweep::before, .w-sweep::after { content: ""; position: absolute; top: 50%; width: 86px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--accent-line)); }
+  .w-sweep::before { right: 100%; }
+  .w-sweep::after { left: 100%; transform: scaleX(-1); }
+  .w-sub { margin-top: 16px; font: 600 20px var(--font); color: var(--text); letter-spacing: .02em; }
+  .w-sub span { color: var(--dim); font-weight: 400; }
+  .w-line { margin-top: 7px; font-size: 16px; color: var(--dim); letter-spacing: .02em; }
+  .w-car { width: 720px; height: 280px; margin-top: 2px; display: flex; align-items: center; justify-content: center; }
+  .w-car svg { width: 100%; height: auto; filter: drop-shadow(0 22px 34px rgba(0, 0, 0, .6)); }
+  .w-foot { position: absolute; left: 0; right: 0; bottom: 22px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; }
+  .w-foot .pill { font-size: 13.5px; padding: 8px 15px; gap: 8px; letter-spacing: .02em; }
+  .w-foot .pill .ic { font-size: 17px; color: var(--accent); }
+  .w-tap { font: 600 15px var(--font); color: var(--dim); letter-spacing: .05em; display: flex; align-items: center; gap: 8px; }
+  .w-tap i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+</style>
+</head>
+<body>
+<div class="screen welcome">
+  <div class="w-ring"></div><div class="w-ring r2"></div>
+  <div class="badge w-badge"><b>M</b></div>
+  <div class="w-mark">M E E R U</div>
+  <div class="w-title">Good evening</div>
+  <div class="w-sweep"></div>
+  <div class="w-sub">Welcome back <span>· Honda Civic X</span></div>
+  <div class="w-line">Your studio is lit. Let's drive.</div>
+  <div class="w-car" data-car data-kind="liftback" data-paint="#D61F2C" data-rim="sport" data-plate="LEB-1234" data-province="punjab" data-uid="wc"></div>
+  <div class="w-foot">
+    <div class="pill pill-outline"><span data-ic="music"></span>Chime · spoken greeting · mixes over your music</div>
+    <div class="w-tap"><i></i>Tap anywhere to continue</div>
+  </div>
+</div>
+</body>
+</html>

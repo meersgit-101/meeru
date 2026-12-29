@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" class="theme-red">
+<head>
+<meta charset="utf-8">
+<title>Meeru studio garage lineup (video slide)</title>
+<link rel="stylesheet" href="mock.css">
+<script src="car.js"></script>
+<script src="mock.js"></script>
+<style>
+  body { width: 1280px; height: 720px; background: #070A0F; }
+  .lineup { position: relative; width: 1280px; height: 720px; padding: 34px 26px 28px; display: flex; flex-direction: column; overflow: hidden;
+    background: radial-gradient(760px 380px at 12% 0%, rgba(255, 59, 78, .14), transparent 70%), radial-gradient(760px 420px at 94% 100%, rgba(57, 184, 255, .11), transparent 70%), linear-gradient(180deg, #0A0E15, #070A0F); }
+  .lhead { display: flex; align-items: center; justify-content: space-between; padding: 0 10px 20px; }
+  .lhead .l { display: flex; align-items: center; gap: 11px; font: 600 15px var(--font); letter-spacing: .2em; color: var(--glow); }
+  .lhead .l i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .lhead .r { font: 600 14px var(--font); letter-spacing: .08em; color: var(--dim); }
+  .lgrid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; min-height: 0; }
+  .lcell { position: relative; border-radius: 30px; padding: 16px 12px 26px; display: flex; flex-direction: column; align-items: center; overflow: hidden; text-align: center;
+    background: radial-gradient(110% 70% at 50% 50%, color-mix(in srgb, var(--deep) 72%, transparent), transparent 72%), linear-gradient(180deg, #111823, #0C121B); border: 1.25px solid var(--stroke); }
+  .lcell .car { width: 124%; margin: 46px -12% 0; flex: none; }
+  .lcell .car svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 20px 26px rgba(0, 0, 0, .55)); }
+  .lcell h3 { margin: 38px 0 0; font: 700 27px var(--font-cond); letter-spacing: .015em; white-space: nowrap; }
+  .lcell p { margin: 6px 0 0; font-size: 15px; color: var(--dim); letter-spacing: .02em; }
+  .lcell .plate { margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 15px; border-radius: 999px; font: 600 13.5px var(--font); letter-spacing: .07em; color: var(--glow); background: var(--accent-soft); border: 1.25px solid var(--accent-line); }
+  .lcell .plate i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+</style>
+</head>
+<body>
+<div class="lineup">
+  <div class="lhead">
+    <div class="l"><i></i>STUDIO GARAGE · 31 VEHICLES</div>
+    <div class="r">12 PAINTS · 3 RIM STYLES · PUNJAB / ISLAMABAD / SINDH / KPK PLATES</div>
+  </div>
+  <div class="lgrid">
+    <div class="lcell" style="--accent:#39B8FF;--glow:#7DD8FF;--deep:#081C2E;--accent-soft:rgba(57,184,255,.14);--accent-line:rgba(57,184,255,.45)">
+      <div class="car" data-car data-kind="hatch" data-paint="#B8C0CA" data-rim="sport" data-plate="LEB-1234" data-province="punjab" data-uid="lv1"></div>
+      <h3>Suzuki Alto</h3>
+      <p>Solar Silver · Sport Alloy</p>
+      <span class="plate"><i></i>PUNJAB · LEB-1234</span>
+    </div>
+    <div class="lcell" style="--accent:#2EE68A;--glow:#72F5B4;--deep:#06281A;--accent-soft:rgba(46,230,138,.14);--accent-line:rgba(46,230,138,.45)">
+      <div class="car" data-car data-kind="suv" data-paint="#101216" data-rim="sport" data-plate="KPK-771" data-province="kpk" data-uid="lv2"></div>
+      <h3>Fortuner Legender</h3>
+      <p>Obsidian Black · Sport Alloy</p>
+      <span class="plate"><i></i>KPK · KPK-771</span>
+    </div>
+    <div class="lcell" style="--accent:#FFB020;--glow:#FFD166;--deep:#2B1B04;--accent-soft:rgba(255,176,32,.14);--accent-line:rgba(255,176,32,.45)">
+      <div class="car" data-car data-kind="crossover" data-paint="#E0621A" data-rim="mesh" data-plate="AKD-455" data-province="sindh" data-uid="lv3"></div>
+      <h3>Kia Sportage</h3>
+      <p>Sunset Orange · Mesh Spoke</p>
+      <span class="plate"><i></i>SINDH · AKD-455</span>
+    </div>
+    <div class="lcell" style="--accent:#A56BFF;--glow:#C9A2FF;--deep:#1B0F33;--accent-soft:rgba(165,107,255,.16);--accent-line:rgba(165,107,255,.45)">
+      <div class="car" data-car data-kind="sedan" data-paint="#EDEFF2" data-rim="mesh" data-plate="ICT-2026" data-province="islamabad" data-uid="lv4"></div>
+      <h3>Honda Civic XI</h3>
+      <p>Pearl White · Mesh Spoke</p>
+      <span class="plate"><i></i>ISLAMABAD · ICT-2026</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" class="theme-red">
+<head>
+<meta charset="utf-8">
+<title>Meeru Studio Garage mockup</title>
+<link rel="stylesheet" href="mock.css">
+<script src="car.js"></script>
+<script src="mock.js"></script>
+<style>
+  .gmain { flex: 1; min-height: 0; display: flex; gap: 14px; margin-top: 10px; }
+  .gstage { flex: 0 0 398px; border-radius: 26px; padding: 13px 15px 16px; position: relative; overflow: hidden;
+    background: radial-gradient(120% 78% at 50% 56%, color-mix(in srgb, var(--deep) 55%, transparent), transparent 70%), var(--card); }
+  .gstage .stage-car svg { width: 110%; }
+  .gstage .stage-info h2 { font-size: 30px; }
+  .gstage .g-actions { display: flex; gap: 9px; margin-top: 13px; }
+  .gstage .g-actions .btn { flex: 1; height: 46px; }
+  .gsaved { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 13px; border-radius: 15px; background: rgba(46, 230, 138, .09); border: 1.25px solid rgba(46, 230, 138, .35); color: var(--ok); font-size: 13.5px; font-weight: 600; letter-spacing: .02em; }
+  .gsaved .ic { font-size: 18px; }
+  .gsaved span { color: var(--dim); font-weight: 400; }
+  .gright { flex: 1; min-width: 0; display: flex; gap: 14px; }
+  .gpanel { padding: 16px 17px 15px; border-radius: 24px; background: var(--card); border: 1.25px solid var(--stroke); display: flex; flex-direction: column; min-height: 0; }
+  .gpanel h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 11px; font: 700 20px var(--font-cond); letter-spacing: .02em; }
+  .gpanel h3 small { font: 600 12px var(--font); color: var(--dim); letter-spacing: .04em; }
+  .gpanel h4 { margin: 0 0 8px; font: 600 11.5px var(--font); letter-spacing: .15em; color: var(--dim); text-transform: uppercase; }
+  .gcars { flex: 0 0 300px; }
+  .vchips { flex: 1; display: grid; grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 7px; min-height: 0; }
+  .vchip { display: flex; flex-direction: column; justify-content: center; padding: 0 12px; border-radius: 13px; background: var(--card2); border: 1.25px solid transparent; min-height: 0; }
+  .vchip b { font: 600 15px var(--font); white-space: nowrap; letter-spacing: .01em; }
+  .vchip span { font-size: 11.5px; color: var(--dim); margin-top: 1px; white-space: nowrap; }
+  .vchip.on { background: var(--accent-soft); border-color: var(--accent-line); }
+  .vchip.on b { color: var(--glow); }
+  .gdetail { flex: 1; min-width: 0; gap: 0; }
+  .gsection { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--divider); }
+  .gsection:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+  .grow-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 9px; }
+  .grow-head h4 { margin: 0; }
+  .grow-head em { font: 600 13px var(--font); color: var(--glow); font-style: normal; letter-spacing: .02em; }
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px 10px; justify-items: center; }
+  .sw { width: 44px; height: 30px; border-radius: 10px; position: relative; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -8px 12px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .4); border: 1.25px solid rgba(255, 255, 255, .1); }
+  .sw.on { outline: 2.25px solid var(--accent); outline-offset: 2.5px; }
+  .sw.on::after { content: ""; position: absolute; right: -5px; top: -6px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2.5px var(--card), 0 0 10px var(--accent); }
+  .seg { display: flex; padding: 3px; gap: 3px; border-radius: 14px; background: var(--bg0); border: 1.25px solid var(--stroke); }
+  .seg span { flex: 1; text-align: center; padding: 8px 0; border-radius: 11px; font: 600 13.5px var(--font); color: var(--dim); white-space: nowrap; }
+  .seg span.on { background: var(--accent-soft); color: var(--glow); box-shadow: inset 0 0 0 1.25px var(--accent-line); }
+  .platerow { display: flex; align-items: center; gap: 9px; }
+  .np { height: 42px; padding: 0 13px; display: flex; align-items: center; border-radius: 12px; background: #0B6B3A; border: 1.5px solid rgba(255, 255, 255, .35); color: #fff; font: 800 19px var(--font-cond); letter-spacing: .09em; }
+  .prov { display: flex; gap: 5px; flex: 1; }
+  .prov span { flex: 1; text-align: center; padding: 7px 0; border-radius: 11px; font: 600 12px var(--font); color: var(--dim); background: var(--card2); border: 1.25px solid transparent; white-space: nowrap; }
+  .prov span.on { color: var(--glow); background: var(--accent-soft); border-color: var(--accent-line); }
+  .custbtns { display: flex; gap: 8px; }
+  .custbtns .btn { flex: 1; height: 42px; padding: 0 8px; font-size: 13.5px; border-radius: 13px; white-space: nowrap; }
+  .custbtns .btn .ic { font-size: 17px; }
+  .custbtns .btn.gem { flex: 1.15; color: var(--glow); border-color: var(--accent-line); background: var(--accent-soft); }
+  .note { margin: 9px 0 0; font-size: 12.5px; color: var(--faint); line-height: 1.4; }
+  .gtips { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--divider); display: flex; flex-direction: column; gap: 8px; }
+  .gtips div { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--dim); letter-spacing: .01em; white-space: nowrap; }
+  .gtips .ic { font-size: 17px; color: var(--accent); flex: none; }
+  .gtips b { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="screen">
+  <header class="pagehead">
+    <div class="badge"><b>M</b></div>
+    <div>
+      <h1>Studio Garage</h1>
+      <p>31 Pakistani vehicles · studio paints, rims, province plates & custom photos</p>
+    </div>
+    <div class="spacer"></div>
+    <div class="pill pill-accent" style="padding:8px 14px;font-size:13.5px">31 vehicles</div>
+    <div class="pill pill-ok" style="padding:8px 14px;font-size:13.5px">● ACTIVATED</div>
+  </header>
+
+  <main class="gmain">
+    <section class="gstage">
+      <div class="stage-head"><span class="live">● STUDIO GARAGE</span><span class="yrs">10th Gen · 2016</span></div>
+      <div class="stage-car" data-car data-kind="liftback" data-paint="#D61F2C" data-rim="sport" data-plate="LEB-1234" data-province="punjab" data-uid="gc1"></div>
+      <div class="stage-info">
+        <div class="grow">
+          <h2>Honda Civic X</h2>
+          <p>Racing Red · Sport Alloy · LEB-1234 · Punjab</p>
+        </div>
+      </div>
+      <div class="g-actions">
+        <button class="btn btn-accent"><span data-ic="check"></span>Set my car</button>
+        <button class="btn"><span data-ic="settings"></span>Repaint</button>
+      </div>
+      <div class="gsaved"><span data-ic="shield"></span>Saved <span>· Honda Civic X is now your studio car</span></div>
+      <div class="gtips">
+        <div><span data-ic="palette"></span><b>12 studio paints</b> with reflection-preserving repaints</div>
+        <div><span data-ic="gauge2"></span><b>3 rim styles</b> · Sport Alloy, Mesh Spoke, Black Steel</div>
+        <div><span data-ic="pin"></span><b>Province plates</b> · Punjab, Islamabad, Sindh &amp; KPK colours</div>
+        <div><span data-ic="sparkle"></span><b>Custom photo → studio</b> · Gemini optional</div>
+      </div>
+    </section>
+
+    <div class="gright">
+      <section class="gpanel gcars">
+        <h3>Choose your car <small>showing 13 of 31</small></h3>
+        <div class="vchips">
+          <div class="vchip"><b>Suzuki Mehran</b><span>1989–2019 · The nation's first car</span></div>
+          <div class="vchip"><b>Suzuki Alto</b><span>8th Gen · 2019+</span></div>
+          <div class="vchip"><b>Suzuki Cultus</b><span>2021+</span></div>
+          <div class="vchip"><b>Suzuki Swift</b><span>2022+ · Hot hatch spirit</span></div>
+          <div class="vchip"><b>Suzuki Wagon R</b><span>2014+ · Tall-boy practicality</span></div>
+          <div class="vchip"><b>Toyota Corolla '92</b><span>8th Gen · Timeless classic</span></div>
+          <div class="vchip"><b>Civic '92 EG</b><span>5th Gen · Street-legal legend</span></div>
+          <div class="vchip on"><b>Honda Civic X</b><span>10th Gen · Fastback future</span></div>
+          <div class="vchip"><b>Civic Reborn</b><span>8th Gen · Enthusiast's favourite</span></div>
+          <div class="vchip"><b>Corolla Altis Grande</b><span>12th Gen · Executive presence</span></div>
+          <div class="vchip"><b>Honda City</b><span>5th Gen · Refined sedan</span></div>
+          <div class="vchip"><b>Fortuner Legender</b><span>2021+ · Command every road</span></div>
+          <div class="vchip"><b>Land Cruiser 300</b><span>2022+ · Desert royalty</span></div>
+        </div>
+      </section>
+
+      <section class="gpanel gdetail">
+        <div class="gsection">
+          <div class="grow-head"><h4>Studio paint · 12 colours</h4><em>Racing Red</em></div>
+          <div class="swatches">
+            <div class="sw" style="background:#101216"></div>
+            <div class="sw" style="background:#EDEFF2"></div>
+            <div class="sw on" style="background:#D61F2C"></div>
+            <div class="sw" style="background:#122B5C"></div>
+            <div class="sw" style="background:#B8C0CA"></div>
+            <div class="sw" style="background:#4A5058"></div>
+            <div class="sw" style="background:#0F5C3A"></div>
+            <div class="sw" style="background:#E0621A"></div>
+            <div class="sw" style="background:#4B2A7B"></div>
+            <div class="sw" style="background:#C9B28B"></div>
+            <div class="sw" style="background:#1E8FA8"></div>
+            <div class="sw" style="background:#7A5A32"></div>
+          </div>
+        </div>
+
+        <div class="gsection">
+          <h4>Rims</h4>
+          <div class="seg"><span class="on">Sport Alloy</span><span>Mesh Spoke</span><span>Black Steel</span></div>
+        </div>
+
+        <div class="gsection">
+          <h4>Number plate</h4>
+          <div class="platerow">
+            <div class="np">LEB-1234</div>
+            <div class="prov"><span class="on">Punjab</span><span>Islamabad</span><span>Sindh</span><span>KPK</span></div>
+          </div>
+        </div>
+
+        <div class="gsection">
+          <div class="grow-head"><h4>Custom car · photo → studio</h4><em>Gemini key: saved locally</em></div>
+          <div class="custbtns">
+            <button class="btn"><span data-ic="image"></span>Gallery / USB</button>
+            <button class="btn"><span data-ic="qr"></span>Phone transfer</button>
+            <button class="btn gem"><span data-ic="sparkle"></span>Gemini convert</button>
+          </div>
+          <p class="note">Reflection-preserving repaints keep the studio highlights. Transfer from your phone over Wi-Fi with a QR code & 6-digit pairing code, or import from USB.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

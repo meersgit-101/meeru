@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" class="theme-red">
+<head>
+<meta charset="utf-8">
+<title>Meeru showcase outro</title>
+<link rel="stylesheet" href="mock.css">
+<script src="car.js"></script>
+<script src="mock.js"></script>
+<style>
+  body { background: #05070B; }
+  .slide { position: relative; width: 1280px; height: 720px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background:
+    radial-gradient(760px 420px at 50% 26%, var(--accent-soft), transparent 70%),
+    radial-gradient(1000px 460px at 50% 108%, rgba(255, 59, 78, .14), transparent 72%),
+    linear-gradient(180deg, #070A0F 0%, #0B1019 55%, #06080D 100%); }
+  .ring { position: absolute; top: 96px; left: 50%; width: 200px; height: 200px; margin-left: -100px; border-radius: 50%; border: 1.5px solid var(--accent-line); opacity: .32; }
+  .ring.r2 { width: 280px; height: 280px; margin-left: -140px; top: 56px; opacity: .14; }
+  .badge.big { width: 112px; height: 112px; font-size: 112px; }
+  .badge.big b { font-size: 56px; }
+  .word { margin-top: 22px; font: 600 17px var(--font); letter-spacing: .68em; color: var(--glow); padding-left: .68em; }
+  h1 { margin: 12px 0 0; font: 700 104px/0.95 var(--font-cond); letter-spacing: .005em; text-shadow: 0 0 60px var(--accent-soft), 0 8px 34px rgba(0, 0, 0, .65); }
+  .sub { margin-top: 16px; font-size: 21px; color: var(--dim); letter-spacing: .03em; }
+  .sub b { color: var(--text); font-weight: 600; }
+  .actions { display: flex; gap: 12px; margin-top: 32px; }
+  .bigbtn { height: 58px; padding: 0 28px; border-radius: 18px; display: inline-flex; align-items: center; gap: 10px; font: 700 17px var(--font); letter-spacing: .02em; }
+  .bigbtn.a { color: #fff; background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 68%, #000)); box-shadow: 0 14px 38px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, .28); }
+  .bigbtn.b { color: var(--text); background: rgba(17, 24, 35, .85); border: 1.25px solid var(--stroke); }
+  .bigbtn .ic { font-size: 20px; }
+  .code { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; font: 600 14px var(--font); color: var(--dim); letter-spacing: .03em; }
+  .code b { font: 700 19px var(--font-cond); letter-spacing: .16em; color: var(--glow); padding: 6px 13px; border-radius: 10px; background: var(--accent-soft); border: 1.25px solid var(--accent-line); }
+  .foot { position: absolute; left: 0; right: 0; bottom: 24px; text-align: center; font: 600 12.5px var(--font); letter-spacing: .2em; color: var(--faint); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="ring r2"></div><div class="ring"></div>
+  <div class="badge big"><b>M</b></div>
+  <div class="word">M E E R U</div>
+  <h1>Meet Meeru.</h1>
+  <div class="sub"><b>14-day free trial</b> · offline activation · no account · Android 6.0+</div>
+  <div class="actions">
+    <span class="bigbtn a"><span data-ic="arrow"></span>Download the APK</span>
+    <span class="bigbtn b"><span data-ic="key"></span>Activate with MEERU-XXXX-YYYY</span>
+  </div>
+  <div class="code">Installed on your head unit — press <b>HOME</b> and choose Meeru · Always</div>
+  <div class="foot">MEERU · YOUR CAR. YOUR CITY. YOUR DRIVE.</div>
+</div>
+</body>
+</html>
