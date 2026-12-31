@@ -56,6 +56,7 @@ public class MainActivity extends Activity {
     public static final int REQ_PHOTO = 4101;
     public static final int REQ_AUDIO = 4102;
     public static final int REQ_PERMS = 4103;
+    public static final int REQ_PROJECTION = 4104;
 
     public Prefs prefs;
     public Theme theme;
@@ -67,6 +68,7 @@ public class MainActivity extends Activity {
     private View overlayView;
     private String overlayKind = "";
     private Runnable pendingPermAction;
+    private String pendingSettingsSub;
     private boolean resumed = false;
     private final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -112,6 +114,7 @@ public class MainActivity extends Activity {
             getWindow().setNavigationBarColor(0xFF000000);
         }
         getWindow().setBackgroundDrawable(new ColorDrawable(0xFF05070B));
+        applyDisplayCutoutMode();
         Ui.init(this);
         prefs = Prefs.get(this);
         theme = Theme.of(prefs.theme(), prefs.isNightActive(headlightState));
@@ -141,6 +144,22 @@ public class MainActivity extends Activity {
                 showWelcome(false);
             }
         }
+    }
+
+    /**
+     * Let Meeru draw edge-to-edge into the display cutout (punch-hole / notch) area on phones
+     * such as Pixel 5, so the full screen is used instead of leaving a black strip around the camera.
+     */
+    private void applyDisplayCutoutMode() {
+        try {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            if (Build.VERSION.SDK_INT >= 30) {
+                lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+            } else if (Build.VERSION.SDK_INT >= 28) {
+                lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            }
+            getWindow().setAttributes(lp);
+        } catch (Throwable ignored) {}
     }
 
     private boolean isGoodbyeIntent(Intent i) {
@@ -174,6 +193,9 @@ public class MainActivity extends Activity {
         Ui.edgeToEdgeFullscreen(this);
         handler.removeCallbacks(dayNightTick);
         handler.postDelayed(dayNightTick, 60000);
+        if (current != null) {
+            try { current.onResume(); } catch (Throwable ignored) {}
+        }
     }
 
     @Override
@@ -220,7 +242,14 @@ public class MainActivity extends Activity {
             case "diag": s = new DiagnosticsScreen(this); break;
             case "visualizer": s = new VisualizerScreen(this); break;
             case "sport": s = new SportScreen(this); break;
-            case "settings": s = new SettingsScreen(this); break;
+            case "settings": {
+                SettingsScreen ss = new SettingsScreen(this);
+                String initial = pendingSettingsSub;
+                pendingSettingsSub = null;
+                if (initial != null) ss.setInitialSub(initial);
+                s = ss;
+                break;
+            }
             case "home":
             default: key = "home"; s = new HomeScreen(this); break;
         }
@@ -239,6 +268,12 @@ public class MainActivity extends Activity {
         }
         root.removeAllViews();
         root.addView(v, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    /** Open Settings directly on one of its sub-pages (e.g. "appearance" from the Look button). */
+    public void openSettings(String subKey) {
+        pendingSettingsSub = subKey;
+        open("settings");
     }
 
     public void goHome() { open("home"); }
@@ -399,6 +434,7 @@ public class MainActivity extends Activity {
         putOverlay("crop", CropOverlay.create(this, uriStr, new CropOverlay.Listener() {
             @Override public void onCropped(Bitmap cropped) {
                 boolean ok = com.carlauncher.home.core.CarBitmaps.applyCroppedPhoto(MainActivity.this, prefs, cropped);
+                if (ok) prefs.clearLightSpots(); // a new photo needs fresh light-spot placement
                 removeOverlay();
                 try { if (cropped != null && !cropped.isRecycled()) cropped.recycle(); } catch (Exception ignored) {}
                 if (!ok) { toast("Could not save that photo"); return; }
@@ -410,6 +446,24 @@ public class MainActivity extends Activity {
                 removeOverlay();
             }
         }));
+    }
+
+    /** Place up to 2 white headlight + 2 red taillight glow spots on the custom car photo. */
+    public void showLightSpots() {
+        if (overlayView != null) removeOverlay();
+        putOverlay("lightspots", com.carlauncher.home.screens.LightSpotOverlay.create(this,
+                new com.carlauncher.home.screens.LightSpotOverlay.Listener() {
+                    @Override public void onSaved(java.util.List<com.carlauncher.home.core.LightSpots.Spot> spots) {
+                        prefs.setLightSpots(spots);
+                        removeOverlay();
+                        toast("Car light spots saved");
+                        if ("garage".equals(currentKey) && current != null) rebuild();
+                        else if ("home".equals(currentKey) && current != null) rebuild();
+                    }
+                    @Override public void onCancelled() {
+                        removeOverlay();
+                    }
+                }));
     }
 
     public void showTransfer() {
@@ -434,6 +488,7 @@ public class MainActivity extends Activity {
             if ("welcome".equals(overlayKind)) { removeOverlay(); return; }
             if ("clock".equals(overlayKind)) { removeOverlay(); return; }
             if ("crop".equals(overlayKind)) { removeOverlay(); return; }
+            if ("lightspots".equals(overlayKind)) { removeOverlay(); return; }
             if ("goodbye".equals(overlayKind)) { return; } // wait for countdown
         }
         if (current != null && current.onBack()) return;

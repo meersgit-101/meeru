@@ -51,6 +51,9 @@ public abstract class Screen {
 
     public void onPermissionsResult() {}
 
+    /** Called whenever the hosting activity resumes (returning from another app or a settings screen). */
+    public void onResume() {}
+
     /** Start a 1s ticker calling onTick(). */
     protected void startTicker() {
         handler.postDelayed(new Runnable() {
@@ -153,6 +156,7 @@ public abstract class Screen {
     /** Apply current car selection (vector or custom photo) to a StudioCarView. */
     protected void applyCarTo(com.carlauncher.home.views.StudioCarView view) {
         view.setTheme(th);
+        view.setLightSpots(prefs.lightSpots());
         Bitmap custom = CarBitmaps.loadFromPrefs(act, prefs, 1400);
         if (custom != null) {
             view.setCustomBitmap(custom);

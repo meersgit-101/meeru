@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.graphics.Bitmap;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
+import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputFilter;
 import android.text.InputType;
@@ -22,6 +23,7 @@ import android.widget.TextView;
 import com.carlauncher.home.MainActivity;
 import com.carlauncher.home.R;
 import com.carlauncher.home.core.CarBitmaps;
+import com.carlauncher.home.core.LightSpots;
 import com.carlauncher.home.core.Theme;
 import com.carlauncher.home.core.Ui;
 import com.carlauncher.home.core.Vehicle;
@@ -308,12 +310,27 @@ public class GarageScreen extends Screen {
         customRemoveBtn = button("Remove", R.drawable.ic_trash, false, v -> {
             prefs.setCustomPhotoUri("");
             prefs.setCustomCarName("Custom Build");
+            prefs.clearLightSpots();
             refreshAll();
             stage.playReveal();
             act.toast("Custom photo removed");
         });
         row2.addView(customRemoveBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         card.addView(row2);
+
+        card.addView(space(8f));
+        LinearLayout lightsBtn = button("Night light spots", R.drawable.ic_flash, false, v -> {
+            if (prefs.customPhotoUri().isEmpty() || !CarBitmaps.hasCustomCar(act, prefs)) {
+                act.toast("Add a custom car photo first");
+                return;
+            }
+            act.showLightSpots();
+        });
+        card.addView(lightsBtn, matchWrap());
+        card.addView(space(6f));
+        TextView lightsHint = Ui.body(act, "Place up to 2 white headlights and 2 red taillights on your custom photo. They glow when night mode is active or screen brightness is below 50% (e.g. headlights switched on).", 10.5f, th.textDim);
+        lightsHint.setLayoutParams(matchWrap());
+        card.addView(lightsHint);
 
         card.addView(space(8f));
         customStatus = Ui.body(act, "", 11f, th.textDim);
@@ -365,8 +382,14 @@ public class GarageScreen extends Screen {
         if (custom) {
             Bitmap bmp = CarBitmaps.loadFromPrefs(act, prefs, 1400);
             stage.setCustomBitmap(bmp);
+            stage.setLightSpots(prefs.lightSpots());
+            int brightness = -1;
+            try { brightness = Settings.System.getInt(act.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, -1); } catch (Throwable ignored) {}
+            stage.setAmbientLights(LightSpots.lightsOn(th.night, brightness));
         } else {
             stage.setCustomBitmap(null);
+            stage.setLightSpots(prefs.lightSpots());
+            stage.setAmbientLights(th.night);
             stage.setCar(currentVehicle(), prefs.paint(), prefs.rim(), prefs.plateText(), prefs.plateProvince());
         }
         updateHeaderTexts(custom, true);
@@ -396,7 +419,7 @@ public class GarageScreen extends Screen {
             slot.setFocusable(true);
             slot.setOnClickListener(v -> {
                 prefs.setPaint(color);
-                if (!prefs.customPhotoUri().isEmpty()) act.toast("Paint tint applied to custom photo");
+                if (!prefs.customPhotoUri().isEmpty()) act.toast("Studio paints apply to the 3D car models — your custom photo stays untouched");
                 refreshAll();
             });
             slot.setOnLongClickListener(v -> {
@@ -467,8 +490,9 @@ public class GarageScreen extends Screen {
                 customStatus.setText("Gemini is restyling your photo into a studio hero shot… this can take up to a minute.");
                 customStatus.setTextColor(th.warn);
             } else {
+                int spots = prefs.lightSpots().size();
                 customStatus.setText(custom
-                        ? "Custom photo active. Gemini key: " + (prefs.geminiKey().isEmpty() ? "not saved" : "saved locally") + "."
+                        ? "Custom photo active" + (spots > 0 ? " · " + spots + " night light spot" + (spots == 1 ? "" : "s") + " placed" : " · no night lights placed yet") + ". Gemini key: " + (prefs.geminiKey().isEmpty() ? "not saved" : "saved locally") + "."
                         : "No custom photo yet. Gemini key: " + (prefs.geminiKey().isEmpty() ? "not saved (optional)" : "saved locally") + ".");
                 customStatus.setTextColor(th.textDim);
             }

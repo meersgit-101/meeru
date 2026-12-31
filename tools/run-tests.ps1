@@ -15,6 +15,7 @@ $files = @(
   "$src\core\Cities.java", "$src\core\DayNightManager.java", "$src\core\Theme.java",
   "$src\core\Vehicle.java", "$src\core\VehicleLibrary.java", "$src\core\Ui.java",
   "$src\core\WidgetCatalog.java", "$src\core\RitualText.java", "$src\core\CropMath.java",
+  "$src\core\BrandLogos.java", "$src\core\LightSpots.java", "$src\core\TripMath.java", "$src\core\VisualizerMath.java",
   "$src\obd\ObdManager.java", "$src\obd\ObdData.java", "$src\obd\DtcDatabase.java",
   "$src\services\QrCode.java", "$src\services\Activation.java", "$src\services\ResultCard.java",
   "$src\services\ShareProvider.java", "$src\services\TransferServer.java"

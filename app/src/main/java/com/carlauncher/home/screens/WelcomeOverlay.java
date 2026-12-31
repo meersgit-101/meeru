@@ -12,6 +12,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.carlauncher.home.MainActivity;
+import com.carlauncher.home.core.BrandLogos;
 import com.carlauncher.home.core.CarBitmaps;
 import com.carlauncher.home.core.Cities;
 import com.carlauncher.home.core.Prefs;
@@ -78,11 +79,14 @@ public class WelcomeOverlay {
 
         final EmblemRevealView emblem = new EmblemRevealView(act);
         emblem.setTheme(th);
+        emblem.setBrand(BrandLogos.resolve(prefs.brandLogo(), prefs.vehicleId()));
         stage.addView(emblem, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         final StudioCarView car = new StudioCarView(act);
         car.setTheme(th);
         car.setBackdrop(false);
+        car.setLightSpots(prefs.lightSpots());
+        car.setAmbientLights(th.night);
         car.setAlpha(0f);
         stage.addView(car, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 

@@ -3,6 +3,7 @@ package com.carlauncher.home.views;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RadialGradient;
@@ -33,6 +34,8 @@ public class EmblemRevealView extends View {
     private final Paint ps = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pt = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rect = new RectF();
+    private Drawable brandDrawable;
+    private String brandId = "";
 
     public EmblemRevealView(Context c) {
         super(c);
@@ -44,6 +47,32 @@ public class EmblemRevealView extends View {
 
     public void setTheme(Theme th) {
         if (th != null) { accent = th.accent; glow = th.accentGlow; }
+        invalidate();
+    }
+
+    /**
+     * Choose the manufacturer mark drawn during the intro (ids from BrandLogos.IDS).
+     * An empty/unknown id keeps the default Meeru shield emblem.
+     */
+    public void setBrand(String id) {
+        String wanted = id == null ? "" : id.trim();
+        if (wanted.equals(brandId)) return;
+        brandId = wanted;
+        brandDrawable = null;
+        if (!wanted.isEmpty()) {
+            try {
+                int res = getContext().getResources().getIdentifier("brand_" + wanted, "drawable", getContext().getPackageName());
+                if (res != 0) {
+                    Drawable d = getContext().getDrawable(res);
+                    if (d != null) {
+                        d = d.mutate();
+                        brandDrawable = d;
+                    }
+                }
+            } catch (Throwable ignored) {
+                brandDrawable = null;
+            }
+        }
         invalidate();
     }
 
@@ -120,47 +149,75 @@ public class EmblemRevealView extends View {
             canvas.save();
             canvas.scale(scaleX, scaleY, cx, cy);
 
-            float halfW = baseH * 0.56f, halfH = baseH * 0.50f;
-            rect.set(cx - halfW, cy - halfH, cx + halfW, cy + halfH);
-            float rad = baseH * 0.24f;
-
-            // Dark body of the emblem (visible before it lights up)
-            p.setColor(0xFF0D1016);
-            canvas.drawRoundRect(rect, rad, rad, p);
-
-            // Glow strokes
             boolean lit = lightUp > 0.05f;
-            int edge = lit ? Theme.mix(0xFF2A3444, glow, lightUp) : 0xFF2A3444;
             int core = lit ? Theme.mix(0xFF3A4658, 0xFFFFFFFF, lightUp) : 0xFF3A4658;
             int a = Math.round(255 * emblemAlpha);
 
-            ps.setColor(Theme.withAlpha(glow, Math.round(a * 0.16f * lightUp)));
-            ps.setStrokeWidth(baseH * 0.22f);
-            canvas.drawRoundRect(rect, rad, rad, ps);
-            ps.setColor(Theme.withAlpha(glow, Math.round(a * 0.34f * lightUp)));
-            ps.setStrokeWidth(baseH * 0.10f);
-            canvas.drawRoundRect(rect, rad, rad, ps);
-            ps.setColor(Theme.withAlpha(core, Math.round(a * 0.95f)));
-            ps.setStrokeWidth(Math.max(2f, baseH * 0.035f));
-            canvas.drawRoundRect(rect, rad, rad, ps);
+            if (brandDrawable != null) {
+                // Official manufacturer mark (vector drawable), lit from dark grey to bright white.
+                float half = baseH * 0.52f;
+                if (lit) {
+                    p.setShader(new RadialGradient(cx, cy, half * 1.7f,
+                            new int[]{Theme.withAlpha(glow, Math.round(a * 0.30f * lightUp)),
+                                    Theme.withAlpha(accent, Math.round(a * 0.12f * lightUp)), 0x00000000},
+                            new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+                    canvas.drawCircle(cx, cy, half * 1.7f, p);
+                    p.setShader(null);
+                }
+                brandDrawable.setBounds(Math.round(cx - half), Math.round(cy - half), Math.round(cx + half), Math.round(cy + half));
+                try {
+                    brandDrawable.setTint(core);
+                    brandDrawable.setAlpha(a);
+                } catch (Throwable ignored) {}
+                brandDrawable.draw(canvas);
+                if (lit) {
+                    // Bright core pass gives the lit-from-within look without changing the mark shape.
+                    try {
+                        brandDrawable.setTint(0xFFFFFFFF);
+                        brandDrawable.setAlpha(Math.round(a * 0.85f * lightUp));
+                    } catch (Throwable ignored) {}
+                    brandDrawable.draw(canvas);
+                }
+            } else {
+                float halfW = baseH * 0.56f, halfH = baseH * 0.50f;
+                rect.set(cx - halfW, cy - halfH, cx + halfW, cy + halfH);
+                float rad = baseH * 0.24f;
 
-            // "H" mark: two uprights + crossbar
-            float hw = halfW * 0.40f, hh = halfH * 0.50f;
-            float bar = Math.max(2f, baseH * 0.075f);
-            ps.setStrokeWidth(bar);
-            ps.setColor(Theme.withAlpha(edge, a));
-            canvas.drawLine(cx - hw, cy - hh, cx - hw, cy + hh, ps);
-            canvas.drawLine(cx + hw, cy - hh, cx + hw, cy + hh, ps);
-            ps.setColor(Theme.withAlpha(core, a));
-            canvas.drawLine(cx - hw, cy, cx + hw, cy, ps);
-
-            // Specular glint across the lit emblem
-            if (lit) {
-                p.setShader(new LinearGradient(cx - halfW, cy - halfH, cx + halfW, cy + halfH,
-                        new int[]{0x00FFFFFF, Theme.withAlpha(glow, Math.round(90 * lightUp * emblemAlpha)), 0x00FFFFFF},
-                        new float[]{0.25f, 0.5f, 0.75f}, Shader.TileMode.CLAMP));
+                // Dark body of the emblem (visible before it lights up)
+                p.setColor(0xFF0D1016);
                 canvas.drawRoundRect(rect, rad, rad, p);
-                p.setShader(null);
+
+                // Glow strokes
+                int edge = lit ? Theme.mix(0xFF2A3444, glow, lightUp) : 0xFF2A3444;
+
+                ps.setColor(Theme.withAlpha(glow, Math.round(a * 0.16f * lightUp)));
+                ps.setStrokeWidth(baseH * 0.22f);
+                canvas.drawRoundRect(rect, rad, rad, ps);
+                ps.setColor(Theme.withAlpha(glow, Math.round(a * 0.34f * lightUp)));
+                ps.setStrokeWidth(baseH * 0.10f);
+                canvas.drawRoundRect(rect, rad, rad, ps);
+                ps.setColor(Theme.withAlpha(core, Math.round(a * 0.95f)));
+                ps.setStrokeWidth(Math.max(2f, baseH * 0.035f));
+                canvas.drawRoundRect(rect, rad, rad, ps);
+
+                // "H" mark: two uprights + crossbar
+                float hw = halfW * 0.40f, hh = halfH * 0.50f;
+                float bar = Math.max(2f, baseH * 0.075f);
+                ps.setStrokeWidth(bar);
+                ps.setColor(Theme.withAlpha(edge, a));
+                canvas.drawLine(cx - hw, cy - hh, cx - hw, cy + hh, ps);
+                canvas.drawLine(cx + hw, cy - hh, cx + hw, cy + hh, ps);
+                ps.setColor(Theme.withAlpha(core, a));
+                canvas.drawLine(cx - hw, cy, cx + hw, cy, ps);
+
+                // Specular glint across the lit emblem
+                if (lit) {
+                    p.setShader(new LinearGradient(cx - halfW, cy - halfH, cx + halfW, cy + halfH,
+                            new int[]{0x00FFFFFF, Theme.withAlpha(glow, Math.round(90 * lightUp * emblemAlpha)), 0x00FFFFFF},
+                            new float[]{0.25f, 0.5f, 0.75f}, Shader.TileMode.CLAMP));
+                    canvas.drawRoundRect(rect, rad, rad, p);
+                    p.setShader(null);
+                }
             }
             canvas.restore();
         }

@@ -198,11 +198,28 @@ public class AutoBridge {
         }
     }
 
+    /**
+     * Open Google Maps on its normal launch screen (no destination, no navigation started by Meeru).
+     * If Google Maps is already navigating, Android resumes that navigation inside the app.
+     * Returns null on success or a user-readable error.
+     */
+    public static String openGoogleMaps(Context ctx) {
+        return launchPackage(ctx, "com.google.android.apps.maps");
+    }
+
+    public static String launchApp(Context ctx, String pkg) {
+        if (pkg == null || pkg.isEmpty()) return "App is not installed";
+        return launchPackage(ctx, pkg);
+    }
+
     private static String launchPackage(Context ctx, String pkg) {
         try {
             PackageManager pm = ctx.getPackageManager();
             Intent launch = pm.getLaunchIntentForPackage(pkg);
-            if (launch == null) return "No launch activity for " + pkg;
+            if (launch == null) {
+                if ("com.google.android.apps.maps".equals(pkg)) return "Google Maps isn't installed on this device";
+                return "No launch activity for " + pkg;
+            }
             launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             ctx.startActivity(launch);
             return null;

@@ -3,8 +3,12 @@ package com.carlauncher.home.screens;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.graphics.drawable.GradientDrawable;
 import android.media.AudioManager;
+import android.provider.Settings;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
@@ -18,9 +22,11 @@ import android.widget.TextView;
 import com.carlauncher.home.MainActivity;
 import com.carlauncher.home.R;
 import com.carlauncher.home.core.Cities;
+import com.carlauncher.home.core.LightSpots;
 import com.carlauncher.home.core.Prefs;
 import com.carlauncher.home.core.RitualText;
 import com.carlauncher.home.core.Theme;
+import com.carlauncher.home.core.TripMath;
 import com.carlauncher.home.core.Ui;
 import com.carlauncher.home.core.Vehicle;
 import com.carlauncher.home.core.VehicleLibrary;
@@ -29,6 +35,7 @@ import com.carlauncher.home.obd.ObdData;
 import com.carlauncher.home.obd.ObdManager;
 import com.carlauncher.home.services.AutoBridge;
 import com.carlauncher.home.services.GeoTracker;
+import com.carlauncher.home.services.MapsNavStore;
 import com.carlauncher.home.services.WeatherService;
 import com.carlauncher.home.views.BadgeView;
 import com.carlauncher.home.views.MapPreviewView;
@@ -37,9 +44,13 @@ import com.carlauncher.home.views.StudioCarView;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * Home dashboard. Two selectable styles:
@@ -54,6 +65,7 @@ public class HomeScreen extends Screen {
 
     private TextView clockTv, dateTv, greetTv, weatherTopTv;
     private TextView stageClockTv, stageDateTv, stageGreetTv, stageCarTitle, stageCarSub;
+    private TextView mapTitleTv, mapSubTv;
     private LinearLayout tilesContainer, pillContainer;
     private StudioCarView carView;
     private MapPreviewView mapView;
@@ -73,13 +85,14 @@ public class HomeScreen extends Screen {
         String id;
         LinearLayout card;
         ImageView icon;
-        TextView value, sub, title;
+        TextView value, sub, title, side;
         boolean pill;
     }
 
     private static class WVal {
         String value = "—";
         String sub = "";
+        String side = "";
         int color;
         int iconColor;
     }
@@ -91,6 +104,8 @@ public class HomeScreen extends Screen {
         weather = WeatherService.cached(act);
         tilesContainer = null;
         pillContainer = null;
+        mapTitleTv = null;
+        mapSubTv = null;
         holders.clear();
         pillHolders.clear();
         boolean stage = prefs.homeStyle() == 1;
@@ -124,8 +139,6 @@ public class HomeScreen extends Screen {
         clp.topMargin = stageLandscape ? 0 : Ui.u(8f);
         root.addView(content, clp);
 
-        root.addView(buildDock());
-
         // OBD listener: hide/show OBD-only widgets when the adapter connects or disconnects.
         lastObdConnected = ObdManager.get(act).latest().connected;
         obdListener = (data, status, connected) -> {
@@ -145,9 +158,11 @@ public class HomeScreen extends Screen {
             if (destroyed) return;
             updateClock();
             updateWidgets();
+            updateMapWidget();
             refreshWeather(false);
             if (carView != null) {
                 applyCarTo(carView);
+                updateCustomLights();
                 carView.setAlpha(0f);
                 carView.animate().alpha(1f).setDuration(500).start();
             }
@@ -161,10 +176,46 @@ public class HomeScreen extends Screen {
         if (obdListener != null) ObdManager.get(act).removeListener(obdListener);
     }
 
+    @Override public void onResume() {
+        updateMapWidget();
+        updateCustomLights();
+    }
+
     @Override protected void onTick() {
         updateClock();
         updateWidgets();
+        updateMapWidget();
+        updateCustomLights();
         if (weather == null || System.currentTimeMillis() - weather.fetchedAt > WEATHER_TTL) refreshWeather(false);
+    }
+
+    /** Light the custom car's headlight/taillight spots in night mode or when brightness is under 50%. */
+    private void updateCustomLights() {
+        if (carView == null) return;
+        int brightness = -1;
+        try {
+            brightness = Settings.System.getInt(act.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, -1);
+        } catch (Throwable ignored) {}
+        carView.setLightSpots(prefs.lightSpots());
+        carView.setAmbientLights(LightSpots.lightsOn(th.night, brightness));
+    }
+
+    /** Show live Google Maps navigation (from its notification) inside the map widget while it runs. */
+    private void updateMapWidget() {
+        if (mapTitleTv == null && mapSubTv == null) return;
+        MapsNavStore.NavInfo nav = MapsNavStore.get();
+        boolean active = nav != null && nav.updatedAt > 0
+                && System.currentTimeMillis() - nav.updatedAt < 30L * 60 * 1000;
+        String title, sub;
+        if (active) {
+            title = nav.title == null || nav.title.isEmpty() ? "Google Maps navigation" : nav.title;
+            sub = nav.detail == null || nav.detail.isEmpty() ? "Navigation active in Google Maps" : nav.detail;
+        } else {
+            title = "Maps · Navigation";
+            sub = "Tap to open Google Maps";
+        }
+        if (mapTitleTv != null) mapTitleTv.setText(title);
+        if (mapSubTv != null) mapSubTv.setText(sub);
     }
 
     // ---------------------- Top bar (Classic) ----------------------
@@ -362,22 +413,24 @@ public class HomeScreen extends Screen {
         stageClockTv.setOnLongClickListener(v -> { showPowerMenu(); return true; });
         rail.addView(space(10f));
 
-        rail.addView(railItem(R.drawable.ic_location, "Navigation", true, this::openMapsForCity));
-        rail.addView(railItem(R.drawable.ic_music, "Music", false, () -> act.open("visualizer")));
-        rail.addView(railItem(R.drawable.ic_phone, "Phone", false, this::openDialer));
-        rail.addView(railItem(R.drawable.ic_apps, "Apps", false, () -> act.open("settings")));
+        rail.addView(railItem(R.drawable.ic_location, "Navigation", true, this::openGoogleMaps, null));
+        rail.addView(railItem(R.drawable.ic_music, railMusicLabel(), false,
+                () -> launchRailShortcut(true, () -> act.open("visualizer")), () -> showAppPicker(true)));
+        rail.addView(railItem(R.drawable.ic_phone, railPhoneLabel(), false,
+                () -> launchRailShortcut(false, this::openDialer), () -> showAppPicker(false)));
+        rail.addView(railItem(R.drawable.ic_settings, "Settings", false, () -> act.open("settings"), null));
 
         View flex = new View(act);
         flex.setLayoutParams(new LinearLayout.LayoutParams(1, 0, 1f));
         rail.addView(flex);
 
-        rail.addView(railItem(R.drawable.ic_brightness, "Look", false, () -> act.open("settings")));
-        rail.addView(railItem(R.drawable.ic_mic, "Voice", false, () -> act.open("visualizer")));
-        rail.addView(railItem(R.drawable.ic_power, "Power", false, this::showPowerMenu));
+        rail.addView(railItem(R.drawable.ic_brightness, "Look", false, () -> act.openSettings("appearance"), null));
+        rail.addView(railItem(R.drawable.ic_mic, "Voice", false, () -> act.open("visualizer"), null));
+        rail.addView(railItem(R.drawable.ic_power, "Power", false, this::showPowerMenu, null));
         return rail;
     }
 
-    private LinearLayout railItem(int iconRes, String label, boolean active, Runnable onClick) {
+    private LinearLayout railItem(int iconRes, String label, boolean active, Runnable onClick, Runnable onLongClick) {
         LinearLayout item = Ui.col(act);
         item.setGravity(Gravity.CENTER_HORIZONTAL);
         item.setClickable(true);
@@ -391,13 +444,77 @@ public class HomeScreen extends Screen {
         TextView t = Ui.medium(act, label, 8.5f, active ? th.accent : th.textDim);
         t.setSingleLine(true);
         t.setGravity(Gravity.CENTER);
-        Ui.fitText(t, 8.5f, 6.5f, Ui.u(66f));
+        Ui.fitText(t, 8.5f, 6f, Ui.u(66f));
         item.addView(t);
         item.setOnClickListener(v -> onClick.run());
+        if (onLongClick != null) item.setOnLongClickListener(v -> { onLongClick.run(); return true; });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = Ui.u(3f);
         item.setLayoutParams(lp);
         return item;
+    }
+
+    private String railMusicLabel() {
+        String l = prefs.railMusicLabel();
+        return l == null || l.isEmpty() ? "Music" : l;
+    }
+
+    private String railPhoneLabel() {
+        String l = prefs.railPhoneLabel();
+        return l == null || l.isEmpty() ? "Phone" : l;
+    }
+
+    private void launchRailShortcut(boolean music, Runnable fallback) {
+        String pkg = music ? prefs.railMusicPkg() : prefs.railPhonePkg();
+        if (pkg == null || pkg.isEmpty()) {
+            fallback.run();
+            return;
+        }
+        String err = AutoBridge.launchApp(act, pkg);
+        if (err != null) {
+            String label = music ? railMusicLabel() : railPhoneLabel();
+            act.toast("Couldn't open " + label + " — long-press to pick another app");
+        }
+    }
+
+    /** App library picker for the rail's Music / Phone shortcut (long-press to open). */
+    private void showAppPicker(final boolean music) {
+        final List<String[]> apps = new ArrayList<>();
+        try {
+            PackageManager pm = act.getPackageManager();
+            Intent main = new Intent(Intent.ACTION_MAIN, null);
+            main.addCategory(Intent.CATEGORY_LAUNCHER);
+            List<ResolveInfo> ris = pm.queryIntentActivities(main, 0);
+            Set<String> seen = new HashSet<>();
+            for (ResolveInfo ri : ris) {
+                if (ri == null || ri.activityInfo == null) continue;
+                String pkg = ri.activityInfo.packageName;
+                if (pkg == null || pkg.equals(act.getPackageName()) || !seen.add(pkg)) continue;
+                CharSequence cs = ri.loadLabel(pm);
+                String label = cs == null ? pkg : cs.toString().trim();
+                if (label.isEmpty()) label = pkg;
+                apps.add(new String[]{pkg, label});
+            }
+            Collections.sort(apps, new Comparator<String[]>() {
+                @Override public int compare(String[] a, String[] b) { return a[1].compareToIgnoreCase(b[1]); }
+            });
+        } catch (Throwable ignored) {}
+        final String[] labels = new String[apps.size() + 1];
+        labels[0] = music ? "Default · Music (Visualizer)" : "Default · Phone (dialer)";
+        for (int i = 0; i < apps.size(); i++) labels[i + 1] = apps.get(i)[1];
+        new AlertDialog.Builder(act)
+                .setTitle(music ? "Choose app for Music button" : "Choose app for Phone button")
+                .setItems(labels, (d, which) -> {
+                    if (which == 0) {
+                        prefs.setRailShortcut(music, "", "");
+                    } else {
+                        String[] app = apps.get(which - 1);
+                        prefs.setRailShortcut(music, app[0], app[1]);
+                    }
+                    act.rebuild();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private View buildStageMapCard() {
@@ -415,20 +532,21 @@ public class HomeScreen extends Screen {
                 new int[]{0x00000000, 0xB3000000, 0xE6000000});
         over.setBackground(g);
         over.setPadding(Ui.u(13f), Ui.u(26f), Ui.u(13f), Ui.u(10f));
-        TextView t = Ui.medium(act, "Maps · Navigation", 14.5f, 0xFFFFFFFF);
-        t.setSingleLine(true);
-        over.addView(t);
-        TextView s = Ui.body(act, "Tap to open Maps · " + Cities.name(prefs.cityIndex()), 11f, 0xFFD5DEEA);
-        s.setSingleLine(true);
-        s.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        over.addView(s);
+        mapTitleTv = Ui.medium(act, "Maps · Navigation", 14.5f, 0xFFFFFFFF);
+        mapTitleTv.setSingleLine(true);
+        mapTitleTv.setEllipsize(TextUtils.TruncateAt.END);
+        over.addView(mapTitleTv);
+        mapSubTv = Ui.body(act, "Tap to open Google Maps", 11f, 0xFFD5DEEA);
+        mapSubTv.setSingleLine(true);
+        mapSubTv.setEllipsize(TextUtils.TruncateAt.END);
+        over.addView(mapSubTv);
         FrameLayout.LayoutParams olp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         olp.gravity = Gravity.BOTTOM;
         wrap.addView(over, olp);
 
         wrap.setClickable(true);
         wrap.setFocusable(true);
-        wrap.setOnClickListener(v -> openMapsForCity());
+        wrap.setOnClickListener(v -> openGoogleMaps());
         return wrap;
     }
 
@@ -457,7 +575,8 @@ public class HomeScreen extends Screen {
         tt.addView(ms);
         head.addView(tt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         head.setClickable(true);
-        head.setOnClickListener(v -> act.open("visualizer"));
+        head.setOnClickListener(v -> launchRailShortcut(true, () -> act.open("visualizer")));
+        head.setOnLongClickListener(v -> { showAppPicker(true); return true; });
         card.addView(head);
 
         View flex = new View(act);
@@ -492,7 +611,7 @@ public class HomeScreen extends Screen {
         TextView open = Ui.medium(act, "Open player", 10.5f, th.accentGlow);
         open.setPadding(Ui.u(9f), Ui.u(5f), Ui.u(9f), Ui.u(5f));
         open.setBackground(Ui.ripple(Ui.round(th.card2, 999f), th.accentAlpha(60)));
-        open.setOnClickListener(v -> act.open("visualizer"));
+        open.setOnClickListener(v -> launchRailShortcut(true, () -> act.open("visualizer")));
         ctl.addView(open);
         card.addView(ctl);
         return card;
@@ -525,9 +644,9 @@ public class HomeScreen extends Screen {
         } catch (Exception ignored) {}
     }
 
-    private void openMapsForCity() {
-        int[] c = Cities.coords(prefs.cityIndex());
-        String err = AutoBridge.openMaps(act, c[0] / 1e6, c[1] / 1e6, Cities.name(prefs.cityIndex()));
+    /** Open Google Maps on its normal screen with no destination, never a pre-set city navigation. */
+    private void openGoogleMaps() {
+        String err = AutoBridge.openGoogleMaps(act);
         if (err != null) act.toast(err);
     }
 
@@ -551,11 +670,13 @@ public class HomeScreen extends Screen {
 
         LinearLayout quick = Ui.row(act);
         quick.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        quick.addView(quickAction(R.drawable.ic_location, "Navigation", true, this::openMapsForCity));
-        quick.addView(quickAction(R.drawable.ic_music, "Music", false, () -> act.open("visualizer")));
-        quick.addView(quickAction(R.drawable.ic_phone, "Phone", false, this::openDialer));
-        quick.addView(quickAction(R.drawable.ic_apps, "Apps", false, () -> act.open("settings")));
-        quick.addView(quickAction(R.drawable.ic_mic, "Voice", false, () -> act.open("visualizer")));
+        quick.addView(quickAction(R.drawable.ic_location, "Navigation", true, this::openGoogleMaps, null));
+        quick.addView(quickAction(R.drawable.ic_music, railMusicLabel(), false,
+                () -> launchRailShortcut(true, () -> act.open("visualizer")), () -> showAppPicker(true)));
+        quick.addView(quickAction(R.drawable.ic_phone, railPhoneLabel(), false,
+                () -> launchRailShortcut(false, this::openDialer), () -> showAppPicker(false)));
+        quick.addView(quickAction(R.drawable.ic_settings, "Settings", false, () -> act.open("settings"), null));
+        quick.addView(quickAction(R.drawable.ic_mic, "Voice", false, () -> act.open("visualizer"), null));
         col.addView(quick);
         col.addView(space(10f));
 
@@ -580,7 +701,7 @@ public class HomeScreen extends Screen {
         return scroll;
     }
 
-    private LinearLayout quickAction(int iconRes, String label, boolean active, Runnable r) {
+    private LinearLayout quickAction(int iconRes, String label, boolean active, Runnable r, Runnable onLongClick) {
         LinearLayout b = Ui.col(act);
         b.setGravity(Gravity.CENTER);
         b.setClickable(true);
@@ -592,8 +713,10 @@ public class HomeScreen extends Screen {
         TextView t = Ui.medium(act, label, 9f, active ? th.accent : th.textDim);
         t.setSingleLine(true);
         t.setGravity(Gravity.CENTER);
+        Ui.fitText(t, 9f, 6.5f, Ui.screenW / 5f - Ui.u(10f));
         b.addView(t);
         b.setOnClickListener(v -> r.run());
+        if (onLongClick != null) b.setOnLongClickListener(v -> { onLongClick.run(); return true; });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         lp.leftMargin = Ui.u(2f);
         lp.rightMargin = Ui.u(2f);
@@ -852,6 +975,12 @@ public class HomeScreen extends Screen {
         h.title.setLetterSpacing(0.10f);
         h.title.setSingleLine(true);
         top.addView(h.title);
+        top.addView(Ui.spacer(act));
+        h.side = Ui.medium(act, "", 10.5f, th.accentGlow);
+        h.side.setSingleLine(true);
+        h.side.setGravity(Gravity.END);
+        h.side.setVisibility(View.GONE);
+        top.addView(h.side);
         tile.addView(top);
 
         View flex = new View(act);
@@ -868,11 +997,22 @@ public class HomeScreen extends Screen {
         h.sub.setEllipsize(android.text.TextUtils.TruncateAt.END);
         tile.addView(h.sub);
 
-        tile.setOnClickListener(v -> openWidgetTarget(id));
-        tile.setOnLongClickListener(v -> { showWidgetMenu(id); return true; });
+        bindWidgetActions(tile, id);
         h.card = tile;
         holders.add(h);
         return tile;
+    }
+
+    private void bindWidgetActions(View v, final String id) {
+        v.setOnClickListener(view -> openWidgetTarget(id));
+        v.setOnLongClickListener(view -> {
+            if ("trip".equals(id)) {
+                resetVisibleTrip();
+                return true;
+            }
+            showWidgetMenu(id);
+            return true;
+        });
     }
 
     private void rebuildPills() {
@@ -916,8 +1056,14 @@ public class HomeScreen extends Screen {
             h.title.setSingleLine(true);
             col.addView(h.title);
             pill.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            pill.setOnClickListener(v -> openWidgetTarget(id));
-            pill.setOnLongClickListener(v -> { showWidgetMenu(id); return true; });
+            h.side = Ui.medium(act, "", 9.5f, th.accentGlow);
+            h.side.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+            h.side.setSingleLine(false);
+            h.side.setMaxLines(2);
+            h.side.setPadding(Ui.u(4f), 0, 0, 0);
+            h.side.setVisibility(View.GONE);
+            pill.addView(h.side);
+            bindWidgetActions(pill, id);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
             if (i < list.length - 1) lp.rightMargin = gap;
             pill.setLayoutParams(lp);
@@ -929,7 +1075,19 @@ public class HomeScreen extends Screen {
     private void openWidgetTarget(String id) {
         if ("weather".equals(id)) refreshWeather(true);
         else if ("date".equals(id)) showClock();
-        else act.open("diag");
+        else if ("speed".equals(id)) act.open("sport");
+        else if ("trip".equals(id)) {
+            prefs.toggleTripVisible();
+            updateWidgets();
+            act.toast(TripMath.tripLabel(prefs.tripVisible()) + " selected");
+        } else act.open("diag");
+    }
+
+    private void resetVisibleTrip() {
+        int trip = prefs.tripVisible();
+        GeoTracker.get(act).resetTrip(trip);
+        updateWidgets();
+        act.toast(TripMath.tripLabel(trip) + " reset");
     }
 
     private void showClock() {
@@ -1031,11 +1189,12 @@ public class HomeScreen extends Screen {
                 } else { w.value = "—"; w.sub = fetchingWeather ? "Updating…" : "Tap to update"; }
                 break;
             case "trip": {
-                long sec = geo.tripDurationMs() / 1000;
-                long hh = sec / 3600, mm = (sec % 3600) / 60;
-                w.value = hh > 0 ? String.format(Locale.US, "%d:%02d", hh, mm) : String.format(Locale.US, "%dm", (int) mm);
-                double km = geo.distanceKm();
-                w.sub = km > 0.05 ? String.format(Locale.US, "Drive · %.1f km", km) : "Drive time";
+                int trip = prefs.tripVisible();
+                w.value = TripMath.durationText(geo.tripDurationMs(trip));
+                double km = geo.distanceKm(trip);
+                // Right-side readout: km and estimated fuel cost (price/litre and car average come from Settings → Fuel & trip cost).
+                w.side = TripMath.kmText(km) + " · " + TripMath.costText(km, prefs.fuelAverageKmL(), prefs.fuelPricePerL());
+                w.sub = "Tap: switch trip · hold: reset";
                 break;
             }
             case "date": {
@@ -1057,17 +1216,31 @@ public class HomeScreen extends Screen {
     }
 
     private void applyWidget(TileHolder h, WVal w) {
+        boolean trip = "trip".equals(h.id);
         if (h.value != null) {
             h.value.setText(w.value);
             h.value.setTextColor(w.color);
         }
         if (h.icon != null) h.icon.setColorFilter(w.iconColor);
+        if (h.title != null) {
+            if (trip) h.title.setText(TripMath.tripLabel(prefs.tripVisible()).toUpperCase(Locale.US));
+            else h.title.setText(h.pill ? WidgetCatalog.stageTitle(h.id) : WidgetCatalog.title(h.id));
+        }
+        if (h.side != null) {
+            if (w.side != null && !w.side.isEmpty()) {
+                h.side.setVisibility(View.VISIBLE);
+                h.side.setText(h.pill ? w.side.replace(" · ", "\n") : w.side);
+            } else {
+                h.side.setVisibility(View.GONE);
+                h.side.setText("");
+            }
+        }
         if (h.pill) {
             // Pills keep a clean label; surface the sub-line only when it is a warning state.
             if (h.title != null) {
-                String base = WidgetCatalog.stageTitle(h.id);
+                String base = trip ? TripMath.tripLabel(prefs.tripVisible()).toUpperCase(Locale.US) : WidgetCatalog.stageTitle(h.id);
                 String extra = "";
-                if (w.color != th.text && w.sub != null && !w.sub.isEmpty() && !w.sub.startsWith("Not reported") && !w.sub.startsWith("Connect")) {
+                if (!trip && w.color != th.text && w.sub != null && !w.sub.isEmpty() && !w.sub.startsWith("Not reported") && !w.sub.startsWith("Connect")) {
                     extra = " · " + w.sub;
                 }
                 h.title.setText(base + extra);
@@ -1112,14 +1285,33 @@ public class HomeScreen extends Screen {
 
     private View buildMapCard() {
         FrameLayout wrap = new FrameLayout(act);
+        wrap.setBackground(Ui.roundStroke(th.card, 20f, th.cardStroke, 1f));
+        wrap.setClipToOutline(true);
         mapView = new MapPreviewView(act);
         mapView.setTheme(th);
         mapView.setCity(prefs.cityIndex());
         mapView.setClickable(false);
         wrap.addView(mapView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        LinearLayout over = Ui.col(act);
+        over.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0x00000000, 0xB3000000, 0xE6000000}));
+        over.setPadding(Ui.u(13f), Ui.u(20f), Ui.u(13f), Ui.u(9f));
+        mapTitleTv = Ui.medium(act, "Maps · Navigation", 14f, 0xFFFFFFFF);
+        mapTitleTv.setSingleLine(true);
+        mapTitleTv.setEllipsize(TextUtils.TruncateAt.END);
+        over.addView(mapTitleTv);
+        mapSubTv = Ui.body(act, "Tap to open Google Maps", 11f, 0xFFD5DEEA);
+        mapSubTv.setSingleLine(true);
+        mapSubTv.setEllipsize(TextUtils.TruncateAt.END);
+        over.addView(mapSubTv);
+        FrameLayout.LayoutParams olp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        olp.gravity = Gravity.BOTTOM;
+        wrap.addView(over, olp);
+
         wrap.setClickable(true);
         wrap.setFocusable(true);
-        wrap.setOnClickListener(v -> openMapsForCity());
+        wrap.setOnClickListener(v -> openGoogleMaps());
         return wrap;
     }
 
@@ -1214,53 +1406,6 @@ public class HomeScreen extends Screen {
             aaStatusTv.setText("Install " + label + " (open-source / third-party, uncertified) or pick another bridge in Settings → Android Auto.");
             aaStatusTv.setTextColor(th.warn);
         }
-    }
-
-    // ---------------------- Dock ----------------------
-
-    private View buildDock() {
-        LinearLayout dock = Ui.row(act);
-        dock.setBackground(Ui.roundStroke(th.dock, 20f, th.cardStroke, 1f));
-        dock.setPadding(Ui.u(6f), Ui.u(5f), Ui.u(6f), Ui.u(5f));
-        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        dlp.topMargin = Ui.u(8f);
-        dock.setLayoutParams(dlp);
-
-        addDockItem(dock, "Home", R.drawable.ic_home, true, () -> { if (!"home".equals(act.currentKey)) act.goHome(); else rebuildFromDock(); });
-        addDockItem(dock, "Car", R.drawable.ic_car, false, () -> act.open("garage"));
-        addDockItem(dock, "Diagnostics", R.drawable.ic_diag, false, () -> act.open("diag"));
-        addDockItem(dock, "Visualizer", R.drawable.ic_music, false, () -> act.open("visualizer"));
-        addDockItem(dock, "Sport", R.drawable.ic_sport, false, () -> act.open("sport"));
-        addDockItem(dock, "Settings", R.drawable.ic_settings, false, () -> act.open("settings"));
-        return dock;
-    }
-
-    private void rebuildFromDock() {
-        // Rebuild home in place (picks up style / widget / car changes made elsewhere).
-        act.rebuild();
-    }
-
-    private void addDockItem(LinearLayout dock, String label, int icon, boolean active, Runnable onClick) {
-        LinearLayout item = Ui.row(act);
-        item.setGravity(Gravity.CENTER);
-        item.setClickable(true);
-        item.setFocusable(true);
-        item.setPadding(Ui.u(6f), Ui.u(7f), Ui.u(8f), Ui.u(7f));
-        if (active) item.setBackground(Ui.roundStroke(th.accentAlpha(30), 14f, th.accentAlpha(120), 1f));
-        else item.setBackground(Ui.ripple(Ui.round(th.card2, 14f), th.accentAlpha(50)));
-        item.addView(Ui.icon(act, icon, active ? th.accent : th.textDim, 17f));
-        if (!Ui.portrait || Ui.screenW >= 400) {
-            item.addView(Ui.vSpace(act, 6f));
-            TextView t = Ui.medium(act, label, 12.5f, active ? th.accent : th.text);
-            t.setSingleLine(true);
-            Ui.fitText(t, 12.5f, 9f, Ui.screenW / 6f - Ui.u(36f));
-            item.addView(t);
-        }
-        item.setOnClickListener(v -> onClick.run());
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        lp.leftMargin = Ui.u(3f);
-        lp.rightMargin = Ui.u(3f);
-        dock.addView(item, lp);
     }
 
     private static LinearLayout.LayoutParams wrapCenter() {

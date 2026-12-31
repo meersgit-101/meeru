@@ -69,6 +69,18 @@ public class Prefs {
     private static final String K_GREETING_TEMPLATE = "ritual_greeting_template";
     private static final String K_AA_MODE = "aa_connect_mode"; // 0=USB, 1=USB+wireless, 2=Wireless
 
+    // ----- v3 keys -----
+    private static final String K_VIS_SENS = "visualizer_sensitivity";
+    private static final String K_FUEL_PRICE = "fuel_price_per_l";
+    private static final String K_FUEL_AVG = "fuel_average_kmpl";
+    private static final String K_TRIP_VISIBLE = "trip_visible"; // 0=Trip A, 1=Trip B
+    private static final String K_RAIL_MUSIC_PKG = "rail_music_pkg";
+    private static final String K_RAIL_MUSIC_LABEL = "rail_music_label";
+    private static final String K_RAIL_PHONE_PKG = "rail_phone_pkg";
+    private static final String K_RAIL_PHONE_LABEL = "rail_phone_label";
+    private static final String K_BRAND_LOGO = "startup_brand_logo";
+    private static final String K_LIGHT_SPOTS = "custom_light_spots";
+
     public SharedPreferences raw() { return sp; }
 
     public boolean isOnboarded() { return sp.getBoolean(K_ONBOARDED, false); }
@@ -296,6 +308,78 @@ public class Prefs {
             list[index] = id;
             setTiles(android.text.TextUtils.join(",", Arrays.asList(list)));
         }
+    }
+
+    // ----- v3: visualizer sensitivity, trip/fuel, rail shortcuts, startup brand, light spots -----
+
+    public float visualizerSensitivity() {
+        return VisualizerMath.clampSensitivity(sp.getFloat(K_VIS_SENS, VisualizerMath.DEFAULT));
+    }
+
+    public void setVisualizerSensitivity(float v) {
+        sp.edit().putFloat(K_VIS_SENS, VisualizerMath.clampSensitivity(v)).apply();
+    }
+
+    public double fuelPricePerL() {
+        return TripMath.clampPricePerL(sp.getFloat(K_FUEL_PRICE, (float) TripMath.DEFAULT_FUEL_PRICE_PER_L));
+    }
+
+    public void setFuelPricePerL(double v) {
+        sp.edit().putFloat(K_FUEL_PRICE, (float) TripMath.clampPricePerL(v)).apply();
+    }
+
+    public double fuelAverageKmL() {
+        return TripMath.clampAverageKmL(sp.getFloat(K_FUEL_AVG, (float) TripMath.DEFAULT_FUEL_AVERAGE_KML));
+    }
+
+    public void setFuelAverageKmL(double v) {
+        sp.edit().putFloat(K_FUEL_AVG, (float) TripMath.clampAverageKmL(v)).apply();
+    }
+
+    public int tripVisible() { return clamp(sp.getInt(K_TRIP_VISIBLE, 0), 0, 1); }
+
+    public void setTripVisible(int v) { sp.edit().putInt(K_TRIP_VISIBLE, clamp(v, 0, 1)).apply(); }
+
+    public void toggleTripVisible() { setTripVisible(tripVisible() == 0 ? 1 : 0); }
+
+    /** Chosen app for the Showroom Stage Music rail button; empty = default (Visualizer / Music). */
+    public String railMusicPkg() { return sp.getString(K_RAIL_MUSIC_PKG, ""); }
+    public String railMusicLabel() { return sp.getString(K_RAIL_MUSIC_LABEL, ""); }
+    /** Chosen app for the Showroom Stage Phone rail button; empty = default dialer. */
+    public String railPhonePkg() { return sp.getString(K_RAIL_PHONE_PKG, ""); }
+    public String railPhoneLabel() { return sp.getString(K_RAIL_PHONE_LABEL, ""); }
+
+    public void setRailShortcut(boolean music, String pkg, String label) {
+        String p = pkg == null ? "" : pkg.trim();
+        String l = label == null ? "" : label.trim();
+        if (p.isEmpty()) l = "";
+        if (music) {
+            sp.edit().putString(K_RAIL_MUSIC_PKG, p).putString(K_RAIL_MUSIC_LABEL, l).apply();
+        } else {
+            sp.edit().putString(K_RAIL_PHONE_PKG, p).putString(K_RAIL_PHONE_LABEL, l).apply();
+        }
+    }
+
+    /** "auto" (match car make), "meeru" (default emblem), or a brand id from BrandLogos.IDS. */
+    public String brandLogo() {
+        String v = sp.getString(K_BRAND_LOGO, BrandLogos.AUTO);
+        return BrandLogos.isValidPref(v) ? v : BrandLogos.AUTO;
+    }
+
+    public void setBrandLogo(String id) {
+        sp.edit().putString(K_BRAND_LOGO, BrandLogos.isValidPref(id) ? id : BrandLogos.AUTO).apply();
+    }
+
+    public java.util.List<LightSpots.Spot> lightSpots() {
+        return LightSpots.parse(sp.getString(K_LIGHT_SPOTS, ""));
+    }
+
+    public void setLightSpots(java.util.List<LightSpots.Spot> spots) {
+        sp.edit().putString(K_LIGHT_SPOTS, LightSpots.encode(spots)).apply();
+    }
+
+    public void clearLightSpots() {
+        sp.edit().remove(K_LIGHT_SPOTS).apply();
     }
 
     private static int clamp(int v, int lo, int hi) { return Math.max(lo, Math.min(hi, v)); }

@@ -18,9 +18,13 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 
+import com.carlauncher.home.core.LightSpots;
 import com.carlauncher.home.core.Theme;
 import com.carlauncher.home.core.Vehicle;
 import com.carlauncher.home.core.VehicleLibrary;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Studio-lit car renderer for Meeru.
@@ -48,6 +52,8 @@ public class StudioCarView extends View {
     private float revealOffset = 0f;
 
     private Bitmap customBitmap;
+    private List<LightSpots.Spot> lightSpots = new ArrayList<>();
+    private boolean ambientLights = false;
     private ValueAnimator blinkAnim;
     private ValueAnimator revealAnim;
 
@@ -108,6 +114,19 @@ public class StudioCarView extends View {
 
     public void setHeadlights(float level) {
         this.headlightLevel = Math.max(0f, Math.min(1f, level));
+        invalidate();
+    }
+
+    /** Custom-photo headlight / taillight glow positions (up to 2 white + 2 red). */
+    public void setLightSpots(List<LightSpots.Spot> spots) {
+        this.lightSpots = LightSpots.copy(spots);
+        invalidate();
+    }
+
+    /** True in night mode or when the head unit's screen brightness has dropped below 50%. */
+    public void setAmbientLights(boolean on) {
+        if (this.ambientLights == on) return;
+        this.ambientLights = on;
         invalidate();
     }
 
@@ -500,35 +519,49 @@ public class StudioCarView extends View {
         canvas.drawRect(frameL, GROUND, frameR, SH, fadePaint());
         canvas.restore();
 
-        // Main photo with rounded corners + reflection-preserving paint tint
+        // Main photo with rounded corners — clean, no red/accent border, tint overlay or studio sweep.
         canvas.save();
         tmpRect.set(frameL, frameT, frameR, frameB);
         tmpPath.reset();
         tmpPath.addRoundRect(tmpRect, 22f, 22f, Path.Direction.CW);
         canvas.clipPath(tmpPath);
         canvas.drawBitmap(b, null, new RectF(dx, dy, dx + dw, dy + dh), pBmp());
-        // Paint tint overlay (preserves photo reflections/acutance via soft alpha)
-        if (paintColor != 0) {
-            p.setColor(paintColor);
-            p.setAlpha(36);
-            canvas.drawRect(frameL, frameT, frameR, frameB, p);
-            p.setAlpha(255);
-        }
-        // Studio sweep glint
-        drawSweepOnRect(canvas, frameL, frameT, frameR, frameB);
-        // Bottom vignette for floor fade
-        p.setShader(new LinearGradient(0, frameB - 90, 0, frameB, new int[]{0x00000000, 0x99000000}, null, Shader.TileMode.CLAMP));
-        canvas.drawRect(frameL, frameB - 90, frameR, frameB, p);
-        p.setShader(null);
+        // User-placed headlight / taillight glows (night mode or brightness below 50%, or reveal blink)
+        drawCustomLights(canvas, frameL, frameT, frameR, frameB);
         canvas.restore();
+    }
 
-        // Frame border
-        pStroke.setStyle(Paint.Style.STROKE);
-        pStroke.setStrokeWidth(2.5f);
-        pStroke.setColor(theme != null ? theme.accentAlpha(160) : 0x55FFFFFF);
-        tmpRect.set(frameL, frameT, frameR, frameB);
-        canvas.drawRoundRect(tmpRect, 22f, 22f, pStroke);
-        pStroke.setStyle(Paint.Style.FILL);
+    private void drawCustomLights(Canvas canvas, float frameL, float frameT, float frameR, float frameB) {
+        if (lightSpots.isEmpty()) return;
+        float level = Math.max(ambientLights ? 1f : 0f, Math.max(headlightLevel, blinkLevel));
+        if (level <= 0.02f) return;
+        float fw = frameR - frameL, fh = frameB - frameT;
+        float radius = fw * 0.085f;
+        for (LightSpots.Spot s : lightSpots) {
+            if (s == null) continue;
+            float cx = frameL + LightSpots.clamp01(s.x) * fw;
+            float cy = frameT + LightSpots.clamp01(s.y) * fh;
+            boolean red = s.kind == LightSpots.RED;
+            int core = red ? 0xFFFF2B2B : 0xFFFFFFFF;
+            int mid = red ? 0xFFFF4A4A : 0xFFEAF6FF;
+            p.setShader(new RadialGradient(cx, cy, radius,
+                    new int[]{Theme.withAlpha(core, (int) (235 * level)), Theme.withAlpha(mid, (int) (150 * level)),
+                            Theme.withAlpha(core, (int) (48 * level)), 0x00000000},
+                    new float[]{0f, 0.28f, 0.62f, 1f}, Shader.TileMode.CLAMP));
+            canvas.drawCircle(cx, cy, radius, p);
+            p.setShader(null);
+            p.setColor(Theme.withAlpha(core, (int) (255 * level)));
+            canvas.drawCircle(cx, cy, Math.max(3f, radius * 0.16f), p);
+            if (!red) {
+                // Wide soft headlight bloom into the dark photo
+                p.setShader(new RadialGradient(cx, cy, radius * 1.7f,
+                        new int[]{Theme.withAlpha(0xFFEAF6FF, (int) (70 * level)), 0x00EAF6FF},
+                        null, Shader.TileMode.CLAMP));
+                canvas.drawCircle(cx, cy, radius * 1.7f, p);
+                p.setShader(null);
+            }
+        }
+        p.setAlpha(255);
     }
 
     private Paint bmpPaint;

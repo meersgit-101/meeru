@@ -74,6 +74,8 @@ public class GoodbyeOverlay {
         Bitmap bmp = CarBitmaps.loadFromPrefs(act, prefs, 1400);
         if (bmp != null) car.setCustomBitmap(bmp);
         else car.setCar(v, prefs.paint(), prefs.rim(), prefs.plateText(), prefs.plateProvince());
+        car.setLightSpots(prefs.lightSpots());
+        car.setAmbientLights(true);
         car.setHeadlights(0f);
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
         clp.topMargin = Ui.u(2f);

@@ -1,8 +1,13 @@
 package com.carlauncher.home.screens;
 
+import android.Manifest;
 import android.app.Activity;
+import android.content.ComponentName;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
+import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputFilter;
 import android.text.InputType;
@@ -12,22 +17,32 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.GridLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.carlauncher.home.MainActivity;
 import com.carlauncher.home.R;
+import com.carlauncher.home.core.BrandLogos;
 import com.carlauncher.home.core.Cities;
 import com.carlauncher.home.core.Theme;
+import com.carlauncher.home.core.TripMath;
 import com.carlauncher.home.core.Ui;
+import com.carlauncher.home.core.VisualizerMath;
 import com.carlauncher.home.core.WidgetCatalog;
 import com.carlauncher.home.services.AudioRitual;
 import com.carlauncher.home.services.AutoBridge;
+import com.carlauncher.home.services.GeoTracker;
+import com.carlauncher.home.services.MapsNavService;
+import com.carlauncher.home.services.Updater;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 /**
  * Settings with a categorised main list and sub-screens (Appearance, Home screen & widgets,
@@ -45,16 +60,32 @@ public class SettingsScreen extends Screen {
             "Fuel level · needs an OBD-II adapter",
             "Speed from OBD-II, else GPS",
             "Selected city temperature & condition",
-            "Today's drive time and distance",
+            "Trip A / Trip B time, km and fuel cost · tap to switch, hold to reset",
             "Today's date",
             "GPS speed · needs location permission"
     };
 
+    private static final String PERM_BT_CONNECT = "android.permission.BLUETOOTH_CONNECT";
+    private static final String PERM_POST_NOTIFICATIONS = "android.permission.POST_NOTIFICATIONS";
+
     private LinearLayout root;
     private String sub = null;
     private boolean built = false;
+    private TextView updateStatusTv;
+    private LinearLayout updateBtn;
+    private TextView updateBtnLabel;
+    private File pendingUpdateApk;
+    private boolean enablingAll = false;
+    private String awaitingSpecial = null;
+    private boolean updateChecking = false;
 
     public SettingsScreen(MainActivity a) { super(a); }
+
+    /** Open Settings directly on a sub-page (e.g. "appearance" from the Look rail button). */
+    public void setInitialSub(String key) {
+        if (key == null || key.isEmpty()) return;
+        sub = key;
+    }
 
     @Override
     public View build() {
@@ -64,6 +95,43 @@ public class SettingsScreen extends Screen {
         render();
         built = true;
         return root;
+    }
+
+    @Override public void onResume() {
+        if (!built || destroyed) return;
+        if ("permissions".equals(sub)) {
+            if (enablingAll && awaitingSpecial != null) {
+                String which = awaitingSpecial;
+                awaitingSpecial = null;
+                if ("notification".equals(which) && notificationAccessEnabled()
+                        && Updater.needsInstallPermission(act)) {
+                    launchInstallPermission();
+                    awaitingSpecial = "install";
+                    return;
+                }
+                enablingAll = false;
+                render();
+                if (allPermissionsEnabled()) act.toast("All permissions enabled");
+                else act.toast("Some permissions are still off — enable them here or in system settings");
+                return;
+            }
+            render();
+        } else if ("about".equals(sub)) {
+            if (pendingUpdateApk != null && pendingUpdateApk.exists() && !Updater.needsInstallPermission(act)) {
+                installPendingUpdate();
+            }
+        }
+    }
+
+    @Override public void onDestroy() {
+        super.onDestroy();
+        enablingAll = false;
+        awaitingSpecial = null;
+    }
+
+    @Override public void onPermissionsResult() {
+        if (destroyed || !"permissions".equals(sub)) return;
+        render();
     }
 
     @Override public boolean onBack() {
@@ -107,6 +175,8 @@ public class SettingsScreen extends Screen {
             case "aa": return "Android Auto";
             case "obd": return "Diagnostics & OBD-II";
             case "region": return "Location & region";
+            case "fuel": return "Fuel & trip cost";
+            case "permissions": return "Manage app permissions";
             case "visualizer": return "Visualizer";
             case "about": return "About Meeru";
             default: return "Settings";
@@ -139,6 +209,8 @@ public class SettingsScreen extends Screen {
                     prefs.ownerName() + " · " + prefs.airlineName() + " · " + GREETING_LABELS[prefs.greetingMode()]);
             addRow(l, "garage", R.drawable.ic_car, "Car library",
                     carDisplayName() + " · paint, rims, plate & custom photo");
+            addRow(l, "fuel", R.drawable.ic_fuel, "Fuel & trip cost",
+                    fuelSummary());
             l.addView(space(8f));
             addSection(r, "CONNECTIONS");
             addRow(r, "aa", R.drawable.ic_android_auto, "Android Auto",
@@ -148,11 +220,14 @@ public class SettingsScreen extends Screen {
             addRow(r, "region", R.drawable.ic_location, "Location & region",
                     Cities.name(prefs.cityIndex()) + " · weather, map & sunset");
             addRow(r, "visualizer", R.drawable.ic_music, "Visualizer",
-                    "Source: " + (prefs.visualizerMic() ? "Microphone" : "System audio"));
+                    "Source: " + (prefs.visualizerMic() ? "Microphone" : "System audio")
+                            + " · " + VisualizerMath.label(prefs.visualizerSensitivity()));
+            addRow(r, "permissions", R.drawable.ic_check, "Manage app permissions",
+                    permissionsSummary());
             r.addView(space(8f));
             addSection(r, "ABOUT");
             addRow(r, "about", R.drawable.ic_wrench, "About Meeru",
-                    "Version 2.0.0 · free · offline-first · attributions");
+                    "Version " + Updater.currentVersionName(act) + " · free · offline-first · updates");
 
             LinearLayout.LayoutParams lp1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             lp1.rightMargin = Ui.u(12f);
@@ -173,6 +248,7 @@ public class SettingsScreen extends Screen {
                 prefs.ownerName() + " · " + prefs.airlineName() + " · " + GREETING_LABELS[prefs.greetingMode()]);
         addRow(col, "garage", R.drawable.ic_car, "Car library",
                 carDisplayName() + " · paint, rims, plate & custom photo");
+        addRow(col, "fuel", R.drawable.ic_fuel, "Fuel & trip cost", fuelSummary());
         col.addView(space(8f));
         addSection(col, "CONNECTIONS");
         addRow(col, "aa", R.drawable.ic_android_auto, "Android Auto",
@@ -181,10 +257,17 @@ public class SettingsScreen extends Screen {
         addRow(col, "region", R.drawable.ic_location, "Location & region",
                 Cities.name(prefs.cityIndex()) + " · weather, map & sunset");
         addRow(col, "visualizer", R.drawable.ic_music, "Visualizer",
-                "Source: " + (prefs.visualizerMic() ? "Microphone" : "System audio"));
+                "Source: " + (prefs.visualizerMic() ? "Microphone" : "System audio")
+                        + " · " + VisualizerMath.label(prefs.visualizerSensitivity()));
+        addRow(col, "permissions", R.drawable.ic_check, "Manage app permissions", permissionsSummary());
         col.addView(space(8f));
         addSection(col, "ABOUT");
-        addRow(col, "about", R.drawable.ic_wrench, "About Meeru", "Version 2.0.0 · free · offline-first · attributions");
+        addRow(col, "about", R.drawable.ic_wrench, "About Meeru",
+                "Version " + Updater.currentVersionName(act) + " · free · offline-first · updates");
+    }
+
+    private String fuelSummary() {
+        return String.format(Locale.US, "$%.2f/L · %.1f km/L", prefs.fuelPricePerL(), prefs.fuelAverageKmL());
     }
 
     private String homeSummary() {
@@ -248,6 +331,8 @@ public class SettingsScreen extends Screen {
             case "aa": buildAndroidAuto(col); break;
             case "obd": buildObd(col); break;
             case "region": buildRegion(col); break;
+            case "fuel": buildFuel(col); break;
+            case "permissions": buildPermissions(col); break;
             case "visualizer": buildVisualizer(col); break;
             case "about": buildAbout(col); break;
             default: break;
@@ -342,6 +427,82 @@ public class SettingsScreen extends Screen {
         tip.setPadding(0, Ui.u(8f), 0, 0);
         card.addView(tip);
         col.addView(card, matchWrap());
+        col.addView(space(12f));
+
+        // ---- Startup emblem / brand logo ----
+        LinearLayout brandCard = Ui.cardBox(act, th, 20f, 16f);
+        brandCard.addView(sectionHeader("Startup brand logo"));
+        brandCard.addView(space(6f));
+        TextView bdesc = Ui.body(act, "Choose the emblem shown in the startup welcome animation, before the car appears. Pick your own car's manufacturer mark, or let Meeru match the selected car.", 11.5f, th.textDim);
+        bdesc.setLayoutParams(matchWrap());
+        brandCard.addView(bdesc);
+        brandCard.addView(space(9f));
+
+        List<String> prefIds = new ArrayList<>();
+        List<String> prefLabels = new ArrayList<>();
+        List<String> prefIcons = new ArrayList<>();
+        prefIds.add(BrandLogos.AUTO);
+        prefLabels.add(BrandLogos.prefLabel(BrandLogos.AUTO, prefs.vehicleId()));
+        prefIcons.add("");
+        prefIds.add(BrandLogos.MEERU);
+        prefLabels.add("Meeru emblem");
+        prefIcons.add("");
+        for (int i = 0; i < BrandLogos.IDS.length; i++) {
+            prefIds.add(BrandLogos.IDS[i]);
+            prefLabels.add(BrandLogos.LABELS[i]);
+            prefIcons.add(BrandLogos.IDS[i]);
+        }
+        GridLayout brandGrid = new GridLayout(act);
+        brandGrid.setColumnCount(Ui.portrait ? 3 : 4);
+        String currentBrand = prefs.brandLogo();
+        for (int i = 0; i < prefIds.size(); i++) {
+            final String pid = prefIds.get(i);
+            boolean sel = currentBrand.equals(pid);
+            LinearLayout cell = Ui.col(act);
+            cell.setGravity(Gravity.CENTER_HORIZONTAL);
+            cell.setPadding(Ui.u(6f), Ui.u(8f), Ui.u(6f), Ui.u(8f));
+            cell.setClickable(true);
+            cell.setFocusable(true);
+            cell.setBackground(sel ? Ui.roundStroke(th.accentAlpha(36), 13f, th.accent, 1.6f) : Ui.roundStroke(th.card2, 13f, th.cardStroke, 1f));
+            String brandId = prefIcons.get(i);
+            ImageView emblem = new ImageView(act);
+            int resId = 0;
+            if (brandId != null && !brandId.isEmpty()) {
+                resId = act.getResources().getIdentifier("brand_" + brandId, "drawable", act.getPackageName());
+            }
+            if (resId != 0) {
+                emblem.setImageResource(resId);
+                emblem.setColorFilter(sel ? th.accentGlow : th.text);
+            } else {
+                emblem.setImageResource(BrandLogos.AUTO.equals(pid) ? R.drawable.ic_car : R.drawable.ic_sparkle);
+                emblem.setColorFilter(sel ? th.accentGlow : th.textDim);
+            }
+            int isz = Ui.u(26f);
+            cell.addView(emblem, new LinearLayout.LayoutParams(isz, isz));
+            cell.addView(Ui.hSpace(act, 4f));
+            TextView n = Ui.medium(act, prefLabels.get(i), 10.5f, sel ? th.accent : th.text);
+            n.setSingleLine(true);
+            n.setGravity(Gravity.CENTER);
+            n.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            cell.addView(n, matchWrap());
+            cell.setOnClickListener(v -> {
+                prefs.setBrandLogo(pid);
+                render();
+                act.toast("Startup logo: " + BrandLogos.prefLabel(pid, prefs.vehicleId()));
+            });
+            GridLayout.LayoutParams glp = new GridLayout.LayoutParams();
+            glp.width = 0;
+            glp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
+            int m = Ui.u(3f);
+            glp.setMargins(m, m, m, m);
+            brandGrid.addView(cell, glp);
+        }
+        brandCard.addView(brandGrid, matchWrap());
+        TextView btip = Ui.body(act, "Manufacturer marks are monochrome official brand logos (via Simple Icons) drawn for this launcher; they are trademarks of their respective owners.", 10.5f, th.textDim);
+        btip.setLayoutParams(matchWrap());
+        btip.setPadding(0, Ui.u(6f), 0, 0);
+        brandCard.addView(btip);
+        col.addView(brandCard, matchWrap());
     }
 
     // ---------------------- Home screen & widgets ----------------------
@@ -352,7 +513,7 @@ public class SettingsScreen extends Screen {
         styleCard.addView(sectionHeader("Home screen style"));
         styleCard.addView(space(8f));
         String[][] styles = {
-                {"Classic", "Studio car stage with live tiles, map card, Android Auto card and dock."},
+                {"Classic", "Studio car stage with live tiles, Google Maps card and Android Auto card."},
                 {"Showroom Stage", "Left control rail, centred car with model title, map + music cards and a bottom row of pill widgets."}
         };
         for (int i = 0; i < styles.length; i++) {
@@ -796,7 +957,7 @@ public class SettingsScreen extends Screen {
         card.addView(sectionHeader("Visualizer audio source"));
         card.addView(space(8f));
         String[][] opts = {
-                {"System audio", "Reacts to the music playing on this head unit via Android's system audio Visualizer. No microphone permission needed."},
+                {"System audio", "Reacts to music playing on this device. On Android 10+ Android asks you to allow playback capture (audio is analysed live, never stored); Android 9 and older use the system audio Visualizer when the head unit supports it."},
                 {"Microphone", "Reacts to ambient sound picked up by the head unit microphone. Meeru asks for microphone permission and never records or uploads audio."}
         };
         for (int i = 0; i < opts.length; i++) {
@@ -830,9 +991,496 @@ public class SettingsScreen extends Screen {
             blp.bottomMargin = Ui.u(7f);
             card.addView(box, blp);
         }
-        card.addView(space(4f));
+        card.addView(space(2f));
         card.addView(button("Open Visualizer", R.drawable.ic_music, true, v -> act.open("visualizer")), wrap());
         col.addView(card, matchWrap());
+        col.addView(space(12f));
+
+        // ---- Sensitivity ----
+        LinearLayout sensCard = Ui.cardBox(act, th, 20f, 16f);
+        sensCard.addView(sectionHeader("Visualizer sensitivity"));
+        sensCard.addView(space(6f));
+        TextView sdesc = Ui.body(act, "Raise sensitivity for quiet music or quiet head-unit output; lower it if the waves stay pinned at the top. Applies to both system audio and microphone.", 11.5f, th.textDim);
+        sdesc.setLayoutParams(matchWrap());
+        sensCard.addView(sdesc);
+        sensCard.addView(space(10f));
+        LinearLayout sensRow = Ui.row(act);
+        sensRow.setLayoutParams(matchWrap());
+        sensRow.setGravity(Gravity.CENTER_VERTICAL);
+        sensRow.addView(smallStep("−", v -> {
+            int p = Math.max(0, VisualizerMath.toProgress(prefs.visualizerSensitivity()) - 1);
+            prefs.setVisualizerSensitivity(VisualizerMath.fromProgress(p));
+            render();
+        }));
+        TextView sval = Ui.title(act, VisualizerMath.label(prefs.visualizerSensitivity()), 24f, th.accentGlow);
+        sval.setGravity(Gravity.CENTER);
+        sensRow.addView(sval, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        sensRow.addView(smallStep("+", v -> {
+            int p = Math.min(VisualizerMath.maxProgress(), VisualizerMath.toProgress(prefs.visualizerSensitivity()) + 1);
+            prefs.setVisualizerSensitivity(VisualizerMath.fromProgress(p));
+            render();
+        }));
+        sensCard.addView(sensRow);
+        sensCard.addView(space(8f));
+        LinearLayout presetRow = Ui.row(act);
+        presetRow.setLayoutParams(matchWrap());
+        float[] presets = {0.50f, 1.00f, 1.50f, 2.00f, 3.00f};
+        for (int i = 0; i < presets.length; i++) {
+            final float pv = presets[i];
+            boolean sel = Math.abs(prefs.visualizerSensitivity() - pv) < 0.01f;
+            TextView chip = Ui.chip(act, VisualizerMath.label(pv), sel, th, 11.5f);
+            chip.setOnClickListener(v -> {
+                prefs.setVisualizerSensitivity(pv);
+                render();
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            lp.rightMargin = i < presets.length - 1 ? Ui.u(5f) : 0;
+            presetRow.addView(chip, lp);
+        }
+        sensCard.addView(presetRow);
+        TextView srange = Ui.body(act, "Range 0.25× – 3.00× in 0.25× steps · default 1.00×", 10.5f, th.textDim);
+        srange.setLayoutParams(matchWrap());
+        srange.setPadding(0, Ui.u(8f), 0, 0);
+        sensCard.addView(srange);
+        col.addView(sensCard, matchWrap());
+    }
+
+    // ---------------------- Fuel & trip cost ----------------------
+
+    private void buildFuel(LinearLayout col) {
+        final TextView[] previewRef = new TextView[1];
+        LinearLayout card = Ui.cardBox(act, th, 20f, 16f);
+        card.addView(sectionHeader("Fuel & trip cost"));
+        card.addView(space(6f));
+        TextView desc = Ui.body(act, "The Trip widget estimates fuel cost from your car's average and the local fuel price. Enter them below; Meeru saves as you type.", 11.5f, th.textDim);
+        desc.setLayoutParams(matchWrap());
+        card.addView(desc);
+        card.addView(space(10f));
+
+        card.addView(numberField("Fuel price per litre ($)", String.format(Locale.US, "%.2f", prefs.fuelPricePerL()), "1.10", 7, s -> {
+            double v = parseDouble(s, Double.NaN);
+            if (!Double.isNaN(v) && v >= 0) {
+                prefs.setFuelPricePerL(v);
+                refreshFuelPreview(previewRef[0]);
+            }
+        }));
+        card.addView(space(8f));
+        card.addView(numberField("Car's fuel average (km per litre)", String.format(Locale.US, "%.1f", prefs.fuelAverageKmL()), "14.0", 6, s -> {
+            double v = parseDouble(s, Double.NaN);
+            if (!Double.isNaN(v) && v > 0) {
+                prefs.setFuelAverageKmL(v);
+                refreshFuelPreview(previewRef[0]);
+            }
+        }));
+        card.addView(space(10f));
+
+        TextView pvLabel = Ui.medium(act, "CURRENT TRIP ESTIMATE", 10f, th.textDim);
+        pvLabel.setLetterSpacing(0.16f);
+        card.addView(pvLabel);
+        TextView pv = Ui.title(act, "", 20f, th.accentGlow);
+        pv.setSingleLine(true);
+        pv.setPadding(0, Ui.u(3f), 0, 0);
+        previewRef[0] = pv;
+        refreshFuelPreview(pv);
+        card.addView(pv);
+        TextView tip = Ui.body(act, "Cost = (km ÷ km/L) × price per litre, shown with $ in the Trip widget. Defaults: $1.10 per litre and 14.0 km/L — change them to match your car and local pump price. Tap the Trip widget to switch Trip A / Trip B; long-press to reset the visible trip.", 11f, th.textDim);
+        tip.setLayoutParams(matchWrap());
+        tip.setPadding(0, Ui.u(8f), 0, 0);
+        card.addView(tip);
+        col.addView(card, matchWrap());
+
+        col.addView(space(10f));
+        LinearLayout quick = Ui.cardBox(act, th, 20f, 16f);
+        quick.addView(sectionHeader("Quick presets"));
+        quick.addView(space(6f));
+        LinearLayout presetRow = Ui.row(act);
+        presetRow.setLayoutParams(matchWrap());
+        double[] prices = {1.10, 1.50, 2.00, 3.00};
+        for (int i = 0; i < prices.length; i++) {
+            final double price = prices[i];
+            TextView chip = Ui.chip(act, String.format(Locale.US, "$%.2f/L", price), Math.abs(prefs.fuelPricePerL() - price) < 0.005, th, 11.5f);
+            chip.setOnClickListener(v -> {
+                prefs.setFuelPricePerL(price);
+                render();
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            lp.rightMargin = i < prices.length - 1 ? Ui.u(5f) : 0;
+            presetRow.addView(chip, lp);
+        }
+        quick.addView(presetRow);
+        quick.addView(space(6f));
+        LinearLayout avgRow = Ui.row(act);
+        avgRow.setLayoutParams(matchWrap());
+        double[] avgs = {10.0, 12.0, 14.0, 18.0};
+        for (int i = 0; i < avgs.length; i++) {
+            final double avg = avgs[i];
+            TextView chip = Ui.chip(act, String.format(Locale.US, "%.1f km/L", avg), Math.abs(prefs.fuelAverageKmL() - avg) < 0.05, th, 11.5f);
+            chip.setOnClickListener(v -> {
+                prefs.setFuelAverageKmL(avg);
+                render();
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            lp.rightMargin = i < avgs.length - 1 ? Ui.u(5f) : 0;
+            avgRow.addView(chip, lp);
+        }
+        quick.addView(avgRow);
+        col.addView(quick, matchWrap());
+    }
+
+    private void refreshFuelPreview(TextView tv) {
+        if (tv == null) return;
+        int trip = prefs.tripVisible();
+        double km = 0;
+        try { km = GeoTracker.get(act).distanceKm(trip); } catch (Throwable ignored) {}
+        tv.setText(TripMath.tripLabel(trip) + " · " + TripMath.kmText(km) + " · " + TripMath.costText(km, prefs.fuelAverageKmL(), prefs.fuelPricePerL()));
+    }
+
+    private static double parseDouble(String s, double fallback) {
+        if (s == null) return fallback;
+        try {
+            String t = s.trim().replace(',', '.');
+            if (t.isEmpty() || t.equals(".") || t.equals("-")) return fallback;
+            return Double.parseDouble(t);
+        } catch (Exception e) {
+            return fallback;
+        }
+    }
+
+    private View numberField(String label, String value, String hint, int maxLen, final TextSetter setter) {
+        LinearLayout box = Ui.col(act);
+        box.setLayoutParams(matchWrap());
+        box.addView(Ui.medium(act, label, 11.5f, th.textDim));
+        box.addView(space(4f));
+        EditText et = new EditText(act);
+        et.setText(value);
+        et.setHint(hint);
+        et.setSingleLine(true);
+        et.setTextColor(th.text);
+        et.setHintTextColor(th.textFaint);
+        et.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.uf(14f));
+        et.setTypeface(Ui.TF_MED);
+        et.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        et.setFilters(new InputFilter[]{new InputFilter.LengthFilter(maxLen)});
+        et.setBackground(Ui.roundStroke(th.card2, 11f, th.cardStroke, 1f));
+        int ph = Ui.u(10f), pv = Ui.u(8f);
+        et.setPadding(ph, pv, ph, pv);
+        et.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void afterTextChanged(Editable s) { setter.set(s.toString()); }
+        });
+        box.addView(et, matchWrap());
+        return box;
+    }
+
+    // ---------------------- Permissions ----------------------
+
+    private static class PermRow {
+        String title, desc;
+        boolean granted;
+        boolean special;
+        Runnable action;
+        Runnable manage;
+    }
+
+    private boolean locationGranted() {
+        return act.hasPerm(Manifest.permission.ACCESS_FINE_LOCATION) && act.hasPerm(Manifest.permission.ACCESS_COARSE_LOCATION);
+    }
+
+    private boolean micGranted() {
+        return act.hasPerm(Manifest.permission.RECORD_AUDIO);
+    }
+
+    private boolean bluetoothGranted() {
+        return Build.VERSION.SDK_INT < 31 || act.hasPerm(PERM_BT_CONNECT);
+    }
+
+    private boolean notificationsGranted() {
+        if (Build.VERSION.SDK_INT >= 33) return act.hasPerm(PERM_POST_NOTIFICATIONS);
+        try {
+            android.app.NotificationManager nm = (android.app.NotificationManager) act.getSystemService(android.content.Context.NOTIFICATION_SERVICE);
+            if (nm != null && !nm.areNotificationsEnabled()) return false;
+        } catch (Throwable ignored) {}
+        return true;
+    }
+
+    private boolean notificationAccessEnabled() {
+        try {
+            String flat = Settings.Secure.getString(act.getContentResolver(), "enabled_notification_listeners");
+            if (flat == null || flat.isEmpty()) return false;
+            ComponentName wanted = new ComponentName(act, MapsNavService.class);
+            for (String piece : flat.split(":")) {
+                if (piece == null) continue;
+                ComponentName cn = ComponentName.unflattenFromString(piece);
+                if (wanted.equals(cn)) return true;
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    private boolean installPermissionGranted() {
+        return !Updater.needsInstallPermission(act);
+    }
+
+    private List<PermRow> permissionRows() {
+        List<PermRow> rows = new ArrayList<>();
+
+        PermRow loc = new PermRow();
+        loc.title = "Location";
+        loc.desc = "GPS speed, trip tracking and nearby map preview";
+        loc.granted = locationGranted();
+        loc.action = () -> act.requestPerms(() -> { if (!destroyed) render(); },
+                Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION);
+        loc.manage = this::openAppDetails;
+        rows.add(loc);
+
+        PermRow mic = new PermRow();
+        mic.title = "Microphone";
+        mic.desc = "Visualizer microphone and Android 10+ system-audio capture";
+        mic.granted = micGranted();
+        mic.action = () -> act.requestPerms(() -> { if (!destroyed) render(); }, Manifest.permission.RECORD_AUDIO);
+        mic.manage = this::openAppDetails;
+        rows.add(mic);
+
+        PermRow bt = new PermRow();
+        bt.title = "Bluetooth";
+        bt.granted = bluetoothGranted();
+        if (Build.VERSION.SDK_INT < 31) {
+            bt.desc = "Bluetooth OBD-II adapters and car audio · granted at install on this Android version";
+            bt.action = () -> act.toast("Bluetooth is granted at install on this Android version");
+        } else {
+            bt.desc = "Pair Bluetooth OBD-II adapters and connect to car audio";
+            bt.action = () -> act.requestPerms(() -> { if (!destroyed) render(); }, PERM_BT_CONNECT);
+        }
+        bt.manage = this::openAppDetails;
+        rows.add(bt);
+
+        PermRow notif = new PermRow();
+        notif.title = "Notifications";
+        notif.granted = notificationsGranted();
+        if (Build.VERSION.SDK_INT < 33) {
+            notif.desc = "Visualizer capture notice and update prompts · managed in Android notification settings";
+            notif.action = this::openNotificationSettings;
+            notif.manage = this::openNotificationSettings;
+        } else {
+            notif.desc = "Visualizer capture notice and update prompts";
+            notif.action = () -> act.requestPerms(() -> { if (!destroyed) render(); }, PERM_POST_NOTIFICATIONS);
+            notif.manage = this::openNotificationSettings;
+        }
+        rows.add(notif);
+
+        PermRow listener = new PermRow();
+        listener.title = "Notification access";
+        listener.desc = "Shows live Google Maps navigation turns and ETA in the home map widget";
+        listener.granted = notificationAccessEnabled();
+        listener.special = true;
+        listener.action = () -> { openNotificationAccessSettings(); awaitingSpecial = "notification"; };
+        listener.manage = this::openNotificationAccessSettings;
+        rows.add(listener);
+
+        PermRow install = new PermRow();
+        install.title = "Install unknown apps";
+        install.desc = "Download and install Meeru updates from inside the app";
+        install.granted = installPermissionGranted();
+        install.special = true;
+        install.action = () -> { launchInstallPermission(); awaitingSpecial = "install"; };
+        install.manage = this::launchInstallPermission;
+        rows.add(install);
+
+        return rows;
+    }
+
+    private String permissionsSummary() {
+        List<PermRow> rows = permissionRows();
+        int on = 0;
+        for (PermRow r : rows) if (r.granted) on++;
+        return on + " of " + rows.size() + " enabled · " + (on == rows.size() ? "all good" : "tap to review");
+    }
+
+    private boolean allPermissionsEnabled() {
+        for (PermRow r : permissionRows()) if (!r.granted) return false;
+        return true;
+    }
+
+    private void openAppDetails() {
+        try {
+            Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + act.getPackageName()));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            act.startActivity(i);
+        } catch (Throwable t) {
+            act.toast("Couldn't open app settings");
+        }
+    }
+
+    private void openNotificationSettings() {
+        try {
+            Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+            i.putExtra(Settings.EXTRA_APP_PACKAGE, act.getPackageName());
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            act.startActivity(i);
+        } catch (Throwable t) {
+            openAppDetails();
+        }
+    }
+
+    private void openNotificationAccessSettings() {
+        try {
+            Intent i = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            act.startActivity(i);
+        } catch (Throwable t) {
+            try {
+                Intent i = new Intent(Settings.ACTION_SETTINGS);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                act.startActivity(i);
+                act.toast("Open Notification access in Android settings for Meeru");
+            } catch (Throwable ignored) {}
+        }
+    }
+
+    private void launchInstallPermission() {
+        try {
+            Intent i = Updater.installPermissionIntent(act);
+            act.startActivity(i);
+        } catch (Throwable t) {
+            try {
+                Intent i = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                act.startActivity(i);
+            } catch (Throwable ignored) {
+                act.toast("Open Install unknown apps in Android settings for Meeru");
+            }
+        }
+    }
+
+    /** Request every runtime permission that is still off, then walk through special access pages. */
+    private void enableAllPermissions() {
+        if (allPermissionsEnabled()) {
+            act.toast("All permissions already enabled");
+            return;
+        }
+        List<String> missing = new ArrayList<>();
+        if (!locationGranted()) {
+            missing.add(Manifest.permission.ACCESS_FINE_LOCATION);
+            missing.add(Manifest.permission.ACCESS_COARSE_LOCATION);
+        }
+        if (!micGranted()) missing.add(Manifest.permission.RECORD_AUDIO);
+        if (Build.VERSION.SDK_INT >= 31 && !bluetoothGranted()) missing.add(PERM_BT_CONNECT);
+        if (Build.VERSION.SDK_INT >= 33 && !notificationsGranted()) missing.add(PERM_POST_NOTIFICATIONS);
+        enablingAll = true;
+        if (missing.isEmpty()) {
+            enableAllSpecial();
+            return;
+        }
+        act.requestPerms(() -> {
+            if (destroyed) return;
+            handler.post(() -> { if (!destroyed) enableAllSpecial(); });
+        }, missing.toArray(new String[0]));
+    }
+
+    private void enableAllSpecial() {
+        if (destroyed || !enablingAll) return;
+        if (!notificationAccessEnabled()) {
+            launchNotificationAccess();
+            awaitingSpecial = "notification";
+            return;
+        }
+        if (Updater.needsInstallPermission(act)) {
+            launchInstallPermission();
+            awaitingSpecial = "install";
+            return;
+        }
+        enablingAll = false;
+        awaitingSpecial = null;
+        render();
+        act.toast("All permissions enabled");
+    }
+
+    private void launchNotificationAccess() {
+        openNotificationAccessSettings();
+    }
+
+    private void buildPermissions(LinearLayout col) {
+        List<PermRow> rows = permissionRows();
+        int on = 0;
+        for (PermRow r : rows) if (r.granted) on++;
+
+        LinearLayout top = Ui.cardBox(act, th, 20f, 16f);
+        LinearLayout head = Ui.row(act);
+        head.setLayoutParams(matchWrap());
+        head.addView(sectionHeader("Enable all permissions"));
+        head.addView(Ui.spacer(act));
+        head.addView(Ui.pill(act, on + " / " + rows.size() + " ON",
+                on == rows.size() ? Theme.withAlpha(th.ok, 40) : Theme.withAlpha(th.warn, 34),
+                on == rows.size() ? th.ok : th.warn, 10f, 9f, 4f));
+        top.addView(head);
+        top.addView(space(7f));
+        TextView td = Ui.body(act, "One tap asks for every permission Meeru still needs. Android shows its own prompt for location, microphone, Bluetooth and notifications, then opens any special access pages that are still off. Some permissions are optional — Meeru keeps working without them, with the related features switched off.", 11.5f, th.textDim);
+        td.setLayoutParams(matchWrap());
+        top.addView(td);
+        top.addView(space(10f));
+        LinearLayout enableAll = button(on == rows.size() ? "All permissions enabled" : "Enable all permissions",
+                R.drawable.ic_check, on != rows.size(), v -> enableAllPermissions());
+        top.addView(enableAll, matchWrap());
+        col.addView(top, matchWrap());
+        col.addView(space(12f));
+
+        LinearLayout list = Ui.cardBox(act, th, 20f, 16f);
+        list.addView(sectionHeader("Required permissions"));
+        list.addView(space(8f));
+        for (final PermRow r : rows) {
+            LinearLayout row = Ui.row(act);
+            row.setLayoutParams(matchWrap());
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setBackground(Ui.ripple(Ui.roundStroke(r.granted ? th.card2 : Theme.withAlpha(th.warn, 16), 14f,
+                    r.granted ? th.cardStroke : Theme.withAlpha(th.warn, 80), 1f), th.accentAlpha(50)));
+            row.setPadding(Ui.u(11f), Ui.u(10f), Ui.u(10f), Ui.u(10f));
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            rlp.bottomMargin = Ui.u(7f);
+            row.setLayoutParams(rlp);
+
+            row.addView(Ui.icon(act, r.granted ? R.drawable.ic_check : R.drawable.ic_warning,
+                    r.granted ? th.ok : th.warn, 18f));
+            row.addView(Ui.vSpace(act, 10f));
+
+            LinearLayout tc = Ui.col(act);
+            TextView t = Ui.medium(act, r.title, 14f, th.text);
+            t.setSingleLine(true);
+            tc.addView(t);
+            TextView d = Ui.body(act, r.desc, 11f, th.textDim);
+            d.setMaxLines(2);
+            d.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            tc.addView(d);
+            row.addView(tc, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            row.addView(Ui.vSpace(act, 8f));
+
+            LinearLayout right = Ui.col(act);
+            right.setGravity(Gravity.CENTER_HORIZONTAL);
+            TextView state = Ui.pill(act, r.granted ? "ENABLED" : "DISABLED",
+                    r.granted ? Theme.withAlpha(th.ok, 40) : Theme.withAlpha(th.warn, 34),
+                    r.granted ? th.ok : th.warn, 10f, 8f, 4f);
+            state.setSingleLine(true);
+            right.addView(state);
+            right.addView(space(5f));
+            final TextView actionBtn = Ui.chip(act, r.granted ? (r.special ? "Open" : "Manage") : "Enable", !r.granted, th, 11.5f);
+            actionBtn.setMinWidth(Ui.u(72f));
+            actionBtn.setOnClickListener(v -> {
+                if (r.granted) {
+                    if (r.manage != null) r.manage.run();
+                } else if (r.action != null) {
+                    r.action.run();
+                }
+            });
+            right.addView(actionBtn);
+            row.addView(right);
+            row.setOnClickListener(v -> actionBtn.performClick());
+            list.addView(row);
+        }
+        TextView tip = Ui.body(act, "Notifications access lets Meeru show the live Google Maps navigation instruction inside the home map widget. Location is used for GPS speed, trip tracking and nearby map; microphone is only used when you pick MIC or allow system-audio capture in the Visualizer. Nothing is recorded, stored or uploaded.", 11f, th.textDim);
+        tip.setLayoutParams(matchWrap());
+        tip.setPadding(Ui.u(2f), Ui.u(2f), Ui.u(2f), 0);
+        list.addView(tip);
+        col.addView(list, matchWrap());
     }
 
     // ---------------------- About ----------------------
@@ -841,9 +1489,25 @@ public class SettingsScreen extends Screen {
         LinearLayout card = Ui.cardBox(act, th, 20f, 16f);
         card.addView(sectionHeader("About Meeru"));
         card.addView(space(7f));
-        card.addView(Ui.medium(act, "Version 2.0.0 · free · offline-first head-unit launcher", 12.5f, th.text), matchWrap());
-        card.addView(space(5f));
-        TextView about = Ui.body(act, "Made for Pakistani roads. Your car, your city, your drive.\n\nAttribution & data sources:\n• Maps: © OpenStreetMap contributors (openstreetmap.org) — tiles fetched from tile.openstreetmap.org and cached for offline use.\n• Weather: Open-Meteo (open-meteo.com) — free forecast API.\n• Android Auto bridges: Open Headunit / Openheadunit by andrerinas and DiAuto / DiPlay — independent open-source projects, not affiliated with Google or Meeru.\n• Optional photo restyling: Google Gemini (user-supplied API key).\n• OBD-II: ELM327-compatible Bluetooth / Wi-Fi adapters; diagnostics are read-only plus parked code-clear — no ECU tuning.", 11.5f, th.textDim);
+        card.addView(Ui.medium(act, "Version " + Updater.currentVersionName(act) + " · free · offline-first head-unit launcher", 12.5f, th.text), matchWrap());
+        card.addView(space(9f));
+
+        // ---- Basic user details ----
+        LinearLayout profile = Ui.col(act);
+        profile.setLayoutParams(matchWrap());
+        profile.setBackground(Ui.roundStroke(th.card2, 14f, th.cardStroke, 1f));
+        profile.setPadding(Ui.u(12f), Ui.u(9f), Ui.u(12f), Ui.u(9f));
+        addInfoLine(profile, "Driver", prefs.ownerName());
+        addInfoLine(profile, "Greeting", prefs.airlineName());
+        addInfoLine(profile, "City", Cities.name(prefs.cityIndex()));
+        addInfoLine(profile, "Car", carDisplayName());
+        addInfoLine(profile, "Startup logo", BrandLogos.prefLabel(prefs.brandLogo(), prefs.vehicleId()));
+        addInfoLine(profile, "Home style", prefs.homeStyle() == 1 ? "Showroom Stage" : "Classic");
+        addInfoLine(profile, "Version", Updater.currentVersionName(act) + " (build " + Updater.currentVersionCode(act) + ")");
+        card.addView(profile);
+        card.addView(space(9f));
+
+        TextView about = Ui.body(act, "Made for Pakistani roads. Your car, your city, your drive.\n\nAttribution & data sources:\n• Maps: © OpenStreetMap contributors (openstreetmap.org) — tiles fetched from tile.openstreetmap.org and cached for offline use.\n• Weather: Open-Meteo (open-meteo.com) — free forecast API.\n• Android Auto bridges: Open Headunit / Openheadunit by andrerinas and DiAuto / DiPlay — independent open-source projects, not affiliated with Google or Meeru.\n• Startup brand marks: Simple Icons (simpleicons.org) monochrome manufacturer logos; trademarks belong to their owners.\n• Optional photo restyling: Google Gemini (user-supplied API key).\n• OBD-II: ELM327-compatible Bluetooth / Wi-Fi adapters; diagnostics are read-only plus parked code-clear — no ECU tuning.", 11.5f, th.textDim);
         about.setLayoutParams(matchWrap());
         about.setLineSpacing(Ui.uf(2f), 1.0f);
         card.addView(about);
@@ -862,6 +1526,143 @@ public class SettingsScreen extends Screen {
         row.addView(testWelcome, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         card.addView(row);
         col.addView(card, matchWrap());
+        col.addView(space(12f));
+
+        // ---- Updates ----
+        LinearLayout up = Ui.cardBox(act, th, 20f, 16f);
+        up.addView(sectionHeader("Updates"));
+        up.addView(space(6f));
+        TextView udesc = Ui.body(act, "Check for a newer version of Meeru and install it right here — no browser needed. Your car, settings and trips stay as they are.", 11.5f, th.textDim);
+        udesc.setLayoutParams(matchWrap());
+        up.addView(udesc);
+        up.addView(space(9f));
+
+        updateStatusTv = Ui.body(act, pendingUpdateApk != null && pendingUpdateApk.exists()
+                ? "Update downloaded. Tap Install update to finish." : "Tap below to check whether a newer version is available.", 12f,
+                pendingUpdateApk != null && pendingUpdateApk.exists() ? th.accentGlow : th.textDim);
+        updateStatusTv.setLayoutParams(matchWrap());
+        updateStatusTv.setPadding(0, 0, 0, Ui.u(8f));
+        up.addView(updateStatusTv);
+
+        boolean pending = pendingUpdateApk != null && pendingUpdateApk.exists();
+        updateBtn = button(pending ? "Install update" : "Check for updates", pending ? R.drawable.ic_check : R.drawable.ic_refresh, true, v -> startUpdateCheck());
+        updateBtnLabel = (TextView) updateBtn.getChildAt(updateBtn.getChildCount() - 1);
+        up.addView(updateBtn, matchWrap());
+        TextView utip = Ui.body(act, "Meeru checks for a newer version when you tap the button. If one is available it downloads, verifies and opens Android's own install confirmation.", 10.5f, th.textDim);
+        utip.setLayoutParams(matchWrap());
+        utip.setPadding(0, Ui.u(8f), 0, 0);
+        up.addView(utip);
+        col.addView(up, matchWrap());
+    }
+
+    private void addInfoLine(LinearLayout parent, String labelText, String value) {
+        LinearLayout row = Ui.row(act);
+        row.setLayoutParams(matchWrap());
+        row.setPadding(0, Ui.u(3f), 0, Ui.u(3f));
+        TextView l = Ui.body(act, labelText, 12f, th.textDim);
+        l.setLayoutParams(new LinearLayout.LayoutParams(Ui.u(96f), ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(l);
+        TextView v = Ui.medium(act, value == null || value.isEmpty() ? "—" : value, 12.5f, th.text);
+        v.setSingleLine(true);
+        v.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        row.addView(v, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        parent.addView(row);
+    }
+
+    private void setUpdateStatus(String text, int color) {
+        if (updateStatusTv == null) return;
+        updateStatusTv.setText(text);
+        updateStatusTv.setTextColor(color);
+    }
+
+    private void setUpdateButton(String label, boolean enabled) {
+        if (updateBtnLabel != null) updateBtnLabel.setText(label);
+        if (updateBtn != null) {
+            updateBtn.setAlpha(enabled ? 1f : 0.6f);
+            updateBtn.setEnabled(enabled);
+            updateBtn.setClickable(enabled);
+        }
+    }
+
+    private void startUpdateCheck() {
+        if (updateChecking) return;
+        if (pendingUpdateApk != null && pendingUpdateApk.exists()) {
+            installPendingUpdate();
+            return;
+        }
+        updateChecking = true;
+        setUpdateButton("Checking…", false);
+        setUpdateStatus("Checking for updates…", th.textDim);
+        Updater.checkAndDownload(act, new Updater.Callback() {
+            @Override public void onChecking() {
+                if (destroyed) return;
+                setUpdateStatus("Checking for updates…", th.textDim);
+            }
+
+            @Override public void onUpdateAvailable(Updater.Info info) {
+                if (destroyed) return;
+                setUpdateStatus("Update " + info.versionName + " is available — downloading…", th.accentGlow);
+                setUpdateButton("Downloading…", false);
+            }
+
+            @Override public void onProgress(int percent) {
+                if (destroyed) return;
+                setUpdateStatus("Downloading update… " + percent + "%", th.accentGlow);
+                setUpdateButton("Downloading " + percent + "%", false);
+            }
+
+            @Override public void onDownloaded(File apk) {
+                if (destroyed) return;
+                pendingUpdateApk = apk;
+                updateChecking = false;
+                setUpdateStatus("Update downloaded. Installing…", th.accentGlow);
+                setUpdateButton("Installing…", false);
+                installPendingUpdate();
+            }
+
+            @Override public void onUpToDate(String currentVersion) {
+                if (destroyed) return;
+                updateChecking = false;
+                setUpdateStatus("You're on the latest version" + (currentVersion == null || currentVersion.isEmpty() ? "" : " (" + currentVersion + ")") + ".", th.ok);
+                setUpdateButton("Check for updates", true);
+            }
+
+            @Override public void onError(String message) {
+                if (destroyed) return;
+                updateChecking = false;
+                setUpdateStatus(message == null ? "Couldn't check for updates. Try again." : message, th.warn);
+                setUpdateButton("Check for updates", true);
+            }
+        });
+    }
+
+    private void installPendingUpdate() {
+        File apk = pendingUpdateApk;
+        if (apk == null || !apk.exists()) {
+            pendingUpdateApk = null;
+            setUpdateStatus("The downloaded update is no longer available. Check for updates again.", th.warn);
+            setUpdateButton("Check for updates", true);
+            return;
+        }
+        if (Updater.needsInstallPermission(act)) {
+            setUpdateStatus("Allow “Install unknown apps” for Meeru, then come back to finish installing.", th.warn);
+            setUpdateButton("Install update", true);
+            launchInstallPermission();
+            return;
+        }
+        pendingUpdateApk = null;
+        try {
+            Updater.install(act, apk);
+            setUpdateStatus("Confirm the install in Android's prompt to finish updating Meeru.", th.textDim);
+            setUpdateButton("Check for updates", true);
+        } catch (SecurityException se) {
+            pendingUpdateApk = apk;
+            setUpdateStatus("Allow “Install unknown apps” for Meeru, then tap Install update.", th.warn);
+            setUpdateButton("Install update", true);
+        } catch (Throwable t) {
+            setUpdateStatus("Couldn't start the installer. Tap Check for updates to try again.", th.warn);
+            setUpdateButton("Check for updates", true);
+        }
     }
 
     // ---------------------- Custom audio import ----------------------

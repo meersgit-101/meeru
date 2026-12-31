@@ -1,6 +1,10 @@
+import com.carlauncher.home.core.BrandLogos;
 import com.carlauncher.home.core.Cities;
 import com.carlauncher.home.core.CropMath;
 import com.carlauncher.home.core.DayNightManager;
+import com.carlauncher.home.core.LightSpots;
+import com.carlauncher.home.core.TripMath;
+import com.carlauncher.home.core.VisualizerMath;
 import com.carlauncher.home.core.RitualText;
 import com.carlauncher.home.core.WidgetCatalog;
 import com.carlauncher.home.core.Theme;
@@ -429,6 +433,135 @@ public class LogicTests {
         checkNear("zoom around focal point", 250f, CropMath.zoomTx(0f, 2f, 1f, 250f, 500f), 1e-4);
         checkNear("zoomTy", 30f, CropMath.zoomTy(15f, 4f, 2f, 0f, 0f), 1e-4);
         checkNear("zoom oldScale zero keeps tx", 7f, CropMath.zoomTx(7f, 2f, 0f, 10f, 0f), 1e-4);
+
+        runV3Tests();
+    }
+
+    static void runV3Tests() {
+        section("Brand logos (v3)");
+        checkEq("27 brand ids", 27, BrandLogos.IDS.length);
+        checkEq("27 brand labels", 27, BrandLogos.LABELS.length);
+        Set<String> brandSet = new HashSet<>();
+        for (String id : BrandLogos.IDS) {
+            brandSet.add(id);
+            check("brand id valid " + id, BrandLogos.isValidPref(id));
+            check("brand id has label " + id, !BrandLogos.labelForBrand(id).isEmpty());
+        }
+        checkEq("brand ids distinct", 27, brandSet.size());
+        check("meeru pref valid", BrandLogos.isValidPref(BrandLogos.MEERU));
+        check("auto pref valid", BrandLogos.isValidPref(BrandLogos.AUTO));
+        check("unknown pref invalid", !BrandLogos.isValidPref("not-a-brand"));
+        checkEq("make mehran -> suzuki", "suzuki", BrandLogos.makeForVehicleId("mehran"));
+        checkEq("make alto -> suzuki", "suzuki", BrandLogos.makeForVehicleId("alto"));
+        checkEq("make corolla_xli -> toyota", "toyota", BrandLogos.makeForVehicleId("corolla_xli"));
+        checkEq("make civic_x -> honda", "honda", BrandLogos.makeForVehicleId("civic_x"));
+        checkEq("make sportage -> kia", "kia", BrandLogos.makeForVehicleId("sportage"));
+        checkEq("make tucson -> hyundai", "hyundai", BrandLogos.makeForVehicleId("tucson"));
+        checkEq("make mg_hs -> mg", "mg", BrandLogos.makeForVehicleId("mg_hs"));
+        checkEq("resolve meeru", "", BrandLogos.resolve(BrandLogos.MEERU, "mehran"));
+        checkEq("resolve explicit brand", "bmw", BrandLogos.resolve("bmw", "mehran"));
+        checkEq("resolve auto uses car make", "suzuki", BrandLogos.resolve(BrandLogos.AUTO, "mehran"));
+        checkEq("resolve unknown falls back to auto", "toyota", BrandLogos.resolve("junk", "corolla_xli"));
+        checkEq("pref label meeru", "Meeru emblem", BrandLogos.prefLabel(BrandLogos.MEERU, "mehran"));
+        checkEq("pref label auto with make", "Match my car \u00B7 Suzuki", BrandLogos.prefLabel(BrandLogos.AUTO, "mehran"));
+        checkEq("pref label explicit", "Honda", BrandLogos.prefLabel("honda", "mehran"));
+
+        section("Light spots (v3)");
+        List<LightSpots.Spot> spots = new ArrayList<>();
+        spots = LightSpots.add(spots, LightSpots.WHITE, 0.2f, 0.6f);
+        spots = LightSpots.add(spots, LightSpots.WHITE, 0.3f, 0.6f);
+        spots = LightSpots.add(spots, LightSpots.WHITE, 0.4f, 0.6f);
+        checkEq("max 2 white spots", 2, LightSpots.count(spots, LightSpots.WHITE));
+        spots = LightSpots.add(spots, LightSpots.RED, 0.75f, 0.55f);
+        spots = LightSpots.add(spots, LightSpots.RED, -3f, 9f);
+        checkEq("max 2 red spots", 2, LightSpots.count(spots, LightSpots.RED));
+        checkEq("total spots 4", 4, spots.size());
+        LightSpots.Spot clamped = spots.get(3);
+        checkNear("clamp x low", 0f, clamped.x, 1e-6);
+        checkNear("clamp y high", 1f, clamped.y, 1e-6);
+        checkNear("clamp NaN -> 0.5", 0.5f, LightSpots.clamp01(Float.NaN), 1e-6);
+        spots = LightSpots.remove(spots, 0);
+        checkEq("remove drops one white", 1, LightSpots.count(spots, LightSpots.WHITE));
+        checkEq("remove keeps reds", 2, LightSpots.count(spots, LightSpots.RED));
+        checkEq("remove out of range unchanged", 3, LightSpots.remove(spots, 99).size());
+
+        List<LightSpots.Spot> many = new ArrayList<>();
+        for (int i = 0; i < 5; i++) many.add(new LightSpots.Spot(LightSpots.WHITE, 0.1f * i, 0.5f));
+        for (int i = 0; i < 5; i++) many.add(new LightSpots.Spot(LightSpots.RED, 0.1f * i, 0.5f));
+        checkEq("copy caps to 4", 4, LightSpots.copy(many).size());
+        checkEq("copy keeps max 2 per kind", 2, LightSpots.count(LightSpots.copy(many), LightSpots.RED));
+        checkEq("copy handles null", 0, LightSpots.copy(null).size());
+
+        String encoded = LightSpots.encode(spots);
+        List<LightSpots.Spot> decoded = LightSpots.parse(encoded);
+        checkEq("encode/parse count", spots.size(), decoded.size());
+        checkEq("encode/parse roundtrip", encoded, LightSpots.encode(decoded));
+        checkEq("decode kind preserved", LightSpots.RED, decoded.get(decoded.size() - 1).kind);
+        checkEq("parse null empty", 0, LightSpots.parse(null).size());
+        checkEq("parse junk empty", 0, LightSpots.parse("nope;w:abc:0.2;r:1").size());
+        checkEq("parse caps per kind", 2, LightSpots.count(LightSpots.parse("w:0.1:0.1;w:0.2:0.2;w:0.3:0.3;red:0.5:0.5"), LightSpots.WHITE));
+        check("default white spot kind", LightSpots.defaultSpot(spots, LightSpots.WHITE).kind == LightSpots.WHITE);
+        check("default white x varies by count", LightSpots.defaultSpot(spots, LightSpots.WHITE).x > 0.5f);
+        check("default red spot kind", LightSpots.defaultSpot(spots, LightSpots.RED).kind == LightSpots.RED);
+
+        check("lights on at night", LightSpots.lightsOn(true, -1));
+        check("lights on at night even full brightness", LightSpots.lightsOn(true, 255));
+        check("lights on brightness 0", LightSpots.lightsOn(false, 0));
+        check("lights on brightness 127", LightSpots.lightsOn(false, 127));
+        check("lights off brightness 128", !LightSpots.lightsOn(false, 128));
+        check("lights off brightness 255", !LightSpots.lightsOn(false, 255));
+        check("lights off unknown brightness in day", !LightSpots.lightsOn(false, -1));
+
+        section("Trip math (v3)");
+        checkNear("default fuel price", 1.10, TripMath.DEFAULT_FUEL_PRICE_PER_L, 1e-9);
+        checkNear("default fuel average", 14.0, TripMath.DEFAULT_FUEL_AVERAGE_KML, 1e-9);
+        checkNear("clamp price below zero -> default", 1.10, TripMath.clampPricePerL(-2), 1e-9);
+        checkNear("clamp price NaN -> default", 1.10, TripMath.clampPricePerL(Double.NaN), 1e-9);
+        checkNear("clamp price high", 1000.0, TripMath.clampPricePerL(99999), 1e-9);
+        checkNear("clamp average zero -> default", 14.0, TripMath.clampAverageKmL(0), 1e-9);
+        checkNear("clamp average negative -> default", 14.0, TripMath.clampAverageKmL(-5), 1e-9);
+        checkNear("clamp average high", 200.0, TripMath.clampAverageKmL(5000), 1e-9);
+        checkNear("fuel cost 140 km @14 km/L $1.10", 11.0, TripMath.fuelCost(140, 14, 1.10), 1e-6);
+        checkNear("fuel cost 0 km", 0.0, TripMath.fuelCost(0, 14, 1.10), 1e-9);
+        checkNear("fuel cost negative km", 0.0, TripMath.fuelCost(-3, 14, 1.10), 1e-9);
+        checkNear("fuel cost zero average", 0.0, TripMath.fuelCost(10, 0, 1.10), 1e-9);
+        checkEq("cost text $", "$11.00", TripMath.costText(140, 14, 1.10));
+        checkEq("cost text cents", "$0.04", TripMath.costText(0.5, 14, 1.10));
+        checkEq("km text", "12.3 km", TripMath.kmText(12.34));
+        checkEq("km text zero", "0.0 km", TripMath.kmText(0));
+        checkEq("km text negative -> 0", "0.0 km", TripMath.kmText(-4));
+        checkEq("duration 0", "0m", TripMath.durationText(0));
+        checkEq("duration seconds under a minute", "0m", TripMath.durationText(59000));
+        checkEq("duration 1m", "1m", TripMath.durationText(60000));
+        checkEq("duration 90m", "1:30", TripMath.durationText(90L * 60000L));
+        checkEq("duration negative -> 0m", "0m", TripMath.durationText(-5000));
+        checkEq("trip label A", "Trip A", TripMath.tripLabel(0));
+        checkEq("trip label B", "Trip B", TripMath.tripLabel(1));
+        checkEq("trip label other -> A", "Trip A", TripMath.tripLabel(7));
+
+        section("Visualizer sensitivity (v3)");
+        checkNear("viz min", 0.25, VisualizerMath.MIN, 1e-6);
+        checkNear("viz max", 3.00, VisualizerMath.MAX, 1e-6);
+        checkNear("viz step", 0.25, VisualizerMath.STEP, 1e-6);
+        checkNear("viz default", 1.00, VisualizerMath.DEFAULT, 1e-6);
+        checkEq("viz max progress", 11, VisualizerMath.maxProgress());
+        checkEq("viz progress default", 3, VisualizerMath.toProgress(1.00f));
+        checkEq("viz progress clamp low", 0, VisualizerMath.toProgress(0.01f));
+        checkEq("viz progress clamp high", 11, VisualizerMath.toProgress(99f));
+        checkNear("viz fromProgress 0", 0.25, VisualizerMath.fromProgress(0), 1e-6);
+        checkNear("viz fromProgress 3", 1.00, VisualizerMath.fromProgress(3), 1e-6);
+        checkNear("viz fromProgress 11", 3.00, VisualizerMath.fromProgress(11), 1e-6);
+        checkNear("viz fromProgress clamps", 0.25, VisualizerMath.fromProgress(-4), 1e-6);
+        for (int p = 0; p <= VisualizerMath.maxProgress(); p++) {
+            checkNear("viz progress roundtrip " + p, p, VisualizerMath.toProgress(VisualizerMath.fromProgress(p)), 1e-6);
+        }
+        checkEq("viz label", "1.00\u00D7", VisualizerMath.label(1.00f));
+        checkEq("viz label clamps", "3.00\u00D7", VisualizerMath.label(12f));
+        checkEq("viz label NaN", "1.00\u00D7", VisualizerMath.label(Float.NaN));
+        checkNear("viz clamp NaN", 1.00, VisualizerMath.clampSensitivity(Float.NaN), 1e-6);
+        checkNear("viz apply doubles energy", 0.8, VisualizerMath.applyToEnergy(0.4f, 2.0f), 1e-6);
+        checkNear("viz apply quarter", 0.1, VisualizerMath.applyToEnergy(0.4f, 0.25f), 1e-6);
+        checkNear("viz apply negative energy -> 0", 0.0, VisualizerMath.applyToEnergy(-1f, 2f), 1e-9);
     }
 
     static int sum(int c) { return ((c >> 16) & 0xFF) + ((c >> 8) & 0xFF) + (c & 0xFF); }

@@ -2,6 +2,17 @@
 
 Everything here runs on this Windows PC with the toolchain already installed. The app is plain Java + Android framework Views (no AndroidX, no third-party libraries); the landing page is static HTML/CSS/JS with pre-built local assets.
 
+## v3.0 notes
+
+- Version bumped in `app/build.gradle`: `versionCode 4`, `versionName "3.0.0"`. Signed release output: `Meeru-v3.0.apk` (copy of `app/build/outputs/apk/release/app-release.apk`), 923,186 bytes, SHA-256 `BD857405C7530F2132EE777B91E16D9BFC292830A18FB599498CF4E6F66B2926`.
+- New pure-Java helpers covered by `tools/run-tests.ps1` (625 checks): `core/BrandLogos.java`, `core/LightSpots.java`, `core/TripMath.java`, `core/VisualizerMath.java`.
+- New services: `services/AudioCaptureService.java` (`mediaProjection` foreground service), `services/MapsNavService.java` + `services/MapsNavStore.java` (notification-listener bridge for live Google Maps navigation), `services/Updater.java` + `services/UpdateInstallReceiver.java` (in-app update check/download/install). New overlay: `screens/LightSpotOverlay.java`. New drawables: `res/drawable/brand_*.xml` (27 manufacturer marks).
+- Manifest additions: `POST_NOTIFICATIONS`, `REQUEST_INSTALL_PACKAGES`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PROJECTION`; services `MapsNavService` (notification listener) and `AudioCaptureService` (mediaProjection), receiver `UpdateInstallReceiver`.
+- **In-app updates:** `version.json` at the repo root is the update manifest read from `https://raw.githubusercontent.com/meersgit-101/meeru/main/version.json`; it points at `Meeru-v3.0.apk` and its `sha256`. For a new release, bump `versionCode`/`versionName` in `app/build.gradle`, rebuild, replace the APK at the repo root, then update `version.json` (`versionCode`, `versionName`, `apk`, `sha256`, `notes`) and push both. Never mention the repository URL in app UI.
+- New runtime permissions to test on device: notification access (Settings -> Notification access -> Meeru) for the live navigation card; MediaProjection consent dialog for system-audio capture; "Install unknown apps" for in-app updates.
+- App-only release: `website/` was not rebuilt or modified in this round.
+- Rebuild: same command as below (`gradlew.bat assembleRelease`), then run `tools\run-tests.ps1`, copy `app\build\outputs\apk\release\app-release.apk` to `Meeru-v3.0.apk`, update the hash in `version.json`, and verify with `apksigner verify --print-certs` / `aapt2 dump badging`.
+
 ## v2.0 notes
 
 - Version bumped in `app/build.gradle`: `versionCode 3`, `versionName "2.0.0"`. Signed release output: `Meeru-v2.0.apk` (copy of `app/build/outputs/apk/release/app-release.apk`), SHA-256 `EB341100C0A9E42B59E7B232D40F54D8F9E23966A1D214725521A5CAD30CA0AD`.
