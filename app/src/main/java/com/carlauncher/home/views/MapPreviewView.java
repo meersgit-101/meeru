@@ -27,6 +27,8 @@ import com.carlauncher.home.services.MapTileLoader;
 public class MapPreviewView extends View {
     private Theme theme;
     private int cityIndex = 0;
+    private String navTitle = "";
+    private String navDetail = "";
     private Bitmap mosaic;
     private boolean networkTiles = false;
     private boolean loading = false;
@@ -53,6 +55,12 @@ public class MapPreviewView extends View {
     }
 
     public void setTheme(Theme t) { theme = t; invalidate(); }
+
+    public void setNavigation(String title, String detail) {
+        this.navTitle = title == null ? "" : title;
+        this.navDetail = detail == null ? "" : detail;
+        invalidate();
+    }
 
     public void setCity(int index) {
         if (index == cityIndex && (mosaic != null || loading)) { invalidate(); return; }
@@ -97,15 +105,15 @@ public class MapPreviewView extends View {
         if (night) {
             if (nightFilter == null) {
                 ColorMatrix m = new ColorMatrix();
-                m.setSaturation(0.28f);
-                // invert lightness while keeping contrast for dark-map look
-                ColorMatrix inv = new ColorMatrix(new float[]{
-                        -0.62f, 0, 0, 0, 96,
-                        0, -0.62f, 0, 0, 104,
-                        0, 0, -0.62f, 0, 124,
+                m.setSaturation(0.80f);
+                // Dark-mode map: readable streets/landmarks, not a near-black wash
+                ColorMatrix dark = new ColorMatrix(new float[]{
+                        0.72f, 0, 0, 0, 18,
+                        0, 0.74f, 0, 0, 22,
+                        0, 0, 0.78f, 0, 30,
                         0, 0, 0, 1, 0
                 });
-                m.postConcat(inv);
+                m.postConcat(dark);
                 nightFilter = new ColorMatrixColorFilter(m);
             }
             return nightFilter;
@@ -143,13 +151,12 @@ public class MapPreviewView extends View {
             float dw = bw * scale, dh = bh * scale;
             float dx = (w - dw) / 2f, dy = (h - dh) / 2f;
             bmpPaint.setColorFilter(night ? filter(true) : filter(false));
-            bmpPaint.setAlpha(235);
-            canvas.drawBitmap(mosaic, null, new RectF(dx, dy, dx + dw, dy + dh), bmpPaint);
             bmpPaint.setAlpha(255);
+            canvas.drawBitmap(mosaic, null, new RectF(dx, dy, dx + dw, dy + dh), bmpPaint);
             bmpPaint.setColorFilter(null);
-            // tint wash to blend with theme
+            // faint tint wash to blend with theme without hiding the map
             p.setShader(new LinearGradient(0, 0, 0, h,
-                    new int[]{Theme.withAlpha(accent, night ? 34 : 10), 0x00000000, 0x66000000},
+                    new int[]{Theme.withAlpha(accent, night ? 18 : 8), 0x00000000, 0x22000000},
                     new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
             canvas.drawRect(0, 0, w, h, p);
             p.setShader(null);
@@ -157,9 +164,9 @@ public class MapPreviewView extends View {
             drawFallbackMap(canvas, w, h, night, accent);
         }
 
-        // Vignette for label legibility
-        p.setShader(new LinearGradient(0, 0, 0, h * 0.35f, new int[]{0xB0000000, 0x00000000}, null, Shader.TileMode.CLAMP));
-        canvas.drawRect(0, 0, w, h * 0.35f, p);
+        // Light vignette for label legibility
+        p.setShader(new LinearGradient(0, 0, 0, h * 0.28f, new int[]{0x77000000, 0x00000000}, null, Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, w, h * 0.28f, p);
         p.setShader(null);
 
         // Heading arrow / car marker
@@ -202,7 +209,7 @@ public class MapPreviewView extends View {
         p.setStyle(Paint.Style.FILL);
 
         // Top gradient for label
-        p.setShader(new LinearGradient(0, 0, 0, h * 0.34f, new int[]{0xAA000000, 0x00000000}, null, Shader.TileMode.CLAMP));
+        p.setShader(new LinearGradient(0, 0, 0, h * 0.28f, new int[]{0x77000000, 0x00000000}, null, Shader.TileMode.CLAMP));
         canvas.save();
         path.reset();
         path.addRoundRect(new RectF(0, 0, w, h), r, r, Path.Direction.CW);
@@ -211,17 +218,22 @@ public class MapPreviewView extends View {
         p.setShader(null);
         canvas.restore();
 
-        // City label
+        // Live navigation instruction or city label
         float fs = Math.max(12f, Math.min(20f, h * 0.095f));
         text.setTextSize(fs);
         text.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         text.setColor(0xFFFFFFFF);
         float px = fs * 0.8f, py = fs * 1.55f;
-        canvas.drawText(Cities.name(cityIndex).toUpperCase(java.util.Locale.US), px, py, text);
+        boolean hasNav = !navTitle.isEmpty();
+        String headline = hasNav ? navTitle : Cities.name(cityIndex).toUpperCase(java.util.Locale.US);
+        if (headline.length() > 42) headline = headline.substring(0, 41) + "…";
+        canvas.drawText(headline, px, py, text);
         text.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         text.setTextSize(fs * 0.66f);
         text.setColor(0xFFD5DEEA);
-        canvas.drawText("Navigate", px, py + fs * 0.98f, text);
+        String detailLine = hasNav ? (navDetail.isEmpty() ? "Navigation active" : navDetail) : "Navigate";
+        if (detailLine.length() > 56) detailLine = detailLine.substring(0, 55) + "…";
+        canvas.drawText(detailLine, px, py + fs * 0.98f, text);
 
         // Attribution
         text.setTextSize(Math.max(8f, fs * 0.48f));
@@ -233,7 +245,7 @@ public class MapPreviewView extends View {
         text.setTextAlign(Paint.Align.LEFT);
 
         // Bottom beam fade
-        p.setShader(new LinearGradient(0, h * 0.78f, 0, h, new int[]{0x00000000, 0x99000000}, null, Shader.TileMode.CLAMP));
+        p.setShader(new LinearGradient(0, h * 0.82f, 0, h, new int[]{0x00000000, 0x66000000}, null, Shader.TileMode.CLAMP));
         canvas.save();
         path.reset();
         path.addRoundRect(new RectF(0, 0, w, h), r, r, Path.Direction.CW);

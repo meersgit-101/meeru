@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meeru — Send your car photo</title>
+<style>
+body{margin:0;background:#0b1017;color:#eef2f8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.card{width:min(92vw,420px);background:#121a26;border:1px solid #223146;border-radius:22px;padding:26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;color:#ff3b4e;font-size:14px}
+h1{font-size:22px;margin:14px 0 6px}p{color:#9aa8bc;font-size:14px;line-height:1.45;margin:0 0 16px}
+.code{display:inline-block;background:#1b2636;border:1px solid #2d3e57;border-radius:10px;padding:6px 12px;font:700 16px ui-monospace,monospace;letter-spacing:.18em;color:#ffd166;margin-bottom:16px}
+label.drop{display:block;border:2px dashed #2d415c;border-radius:16px;padding:26px 14px;text-align:center;cursor:pointer;color:#b9c6d8}
+label.drop b{color:#ff3b4e}input[type=file]{display:none}
+img#pv{max-width:100%;max-height:220px;border-radius:14px;display:none;margin:14px auto 0}
+button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;background:#ff3b4e;color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+button:disabled{opacity:.45}#msg{margin-top:14px;font-size:14px;text-align:center;color:#2ee68a;min-height:20px}
+</style>
+</head>
+<body><div class='card'>
+<div class='brand'>MEERU <span style='color:#9aa8bc;font-weight:500;letter-spacing:0'>· Cloud Transfer</span></div>
+<h1>Send a car photo to Meeru</h1>
+<p>Choose a JPEG or PNG of your car (transparent PNGs supported) and send it. No shared Wi-Fi needed.</p>
+<div class='code' id='codec'>PAIR CODE ----</div>
+<label class='drop' for='ph'><b>Tap to choose photo</b><br>JPEG or PNG · up to 25 MB</label>
+<input id='ph' name='photo' type='file' accept='image/jpeg,image/png'>
+<img id='pv' alt='preview'>
+<button id='send' disabled>Send to Meeru</button>
+<div id='msg'></div></div>
+<script>
+const ph=document.getElementById('ph'),pv=document.getElementById('pv'),send=document.getElementById('send'),msg=document.getElementById('msg');
+const code=new URLSearchParams(location.search).get('c')||'';
+document.getElementById('codec').textContent='PAIR CODE '+(code||'MISSING');
+ph.onchange=()=>{const f=ph.files[0];if(!f){send.disabled=true;return}send.disabled=false;const r=new FileReader();r.onload=e=>{pv.src=e.target.result;pv.style.display='block'};r.readAsDataURL(f)};
+send.onclick=async()=>{if(!ph.files[0]||!code)return;send.disabled=true;msg.style.color='#9aa8bc';msg.textContent='Uploading…';
+try{const res=await fetch('/api/meeru-transfer?c='+encodeURIComponent(code),{method:'POST',headers:{'Content-Type':ph.files[0].type},body:ph.files[0]});
+if(res.ok){msg.style.color='#2ee68a';msg.textContent='Sent! Look at your Meeru screen.';send.textContent='Sent ✓'}
+else{msg.style.color='#ff8a75';msg.textContent=(await res.text())||'Upload failed';send.disabled=false}}
+catch(err){msg.style.color='#ff8a75';msg.textContent='Upload failed — check your connection';send.disabled=false}};
+</script>
+</body></html>

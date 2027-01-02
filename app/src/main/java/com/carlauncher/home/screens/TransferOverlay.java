@@ -109,38 +109,61 @@ public class TransferOverlay {
         setQr(qr, "MEERU:" + code, th);
 
         final boolean[] handled = {false};
-        TransferServer server = new TransferServer(act, code, new TransferServer.Listener() {
+        final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
+        final com.carlauncher.home.services.VercelTransfer.Listener cloudListener =
+                new com.carlauncher.home.services.VercelTransfer.Listener() {
             @Override public void onPhotoReceived(File imageFile) {
-                if (handled[0]) return;
-                handled[0] = true;
-                Bitmap bmp = CarBitmaps.decodeFile(imageFile.getAbsolutePath(), 1400);
-                if (bmp == null) {
-                    handled[0] = false;
-                    status.setText("Photo arrived but could not be read. Try another JPEG/PNG.");
-                    status.setTextColor(th.danger);
-                    return;
-                }
-                if (serverRef[0] != null) serverRef[0].stop();
-                if (listener != null) listener.onPhotoReceived(bmp);
-                // Let the owner crop the received photo to the studio frame before saving it.
-                act.showCrop("file://" + imageFile.getAbsolutePath());
+                ui.post(() -> deliverPhoto(imageFile, handled, serverRef, status, th, listener, act));
             }
+            @Override public void onState(boolean active, String message) {
+                ui.post(() -> {
+                    if (active) {
+                        urlView.setText(message);
+                        setQr(qr, message, th);
+                        status.setText("● Waiting for a photo from your phone (internet)…");
+                        status.setTextColor(th.ok);
+                    } else {
+                        status.setText(message);
+                        status.setTextColor(th.warn);
+                    }
+                });
+            }
+        };
 
-            @Override public void onServerState(boolean running, String message) {
-                if (running) {
-                    urlView.setText(message);
-                    setQr(qr, message, th);
-                    status.setText("● Waiting for a photo from your phone…");
-                    status.setTextColor(th.ok);
-                } else {
-                    status.setText("Receiver unavailable: " + message + ". Use Gallery or USB import instead.");
-                    status.setTextColor(th.warn);
-                    urlView.setText("Make sure the head unit is on Wi-Fi, then reopen this screen.");
+        if (com.carlauncher.home.services.VercelTransfer.isConfigured(prefs)) {
+            hint.setText("Scan the QR with any phone on the internet, pick a JPEG or PNG of your car, and send it. No shared Wi-Fi needed.");
+            final com.carlauncher.home.services.VercelTransfer cloud =
+                    new com.carlauncher.home.services.VercelTransfer(act, prefs, code, cloudListener);
+            close.setOnClickListener(v -> {
+                cloud.stop();
+                if (listener != null) listener.onClosed();
+            });
+            setQr(qr, cloud.qrUrl(), th);
+            cloud.start();
+        } else {
+            TransferServer server = new TransferServer(act, code, new TransferServer.Listener() {
+                @Override public void onPhotoReceived(File imageFile) {
+                    ui.post(() -> deliverPhoto(imageFile, handled, serverRef, status, th, listener, act));
                 }
-            }
-        });
-        serverRef[0] = server;
-        server.start();
+
+                @Override public void onServerState(boolean running, String message) {
+                    ui.post(() -> {
+                        if (running) {
+                            urlView.setText(message);
+                            setQr(qr, message, th);
+                            status.setText("● Waiting for a photo from your phone…");
+                            status.setTextColor(th.ok);
+                        } else {
+                            status.setText("Receiver unavailable: " + message + ". Use Gallery or USB import instead.");
+                            status.setTextColor(th.warn);
+                            urlView.setText("Make sure the head unit is on Wi-Fi, then reopen this screen.");
+                        }
+                    });
+                }
+            });
+            serverRef[0] = server;
+            server.start();
+        }
 
         // Footer
         LinearLayout foot = Ui.row(act);
@@ -152,6 +175,23 @@ public class TransferOverlay {
         card.addView(foot);
 
         return root;
+    }
+
+    private static void deliverPhoto(File imageFile, boolean[] handled, TransferServer[] serverRef,
+                                     TextView status, Theme th, Listener listener, MainActivity act) {
+        if (handled[0]) return;
+        handled[0] = true;
+        Bitmap bmp = CarBitmaps.decodeFile(imageFile.getAbsolutePath(), 1400);
+        if (bmp == null) {
+            handled[0] = false;
+            status.setText("Photo arrived but could not be read. Try another JPEG/PNG.");
+            status.setTextColor(th.danger);
+            return;
+        }
+        if (serverRef[0] != null) serverRef[0].stop();
+        if (listener != null) listener.onPhotoReceived(bmp);
+        // Let the owner crop the received photo to the studio frame before saving it.
+        act.showCrop("file://" + imageFile.getAbsolutePath());
     }
 
     private static void setQr(ImageView iv, String text, Theme th) {

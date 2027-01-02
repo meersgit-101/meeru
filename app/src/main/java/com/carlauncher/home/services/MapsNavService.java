@@ -16,6 +16,25 @@ import java.util.Locale;
  */
 public class MapsNavService extends NotificationListenerService {
     public static final String MAPS_PKG = "com.google.android.apps.maps";
+    /** Openheadunit / Android Auto navigation host packages (any can drive the live map widget). */
+    private static final String[] OTHER_NAV_PACKAGES = {
+            "com.google.android.projection.gearhead",      // Android Auto
+            "com.openheadunit.app",                        // Openheadunit
+            "com.openheadunit",
+            "com.waze",
+            "com.mapbox.navigation.directions",
+            "net.osmand",
+            "com.here.app.maps"
+    };
+
+    private static boolean isNavPackage(String pkg) {
+        if (pkg == null) return false;
+        if (MAPS_PKG.equals(pkg)) return true;
+        String lower = pkg.toLowerCase(Locale.US);
+        if (lower.contains("openheadunit") || lower.contains("androidauto") || lower.contains("gearhead")) return true;
+        for (String p : OTHER_NAV_PACKAGES) if (p.equals(pkg)) return true;
+        return false;
+    }
 
     @Override public void onListenerConnected() {
         super.onListenerConnected();
@@ -35,7 +54,7 @@ public class MapsNavService extends NotificationListenerService {
 
     @Override public void onNotificationPosted(StatusBarNotification sbn) {
         if (sbn == null || sbn.getNotification() == null) return;
-        if (!MAPS_PKG.equals(sbn.getPackageName())) return;
+        if (!isNavPackage(sbn.getPackageName())) return;
         Notification n = sbn.getNotification();
         Bundle ex = n.extras;
         String key = sbn.getKey() == null ? "" : sbn.getKey();
@@ -91,7 +110,8 @@ public class MapsNavService extends NotificationListenerService {
 
     private static boolean looksLikeNavigation(Notification n, Bundle ex) {
         String cat = n.category == null ? "" : n.category.toLowerCase(Locale.US);
-        if (Notification.CATEGORY_NAVIGATION.equals(cat) || "navigation".equals(cat) || "cat_navigation".equals(cat)) return true;
+        if (Notification.CATEGORY_NAVIGATION.equals(cat) || "navigation".equals(cat) || "cat_navigation".equals(cat)
+                || cat.contains("nav")) return true;
         if (ex == null) return false;
         CharSequence template = ex.getCharSequence(Notification.EXTRA_TEMPLATE);
         String tmpl = template == null ? "" : template.toString().toLowerCase(Locale.US);

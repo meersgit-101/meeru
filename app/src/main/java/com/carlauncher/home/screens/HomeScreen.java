@@ -113,6 +113,7 @@ public class HomeScreen extends Screen {
         LinearLayout root = baseRoot();
         boolean stageLandscape = stage && !Ui.portrait;
         root.setPadding(Ui.u(16f), stageLandscape ? Ui.u(10f) : Ui.u(10f), Ui.u(16f), Ui.u(8f));
+        root.setBackground(Ui.darkGradientBg());
 
         View content;
         if (stageLandscape) {
@@ -216,6 +217,7 @@ public class HomeScreen extends Screen {
         }
         if (mapTitleTv != null) mapTitleTv.setText(title);
         if (mapSubTv != null) mapSubTv.setText(sub);
+        if (mapView != null) mapView.setNavigation(active ? title : "", active ? sub : "");
     }
 
     // ---------------------- Top bar (Classic) ----------------------
@@ -241,7 +243,7 @@ public class HomeScreen extends Screen {
 
         // Weather pill
         LinearLayout wPill = Ui.row(act);
-        wPill.setBackground(Ui.roundStroke(th.card, 999f, th.cardStroke, 1f));
+        wPill.setBackground(Ui.glassStroke(Theme.withAlpha(th.card, 150), 999f, Theme.withAlpha(0xFFFFFF, 28), 1f));
         wPill.setPadding(Ui.u(11f), Ui.u(6f), Ui.u(13f), Ui.u(6f));
         wPill.setClickable(true);
         wPill.setOnClickListener(v -> refreshWeather(true));
@@ -266,7 +268,7 @@ public class HomeScreen extends Screen {
         // Power: tap → power menu, long-press → minimal clock + location temperature screen
         LinearLayout power = Ui.row(act);
         power.setGravity(Gravity.CENTER);
-        power.setBackground(Ui.ripple(Ui.roundStroke(th.card, 13f, th.cardStroke, 1f), th.accentAlpha(60)));
+        power.setBackground(Ui.glassStroke(Theme.withAlpha(th.card, 150), 13f, Theme.withAlpha(0xFFFFFF, 28), 1f));
         power.setPadding(Ui.u(9f), Ui.u(9f), Ui.u(9f), Ui.u(9f));
         power.addView(Ui.icon(act, R.drawable.ic_power, th.text, 18f));
         power.setOnClickListener(v -> showPowerMenu());
@@ -277,7 +279,7 @@ public class HomeScreen extends Screen {
         // Settings
         LinearLayout settings = Ui.row(act);
         settings.setGravity(Gravity.CENTER);
-        settings.setBackground(Ui.ripple(Ui.roundStroke(th.card, 13f, th.cardStroke, 1f), th.accentAlpha(60)));
+        settings.setBackground(Ui.glassStroke(Theme.withAlpha(th.card, 150), 13f, Theme.withAlpha(0xFFFFFF, 28), 1f));
         settings.setPadding(Ui.u(9f), Ui.u(9f), Ui.u(9f), Ui.u(9f));
         settings.addView(Ui.icon(act, R.drawable.ic_settings, th.text, 18f));
         settings.setOnClickListener(v -> act.open("settings"));
@@ -359,7 +361,7 @@ public class HomeScreen extends Screen {
 
         String subText;
         if (custom) {
-            subText = "CUSTOM BUILD · " + prefs.plateText();
+            subText = prefs.customCarTag().toUpperCase(Locale.US) + " · " + prefs.plateText();
         } else {
             String tag = v.tagline == null ? "" : v.tagline.toUpperCase(Locale.US);
             subText = tag + " · " + v.years;
@@ -397,7 +399,7 @@ public class HomeScreen extends Screen {
     private LinearLayout buildRail() {
         LinearLayout rail = Ui.col(act);
         rail.setGravity(Gravity.CENTER_HORIZONTAL);
-        rail.setBackground(Ui.roundStroke(th.card, 22f, th.cardStroke, 1f));
+        rail.setBackground(Ui.glassStroke(Theme.withAlpha(th.card, 160), 22f, Theme.withAlpha(0xFFFFFF, 28), 1f));
         rail.setPadding(Ui.u(6f), Ui.u(11f), Ui.u(6f), Ui.u(10f));
 
         stageClockTv = Ui.title(act, "00:00", 18f, th.text);
@@ -519,7 +521,7 @@ public class HomeScreen extends Screen {
 
     private View buildStageMapCard() {
         FrameLayout wrap = new FrameLayout(act);
-        wrap.setBackground(Ui.roundStroke(th.card, 20f, th.cardStroke, 1f));
+        wrap.setBackground(Ui.glassStroke(Theme.withAlpha(th.card, 150), 20f, Theme.withAlpha(0xFFFFFF, 28), 1f));
         wrap.setClipToOutline(true);
 
         mapView = new MapPreviewView(act);
@@ -529,7 +531,7 @@ public class HomeScreen extends Screen {
 
         LinearLayout over = Ui.col(act);
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0x00000000, 0xB3000000, 0xE6000000});
+                new int[]{0x00000000, 0x88000000, 0xCC000000});
         over.setBackground(g);
         over.setPadding(Ui.u(13f), Ui.u(26f), Ui.u(13f), Ui.u(10f));
         mapTitleTv = Ui.medium(act, "Maps · Navigation", 14.5f, 0xFFFFFFFF);
@@ -552,7 +554,7 @@ public class HomeScreen extends Screen {
 
     private View buildStageMusicCard() {
         LinearLayout card = Ui.col(act);
-        card.setBackground(Ui.roundStroke(th.card, 20f, th.cardStroke, 1f));
+        card.setBackground(Ui.glassStroke(Theme.withAlpha(th.card, 150), 20f, Theme.withAlpha(0xFFFFFF, 28), 1f));
         card.setPadding(Ui.u(13f), Ui.u(10f), Ui.u(13f), Ui.u(10f));
 
         LinearLayout head = Ui.row(act);
@@ -817,7 +819,7 @@ public class HomeScreen extends Screen {
 
     private View buildCarStage() {
         LinearLayout card = Ui.col(act);
-        card.setBackground(Ui.roundStroke(th.card, 22f, th.cardStroke, 1f));
+        card.setBackground(Ui.glassStroke(Theme.withAlpha(th.card, 160), 22f, Theme.withAlpha(0xFFFFFF, 28), 1f));
         card.setClipToOutline(true);
         card.setPadding(Ui.u(12f), Ui.u(10f), Ui.u(12f), Ui.u(12f));
 
@@ -850,7 +852,7 @@ public class HomeScreen extends Screen {
         names.addView(nameTv);
         String subText;
         if (!prefs.customPhotoUri().isEmpty()) {
-            subText = "Custom photo · " + prefs.plateText() + " · " + VehicleLibrary.PLATE_PROVINCE[prefs.plateProvince()];
+            subText = prefs.customCarTag() + " · " + prefs.plateText() + " · " + VehicleLibrary.PLATE_PROVINCE[prefs.plateProvince()];
         } else {
             subText = VehicleLibrary.PAINT_NAMES[paintIndex(prefs.paint())] + " · " + VehicleLibrary.RIM_NAMES[prefs.rim()] + " · " + prefs.plateText();
         }
@@ -936,7 +938,7 @@ public class HomeScreen extends Screen {
         for (String id : prefs.widgetList()) if (WidgetCatalog.isObdDependent(id)) hasObdPicked = true;
         LinearLayout box = Ui.col(act);
         box.setGravity(Gravity.CENTER);
-        box.setBackground(Ui.roundStroke(th.card, 17f, th.cardStroke, 1f));
+        box.setBackground(Ui.glassStroke(Theme.withAlpha(th.card, 160), 17f, Theme.withAlpha(0xFFFFFF, 28), 1f));
         box.setPadding(Ui.u(16f), Ui.u(12f), Ui.u(16f), Ui.u(12f));
         TextView t = Ui.medium(act, "No widgets shown", 14f, th.text);
         t.setGravity(Gravity.CENTER);
@@ -961,7 +963,6 @@ public class HomeScreen extends Screen {
         h.id = id;
         h.pill = false;
         LinearLayout tile = Ui.col(act);
-        tile.setBackground(Ui.ripple(Ui.roundStroke(th.card, 17f, th.cardStroke, 1f), th.accentAlpha(40)));
         tile.setPadding(Ui.u(11f), Ui.u(9f), Ui.u(11f), Ui.u(9f));
         tile.setClickable(true);
         tile.setFocusable(true);
@@ -997,6 +998,8 @@ public class HomeScreen extends Screen {
         h.sub.setEllipsize(android.text.TextUtils.TruncateAt.END);
         tile.addView(h.sub);
 
+        // Glass effect: transparent card over dark gradient background
+        tile.setBackground(Ui.glassStroke(Theme.withAlpha(th.card, 160), 17f, Theme.withAlpha(0xFFFFFF, 28), 1f));
         bindWidgetActions(tile, id);
         h.card = tile;
         holders.add(h);
@@ -1023,7 +1026,7 @@ public class HomeScreen extends Screen {
         if (list.length == 0) {
             TextView empty = Ui.body(act, "No widgets shown · pick up to 5 in Settings → Home screen & widgets", 12f, th.textDim);
             empty.setGravity(Gravity.CENTER);
-            empty.setBackground(Ui.roundStroke(th.card, 16f, th.cardStroke, 1f));
+            empty.setBackground(Ui.glassStroke(Theme.withAlpha(th.card, 160), 16f, Theme.withAlpha(0xFFFFFF, 28), 1f));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
             empty.setLayoutParams(lp);
             empty.setClickable(true);
@@ -1038,7 +1041,7 @@ public class HomeScreen extends Screen {
             h.id = id;
             h.pill = true;
             LinearLayout pill = Ui.row(act);
-            pill.setBackground(Ui.ripple(Ui.roundStroke(th.card, 16f, th.cardStroke, 1f), th.accentAlpha(40)));
+            pill.setBackground(Ui.glassStroke(Theme.withAlpha(th.card, 150), 16f, Theme.withAlpha(0xFFFFFF, 28), 1f));
             pill.setPadding(Ui.u(10f), Ui.u(6f), Ui.u(8f), Ui.u(6f));
             pill.setClickable(true);
             pill.setFocusable(true);
@@ -1285,7 +1288,7 @@ public class HomeScreen extends Screen {
 
     private View buildMapCard() {
         FrameLayout wrap = new FrameLayout(act);
-        wrap.setBackground(Ui.roundStroke(th.card, 20f, th.cardStroke, 1f));
+        wrap.setBackground(Ui.glassStroke(Theme.withAlpha(th.card, 150), 20f, Theme.withAlpha(0xFFFFFF, 28), 1f));
         wrap.setClipToOutline(true);
         mapView = new MapPreviewView(act);
         mapView.setTheme(th);
@@ -1295,7 +1298,7 @@ public class HomeScreen extends Screen {
 
         LinearLayout over = Ui.col(act);
         over.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0x00000000, 0xB3000000, 0xE6000000}));
+                new int[]{0x00000000, 0x88000000, 0xCC000000}));
         over.setPadding(Ui.u(13f), Ui.u(20f), Ui.u(13f), Ui.u(9f));
         mapTitleTv = Ui.medium(act, "Maps · Navigation", 14f, 0xFFFFFFFF);
         mapTitleTv.setSingleLine(true);
@@ -1317,7 +1320,7 @@ public class HomeScreen extends Screen {
 
     private View buildAaCard() {
         LinearLayout card = Ui.col(act);
-        card.setBackground(Ui.roundStroke(th.card, 20f, th.cardStroke, 1f));
+        card.setBackground(Ui.glassStroke(Theme.withAlpha(th.card, 160), 20f, Theme.withAlpha(0xFFFFFF, 28), 1f));
         card.setPadding(Ui.u(14f), Ui.u(11f), Ui.u(14f), Ui.u(11f));
 
         LinearLayout head = Ui.row(act);

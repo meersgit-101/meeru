@@ -73,13 +73,31 @@ public class CarBitmaps {
         }
     }
 
-    /** Write any bitmap to the custom car photo slot (cropped studio frame or incoming image). */
+    /** True if the bitmap carries real transparency (PNG with alpha channel). */
+    public static boolean hasAlpha(Bitmap b) {
+        if (b == null || b.isRecycled()) return false;
+        if (!b.hasAlpha()) return false;
+        int w = b.getWidth(), h = b.getHeight();
+        int step = Math.max(1, Math.min(w, h) / 64);
+        for (int y = 0; y < h; y += step) {
+            for (int x = 0; x < w; x += step) {
+                if ((b.getPixel(x, y) >>> 24) < 250) return true;
+            }
+        }
+        return false;
+    }
+
+    /** Write any bitmap to the custom car photo slot, preserving PNG transparency when present. */
     public static File saveBitmap(Context ctx, Bitmap b) {
         if (b == null || b.isRecycled()) return null;
         try {
             File out = new File(ctx.getFilesDir(), "custom_car_photo.img");
             try (java.io.FileOutputStream fo = new java.io.FileOutputStream(out)) {
-                b.compress(Bitmap.CompressFormat.JPEG, 92, fo);
+                if (hasAlpha(b)) {
+                    b.compress(Bitmap.CompressFormat.PNG, 100, fo);
+                } else {
+                    b.compress(Bitmap.CompressFormat.JPEG, 92, fo);
+                }
             }
             return out;
         } catch (Throwable t) {
@@ -110,7 +128,8 @@ public class CarBitmaps {
             if (b == null) return null;
             File out = new File(ctx.getFilesDir(), "custom_car_photo.img");
             try (java.io.FileOutputStream fo = new java.io.FileOutputStream(out)) {
-                b.compress(Bitmap.CompressFormat.JPEG, 92, fo);
+                if (hasAlpha(b)) b.compress(Bitmap.CompressFormat.PNG, 100, fo);
+                else b.compress(Bitmap.CompressFormat.JPEG, 92, fo);
             }
             b.recycle();
             return out;

@@ -137,7 +137,12 @@ public class WelcomeOverlay {
             car.setHeadlights(0f);
             car.animate().alpha(1f).setDuration(420).start();
             car.playReveal();
-            handler.postDelayed(() -> { if (!done[0]) car.blinkHeadlights(2); }, 520);
+            // Two distinct headlight flashes after the reveal sweep settles
+            handler.postDelayed(() -> {
+                if (done[0]) return;
+                car.setHeadlights(0f);
+                car.blinkHeadlights(2);
+            }, 1350);
             AudioRitual.playWelcome(act, null);
         });
 

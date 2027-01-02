@@ -119,6 +119,27 @@ public class Ui {
         return g;
     }
 
+    /** Glass card: semi-transparent fill with a thin lighter rim, so the gradient bg shows through. */
+    public static GradientDrawable glass(int fill, float radius) {
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.RECTANGLE);
+        g.setColor(fill);
+        g.setCornerRadius(uf(radius));
+        return g;
+    }
+
+    public static GradientDrawable glassStroke(int fill, float radius, int strokeColor, float strokeW) {
+        GradientDrawable g = glass(fill, radius);
+        g.setStroke(Math.max(1, u(strokeW)), strokeColor);
+        return g;
+    }
+
+    /** Dark gradient background behind widgets so glass transparency/mirror effect reads clearly. */
+    public static GradientDrawable darkGradientBg() {
+        return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{0xFF0A121E, 0xFF050A12, 0xFF02050A});
+    }
+
     public static Drawable ripple(Drawable content, int rippleColor) {
         return new RippleDrawable(ColorStateList.valueOf(rippleColor), content, null);
     }

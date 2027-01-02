@@ -614,6 +614,46 @@ public class SettingsScreen extends Screen {
         actions.addView(preview);
         wCard.addView(actions);
         col.addView(wCard, matchWrap());
+        col.addView(space(12f));
+
+        // ---- Custom car brand & model (shown beside "CUSTOM BUILD" tag on Home) ----
+        LinearLayout customCard = Ui.cardBox(act, th, 20f, 16f);
+        customCard.addView(sectionHeader("Custom car brand & model"));
+        customCard.addView(space(6f));
+        customCard.addView(Ui.body(act,
+                "Shown in the car tag when a custom photo is selected (instead of the default “CUSTOM BUILD”).",
+                11.5f, th.textDim));
+        customCard.addView(space(9f));
+        customCard.addView(editField("Brand", prefs.customCarBrand(), "e.g. Suzuki", 24, false, s -> {
+            prefs.setCustomCarBrand(s);
+            act.rebuild();
+        }));
+        customCard.addView(space(8f));
+        customCard.addView(editField("Model", prefs.customCarModel(), "e.g. Alto", 24, false, s -> {
+            prefs.setCustomCarModel(s);
+            act.rebuild();
+        }));
+        customCard.addView(space(8f));
+        customCard.addView(editField("Custom tag (optional override)", prefs.customCarName(), "e.g. Suzuki Alto", 32, false, s -> {
+            prefs.setCustomCarName(s);
+            act.rebuild();
+        }));
+        col.addView(customCard, matchWrap());
+        col.addView(space(12f));
+
+        // ---- Internet QR transfer (Vercel) ----
+        LinearLayout xferCard = Ui.cardBox(act, th, 20f, 16f);
+        xferCard.addView(sectionHeader("Phone → Car QR transfer (Vercel)"));
+        xferCard.addView(space(6f));
+        xferCard.addView(Ui.body(act,
+                "Set your Vercel deployment URL (e.g. https://your-project.vercel.app) to upload custom car photos over the internet via QR code. Leave empty to use the local Wi-Fi transfer.",
+                11.5f, th.textDim));
+        xferCard.addView(space(9f));
+        xferCard.addView(editField("Vercel URL", prefs.transferServerUrl(), "https://your-project.vercel.app", 64, false, s -> {
+            prefs.setTransferServerUrl(s);
+            act.rebuild();
+        }));
+        col.addView(xferCard, matchWrap());
     }
 
     // ---------------------- Greeting & Goodbye ----------------------

@@ -542,24 +542,26 @@ public class StudioCarView extends View {
             float cx = frameL + LightSpots.clamp01(s.x) * fw;
             float cy = frameT + LightSpots.clamp01(s.y) * fh;
             boolean red = s.kind == LightSpots.RED;
-            int core = red ? 0xFFFF2B2B : 0xFFFFFFFF;
-            int mid = red ? 0xFFFF4A4A : 0xFFEAF6FF;
+            int core = red ? 0xFFFF3A3A : 0xFFFFFFFF;
+            int mid = red ? 0xFFE02020 : 0xFFBFE2FF;
+            // Wide soft outer bloom first (Gaussian-like falloff, no hard edge)
+            float outerR = radius * (red ? 1.55f : 1.95f);
+            p.setShader(new RadialGradient(cx, cy, outerR,
+                    new int[]{Theme.withAlpha(mid, (int) (110 * level)),
+                            Theme.withAlpha(mid, (int) (45 * level)),
+                            Theme.withAlpha(core, (int) (12 * level)),
+                            0x00000000},
+                    new float[]{0f, 0.35f, 0.7f, 1f}, Shader.TileMode.CLAMP));
+            canvas.drawCircle(cx, cy, outerR, p);
+            // Smooth blurred inner glow: alpha falls off gently from centre, no solid disc
             p.setShader(new RadialGradient(cx, cy, radius,
-                    new int[]{Theme.withAlpha(core, (int) (235 * level)), Theme.withAlpha(mid, (int) (150 * level)),
-                            Theme.withAlpha(core, (int) (48 * level)), 0x00000000},
-                    new float[]{0f, 0.28f, 0.62f, 1f}, Shader.TileMode.CLAMP));
+                    new int[]{Theme.withAlpha(core, (int) (205 * level)),
+                            Theme.withAlpha(mid, (int) (135 * level)),
+                            Theme.withAlpha(core, (int) (42 * level)),
+                            0x00000000},
+                    new float[]{0f, 0.18f, 0.55f, 1f}, Shader.TileMode.CLAMP));
             canvas.drawCircle(cx, cy, radius, p);
             p.setShader(null);
-            p.setColor(Theme.withAlpha(core, (int) (255 * level)));
-            canvas.drawCircle(cx, cy, Math.max(3f, radius * 0.16f), p);
-            if (!red) {
-                // Wide soft headlight bloom into the dark photo
-                p.setShader(new RadialGradient(cx, cy, radius * 1.7f,
-                        new int[]{Theme.withAlpha(0xFFEAF6FF, (int) (70 * level)), 0x00EAF6FF},
-                        null, Shader.TileMode.CLAMP));
-                canvas.drawCircle(cx, cy, radius * 1.7f, p);
-                p.setShader(null);
-            }
         }
         p.setAlpha(255);
     }

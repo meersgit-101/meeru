@@ -80,6 +80,9 @@ public class Prefs {
     private static final String K_RAIL_PHONE_LABEL = "rail_phone_label";
     private static final String K_BRAND_LOGO = "startup_brand_logo";
     private static final String K_LIGHT_SPOTS = "custom_light_spots";
+    private static final String K_CUSTOM_BRAND = "custom_car_brand";
+    private static final String K_CUSTOM_MODEL = "custom_car_model";
+    private static final String K_TRANSFER_URL = "transfer_server_url";
 
     public SharedPreferences raw() { return sp; }
 
@@ -112,6 +115,28 @@ public class Prefs {
 
     public String customCarName() { return sp.getString(K_CUSTOM_NAME, "Custom Build"); }
     public void setCustomCarName(String v) { sp.edit().putString(K_CUSTOM_NAME, v == null || v.isEmpty() ? "Custom Build" : v).apply(); }
+
+    public String customCarBrand() { return sp.getString(K_CUSTOM_BRAND, ""); }
+    public void setCustomCarBrand(String v) { sp.edit().putString(K_CUSTOM_BRAND, v == null ? "" : v.trim()).apply(); }
+
+    public String customCarModel() { return sp.getString(K_CUSTOM_MODEL, ""); }
+    public void setCustomCarModel(String v) { sp.edit().putString(K_CUSTOM_MODEL, v == null ? "" : v.trim()).apply(); }
+
+    /** Custom car tag shown beside the photo on Home (falls back to CUSTOM BUILD). */
+    public String customCarTag() {
+        String brand = customCarBrand().trim();
+        String model = customCarModel().trim();
+        if (!brand.isEmpty() && !model.isEmpty()) return brand + " " + model;
+        if (!brand.isEmpty()) return brand;
+        if (!model.isEmpty()) return model;
+        String n = customCarName();
+        if (n != null && !n.trim().isEmpty() && !n.trim().equalsIgnoreCase("Custom Build")) return n.trim();
+        return "CUSTOM BUILD";
+    }
+
+    /** Internet upload endpoint for the QR-code custom-car photo transfer (Vercel). */
+    public String transferServerUrl() { return sp.getString(K_TRANSFER_URL, ""); }
+    public void setTransferServerUrl(String v) { sp.edit().putString(K_TRANSFER_URL, v == null ? "" : v.trim()).apply(); }
 
     public String geminiKey() { return sp.getString(K_GEMINI_KEY, ""); }
     public void setGeminiKey(String v) { sp.edit().putString(K_GEMINI_KEY, v == null ? "" : v.trim()).apply(); }
