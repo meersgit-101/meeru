@@ -125,7 +125,6 @@ public class StudioCarView extends View {
 
     /** True in night mode or when the head unit's screen brightness has dropped below 50%. */
     public void setAmbientLights(boolean on) {
-        if (this.ambientLights == on) return;
         this.ambientLights = on;
         invalidate();
     }
@@ -536,7 +535,7 @@ public class StudioCarView extends View {
         float level = Math.max(ambientLights ? 1f : 0f, Math.max(headlightLevel, blinkLevel));
         if (level <= 0.02f) return;
         float fw = frameR - frameL, fh = frameB - frameT;
-        float radius = fw * 0.085f;
+        float radius = fw * 0.105f;
         for (LightSpots.Spot s : lightSpots) {
             if (s == null) continue;
             float cx = frameL + LightSpots.clamp01(s.x) * fw;

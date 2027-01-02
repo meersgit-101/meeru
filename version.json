@@ -2,6 +2,6 @@
   "versionCode": 4,
   "versionName": "3.0.0",
   "apk": "Meeru-v3.0.apk",
-  "sha256": "d0cf4db7c890f136e40d978eb8c134e3405bf31997cc2547ecad4f9fd7d95327",
+  "sha256": "fc7e9345b644763f6f27fe96b57e5fa034e6462d3352e620bf94f2a720968893",
   "notes": "Edge-to-edge display cutout, system-audio visualizer with sensitivity, live Google Maps navigation card, custom side-panel apps, Trip A/B with fuel cost, permission manager, custom car night lights, startup brand logos and in-app updates."
 }

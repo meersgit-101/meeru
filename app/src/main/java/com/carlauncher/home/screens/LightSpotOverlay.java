@@ -270,27 +270,29 @@ public class LightSpotOverlay {
         private void drawSpot(Canvas canvas, LightSpots.Spot s, boolean selected) {
             float cx = frame.left + s.x * frame.width();
             float cy = frame.top + s.y * frame.height();
-            float r = Math.max(dp(26f), frame.width() * 0.085f);
+            float r = Math.max(dp(34f), frame.width() * 0.11f);
             boolean red = s.kind == LightSpots.RED;
-            int core = red ? 0xFFFF2B2B : 0xFFFFFFFF;
-            int mid = red ? 0xFFFF3A3A : 0xFFEAF6FF;
+            int core = red ? 0xFFFF3A3A : 0xFFFFFFFF;
+            int mid = red ? 0xFFE02020 : 0xFFBFE2FF;
+            // Wide soft outer bloom — Gaussian-like falloff, no hard edge
+            float outerR = r * (red ? 1.6f : 2.0f);
+            paint.setShader(new RadialGradient(cx, cy, outerR,
+                    new int[]{Theme.withAlpha(mid, 115), Theme.withAlpha(mid, 48),
+                            Theme.withAlpha(core, 12), 0x00000000},
+                    new float[]{0f, 0.35f, 0.7f, 1f}, Shader.TileMode.CLAMP));
+            canvas.drawCircle(cx, cy, outerR, paint);
+            // Smooth blurred inner glow — no solid disc
             paint.setShader(new RadialGradient(cx, cy, r,
-                    new int[]{Theme.withAlpha(core, 235), Theme.withAlpha(mid, 150), Theme.withAlpha(core, 48), 0x00000000},
-                    new float[]{0f, 0.28f, 0.62f, 1f}, Shader.TileMode.CLAMP));
+                    new int[]{Theme.withAlpha(core, 215), Theme.withAlpha(mid, 140),
+                            Theme.withAlpha(core, 42), 0x00000000},
+                    new float[]{0f, 0.18f, 0.55f, 1f}, Shader.TileMode.CLAMP));
             canvas.drawCircle(cx, cy, r, paint);
             paint.setShader(null);
-            // Hot core
-            paint.setColor(core);
-            canvas.drawCircle(cx, cy, Math.max(dp(3.5f), r * 0.16f), paint);
-            if (red) {
-                paint.setColor(0x66FFFFFF);
-                canvas.drawCircle(cx - r * 0.04f, cy - r * 0.04f, Math.max(dp(1.5f), r * 0.07f), paint);
-            }
             if (selected) {
                 paint.setStyle(Paint.Style.STROKE);
-                paint.setStrokeWidth(dp(2f));
-                paint.setColor(0xFFFFFFFF);
-                canvas.drawCircle(cx, cy, r * 0.55f, paint);
+                paint.setStrokeWidth(dp(1.6f));
+                paint.setColor(0x88FFFFFF);
+                canvas.drawCircle(cx, cy, r * 0.42f, paint);
                 paint.setStyle(Paint.Style.FILL);
             }
         }

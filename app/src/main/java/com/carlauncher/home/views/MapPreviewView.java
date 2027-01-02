@@ -81,8 +81,8 @@ public class MapPreviewView extends View {
         loading = true;
         int[] c = Cities.coords(cityIndex);
         double lat = c[0] / 1e6, lon = c[1] / 1e6;
-        // 2x2 tiles at zoom 12 ≈ city district context
-        MapTileLoader.load(getContext(), lat, lon, 12, 2, 2, (bmp, net) -> {
+        // 2x2 tiles at zoom 14 ≈ street-level context
+        MapTileLoader.load(getContext(), lat, lon, 14, 2, 2, (bmp, net) -> {
             loading = false;
             if (bmp != null) { mosaic = bmp; networkTiles = net; invalidate(); }
         });
@@ -147,7 +147,7 @@ public class MapPreviewView extends View {
         boolean tiles = mosaic != null && !mosaic.isRecycled();
         if (tiles) {
             float bw = mosaic.getWidth(), bh = mosaic.getHeight();
-            float scale = Math.max(w / bw, h / bh) * 1.12f; // zoom in a little
+            float scale = Math.max(w / bw, h / bh) * 1.02f; // near full tile view, streets clearly legible
             float dw = bw * scale, dh = bh * scale;
             float dx = (w - dw) / 2f, dy = (h - dh) / 2f;
             bmpPaint.setColorFilter(night ? filter(true) : filter(false));

@@ -136,8 +136,8 @@ public class Ui {
 
     /** Dark gradient background behind widgets so glass transparency/mirror effect reads clearly. */
     public static GradientDrawable darkGradientBg() {
-        return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0xFF0A121E, 0xFF050A12, 0xFF02050A});
+        return new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{0xFF152234, 0xFF0C1522, 0xFF050A12});
     }
 
     public static Drawable ripple(Drawable content, int rippleColor) {
